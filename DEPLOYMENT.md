@@ -48,15 +48,30 @@ Import the repository. **Root Directory must be the repository root**, not `site
 
 ## Server-only environment variables
 
-Open [local-only/book-access.txt](local-only/book-access.txt) locally. Copy these three values into Vercel Project Settings → Environment Variables, without surrounding quotes:
+Open [local-only/book-access.txt](local-only/book-access.txt) and [local-only/admin-access.txt](local-only/admin-access.txt) locally. Copy these values into Vercel Project Settings → Environment Variables, without surrounding quotes:
 
 - `BOOK_PASSWORD_HASH`
+- `BOOK_ADMIN_PASSWORD_HASH`
 - `BOOK_SESSION_SECRET`
 - `BOOK_AUTH_RATE_LIMIT_ID` (value: `book-login`)
+- `BOOK_REQUIRE_LOCATION` (optional, defaults to `true`; set `false` to allow opening without browser location permission)
 
 Apply them to **Production and Preview**. Do **not** add `BOOK_DEV_MODE` to Vercel. Never prefix these variables with `NEXT_PUBLIC_` or put them in HTML/browser JS. The build refuses a Vercel deployment with missing/invalid secrets or a development-mode flag.
 
-Share the separate book password privately with the intended reader. It is not a chapter answer such as “stay”.
+Share the separate book password privately with the intended reader. It is not a chapter answer such as “stay”. Keep the admin password private for `/admin.html`.
+
+## Persistent activity logs (Upstash Redis)
+
+Vercel serverless functions have a read-only deployment filesystem, so a local log file cannot persist on Vercel.
+
+1. In your Vercel project, open **Storage** (or **Marketplace**) and add **Upstash Redis** (`upstash/upstash-kv`).
+2. Connect it to **Production and Preview** so Vercel injects `KV_REST_API_URL` and `KV_REST_API_TOKEN` (or `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`).
+3. Redeploy once after connecting storage.
+4. Open `/admin.html` (or `/admin`) and sign in with your admin password to view IP addresses, IP/GPS locations, device details, login attempts, chapter opens, and chapter riddle attempts.
+
+Locally (`npm run dev`), logs are written to `local-only/activity-log.jsonl` automatically.
+
+To rotate the admin password anytime, run `npm run setup-admin` locally and update `BOOK_ADMIN_PASSWORD_HASH` in Vercel.
 
 ## Required login rate limit
 

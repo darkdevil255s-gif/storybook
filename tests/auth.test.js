@@ -10,10 +10,13 @@ import { createToken, validToken } from '../server/tokens.js';
 import { checkLoginRateLimit } from '../server/rate-limit.js';
 
 const phrase = randomBytes(18).toString('base64url');
+const adminPhrase = randomBytes(18).toString('base64url');
 const env = {
     BOOK_PASSWORD_HASH: await hashPassword(phrase),
+    BOOK_ADMIN_PASSWORD_HASH: await hashPassword(adminPhrase),
     BOOK_SESSION_SECRET: randomBytes(32).toString('base64url'),
     BOOK_AUTH_RATE_LIMIT_ID: 'book-login',
+    BOOK_REQUIRE_LOCATION: 'false',
     NODE_ENV: 'production'
 };
 Object.assign(process.env, env);
@@ -68,10 +71,10 @@ test('HEAD and Range requests cannot bypass the gate', () => {
 });
 
 test('only the exact public login/API allowlist is passed through', () => {
-    for (const path of ['/login.html', '/login.css', '/login.js', '/api/auth']) {
+    for (const path of ['/login.html', '/login.css', '/login.js', '/api/auth', '/admin.html', '/admin.css', '/admin.js', '/api/admin', '/api/track']) {
         assert.equal(proxy(request(path)).headers.get('x-middleware-next'), '1');
     }
-    for (const path of ['/login.css/private.jpg', '/api/auth/private.jpg', '/login.html/anything', '/assets/anything']) {
+    for (const path of ['/login.css/private.jpg', '/api/auth/private.jpg', '/login.html/anything', '/admin.html/anything', '/api/admin/anything', '/api/track/anything', '/assets/anything']) {
         assert.notEqual(proxy(request(path)).headers.get('x-middleware-next'), '1');
     }
 });
@@ -198,16 +201,16 @@ test('bad methods, content types and oversized payloads are rejected', async () 
     assert.equal((await handleAuth(new Request(loginUrl, { method: 'PUT' }), { env })).status, 405);
     const state = await challenge();
     assert.equal((await handleAuth(loginRequest(state, phrase, { headers: { 'Content-Type': 'text/plain' } }), { env })).status, 415);
-    const oversized = loginRequest(state, phrase, { body: { ignored: 'x'.repeat(3000) } });
+    const oversized = loginRequest(state, phrase, { body: { ignored: 'x'.repeat(5000) } });
     assert.equal((await handleAuth(oversized, { env })).status, 413);
 });
 
-test('logout clears both cookies and requires same-origin CSRF', async () => {
+test('logout clears session, pending and challenge cookies and requires same-origin CSRF', async () => {
     const state = await challenge();
     const response = await handleAuth(loginRequest(state, undefined, { body: { action: 'logout' } }), { env });
     assert.equal(response.status, 200);
     const cookies = response.headers.getSetCookie();
-    assert.equal(cookies.length, 2);
+    assert.equal(cookies.length, 3);
     assert.ok(cookies.every(cookie => cookie.includes('Max-Age=0')));
     const attack = loginRequest(state, undefined, { headers: { Origin: 'https://attacker.test' }, body: { action: 'logout' } });
     assert.equal((await handleAuth(attack, { env })).status, 403);

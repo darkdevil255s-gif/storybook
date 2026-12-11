@@ -63,16 +63,24 @@
     function tryUnlock() {
         if (starting || unlocked) return;
         lockTimers.clear();
-        if (get('code-input').value.trim().toLowerCase() === UNLOCK_ANSWER) {
+        const rawAttempt = get('code-input').value.trim();
+        if (rawAttempt.toLowerCase() === UNLOCK_ANSWER) {
+            window.BookTracker?.track('chapter_unlock_attempt', {
+                chapter: '02-remember', chapterTitle: 'Remember.', success: true, attempt: rawAttempt, attemptNumber: wrongCount + 1
+            });
             get('lock-wrong').classList.remove('show');
             startWall();
             return;
         }
+        wrongCount++;
+        window.BookTracker?.track('chapter_unlock_attempt', {
+            chapter: '02-remember', chapterTitle: 'Remember.', success: false, attempt: rawAttempt, attemptNumber: wrongCount
+        });
         const input = get('code-input');
         input.classList.remove('shake');
         void input.offsetWidth;
         input.classList.add('shake');
-        get('lock-wrong').textContent = WRONG_MSGS[wrongCount++ % WRONG_MSGS.length];
+        get('lock-wrong').textContent = WRONG_MSGS[(wrongCount - 1) % WRONG_MSGS.length];
         get('lock-wrong').classList.add('show');
         lockTimers.later(() => input.classList.remove('shake'), 500);
     }
@@ -112,6 +120,9 @@
             behavior: tools.reducedMotion() ? 'auto' : 'smooth', block: 'nearest'
         }), 300);
         get('wall-counter').textContent = (revealIdx + 1) + ' / ' + MEMORIES.length;
+        window.BookTracker?.track('chapter_progress', {
+            chapter: '02-remember', action: 'reveal-memory', index: revealIdx + 1, total: MEMORIES.length, caption: MEMORIES[revealIdx].caption
+        });
         if (revealIdx === 0) {
             revealTimers.later(() => {
                 const hint = document.createElement('p');
@@ -146,6 +157,9 @@
         get('music-btn').disabled = true;
         get('story-overlay').classList.add('open');
         get('overlay-close').focus({ preventScroll: true });
+        window.BookTracker?.track('chapter_progress', {
+            chapter: '02-remember', action: 'open-memory', index: index + 1, total: MEMORIES.length, caption: memory.caption
+        });
     }
 
     function closeOverlay() {
@@ -170,9 +184,11 @@
         tools.setActive(get('end-screen'), true);
         get('end-screen').classList.add('active');
         get('end-screen').querySelector('h2').focus({ preventScroll: true });
+        window.BookTracker?.track('chapter_end', { chapter: '02-remember' });
     }
 
     function doRestart() {
+        window.BookTracker?.track('chapter_restart', { chapter: '02-remember' });
         closeOverlay();
         revealTimers.clear();
         lockTimers.clear();
@@ -209,6 +225,12 @@
     document.addEventListener('DOMContentLoaded', () => {
         ['wall-screen', 'story-overlay', 'end-screen'].forEach(id => tools.setActive(get(id), false));
         tools.bindMusic(get('bg-music'), get('music-btn'));
+        get('bg-music').addEventListener('play', () => window.BookTracker?.track('chapter_music', { chapter: '02-remember', action: 'play' }));
+        get('bg-music').addEventListener('pause', () => {
+            if (unlocked && !ended && !window.BookTracker?.isLeaving?.()) {
+                window.BookTracker?.track('chapter_music', { chapter: '02-remember', action: 'pause' });
+            }
+        });
         tools.background(document.querySelector('.lock-bg'), 'r_lock.jpg');
         if (location.protocol === 'content:') get('android-hint').classList.add('show');
         get('code-input').addEventListener('keydown', event => {

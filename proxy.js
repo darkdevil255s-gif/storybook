@@ -3,13 +3,21 @@ import { authConfiguration, securityHeaders, isLocalDevelopment } from './server
 import { hasSession } from './server/tokens.js';
 
 export const config = { runtime: 'nodejs' };
-const PUBLIC_PATHS = new Set(['/login.html', '/login.css', '/login.js', '/api/auth']);
+const PUBLIC_PATHS = new Set([
+    '/login.html', '/login.css', '/login.js', '/api/auth',
+    '/admin.html', '/admin.css', '/admin.js', '/api/admin',
+    '/api/track'
+]);
 
 export default function proxy(request) {
     const url = new URL(request.url);
     const headers = securityHeaders();
     if (url.protocol !== 'https:' && !isLocalDevelopment(request)) {
         return new Response('A secure connection is required.', { status: 403, headers });
+    }
+    if (url.pathname === '/admin' || url.pathname === '/admin/') {
+        headers.set('Location', new URL('/admin.html', url).href);
+        return new Response(null, { status: 303, headers });
     }
     // Exact allowlist only. No /assets/, file extensions or chapter-directory exclusions.
     if (PUBLIC_PATHS.has(url.pathname)) return next({ headers });

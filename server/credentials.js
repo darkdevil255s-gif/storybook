@@ -4,9 +4,11 @@ import { promisify } from 'node:util';
 const derive = promisify(pbkdf2);
 export const PASSWORD_ITERATIONS = 600000;
 
-export async function hashPassword(password) {
+export async function hashPassword(password, { minLength = 16 } = {}) {
     const bytes = Buffer.byteLength(password, 'utf8');
-    if (password.length < 16 || bytes > 256) throw new Error('Use a password of at least 16 characters and at most 256 UTF-8 bytes');
+    if (password.length < minLength || bytes > 256) {
+        throw new Error(`Use a password of at least ${minLength} characters and at most 256 UTF-8 bytes`);
+    }
     const salt = randomBytes(16);
     const digest = await derive(password, salt, PASSWORD_ITERATIONS, 32, 'sha256');
     return `pbkdf2-sha256$${PASSWORD_ITERATIONS}$${salt.toString('base64url')}$${digest.toString('base64url')}`;

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="theme-color" content="#130e0a">
+    <title>Book Activity Logs</title>
+    <link rel="stylesheet" href="./admin.css">
+    <script src="./admin.js" defer></script>
+</head>
+<body>
+    <main class="admin-page">
+        <section id="admin-login-panel" class="admin-login-panel" aria-labelledby="admin-login-title">
+            <span class="book-mark" aria-hidden="true"></span>
+            <h1 id="admin-login-title">Activity logs</h1>
+            <p class="admin-intro">Enter the admin password to view book and chapter activity.</p>
+            <form id="admin-login-form">
+                <label for="admin-password">Admin password</label>
+                <div class="password-field">
+                    <input id="admin-password" name="password" type="password" autocomplete="current-password"
+                        required maxlength="256" aria-describedby="admin-login-status" disabled>
+                    <button id="show-admin-password" class="btn-secondary" type="button" aria-pressed="false"
+                        aria-controls="admin-password" disabled>Show</button>
+                </div>
+                <button id="open-admin" class="btn-primary" type="submit" disabled>Open logs</button>
+                <p id="admin-login-status" class="status-line" role="status" aria-live="polite">Preparing admin login…</p>
+                <button id="retry-admin" class="btn-link" type="button" hidden>Try again</button>
+            </form>
+            <p class="admin-footnote"><a href="/login.html">Go to book login</a></p>
+            <noscript><p>Enable JavaScript to view activity logs.</p></noscript>
+        </section>
+
+        <section id="admin-dashboard" class="admin-dashboard" hidden aria-labelledby="dashboard-title">
+            <header class="dash-header">
+                <div>
+                    <p class="dash-kicker">Private book monitor</p>
+                    <h1 id="dashboard-title">Activity logs</h1>
+                </div>
+                <div class="dash-actions">
+                    <button id="refresh-logs" class="btn-secondary" type="button">Refresh</button>
+                    <button id="export-logs" class="btn-secondary" type="button">Export JSON</button>
+                    <button id="clear-logs" class="btn-secondary" type="button">Clear logs</button>
+                    <button id="admin-logout" class="btn-secondary" type="button">Sign out</button>
+                </div>
+            </header>
+
+            <div id="clear-confirm" class="confirm-bar" hidden>
+                <p>Delete all stored activity logs? This cannot be undone.</p>
+                <div class="confirm-actions">
+                    <button id="confirm-clear" class="btn-primary" type="button">Delete logs</button>
+                    <button id="cancel-clear" class="btn-secondary" type="button">Cancel</button>
+                </div>
+            </div>
+
+            <div id="storage-banner" class="storage-banner" role="status" aria-live="polite"></div>
+
+            <section class="summary-grid" aria-label="Summary">
+                <article class="stat-card"><span class="stat-label">Book unlocks</span><strong id="stat-unlocks" class="stat-value">0</strong></article>
+                <article class="stat-card"><span class="stat-label">Failed logins</span><strong id="stat-failed" class="stat-value">0</strong></article>
+                <article class="stat-card"><span class="stat-label">Chapters unlocked</span><strong id="stat-chapters" class="stat-value">0</strong></article>
+                <article class="stat-card"><span class="stat-label">Wrong chapter tries</span><strong id="stat-wrong-ch" class="stat-value">0</strong></article>
+                <article class="stat-card"><span class="stat-label">GPS captures</span><strong id="stat-gps" class="stat-value">0</strong></article>
+                <article class="stat-card"><span class="stat-label">Unique IPs</span><strong id="stat-ips" class="stat-value">0</strong></article>
+            </section>
+
+            <section class="toolbar" aria-label="Filter logs">
+                <div class="filter-group" role="group" aria-label="Event category">
+                    <button class="filter-btn active" type="button" data-filter="all">All</button>
+                    <button class="filter-btn" type="button" data-filter="logins">Logins</button>
+                    <button class="filter-btn" type="button" data-filter="chapters">Chapters</button>
+                    <button class="filter-btn" type="button" data-filter="wrong">Wrong tries</button>
+                    <button class="filter-btn" type="button" data-filter="gps">GPS</button>
+                </div>
+                <div class="search-wrap">
+                    <label class="sr-only" for="log-search">Search logs</label>
+                    <input id="log-search" type="search" placeholder="Filter by IP, city, chapter, answer, visit ID">
+                    <button id="clear-visit-filter" class="btn-secondary" type="button" hidden>Clear visit filter</button>
+                </div>
+            </section>
+
+            <p id="dash-status" class="status-line" role="status" aria-live="polite"></p>
+            <div id="events-list" class="events-list"></div>
+        </section>
+    </main>
+</body>
+</html>

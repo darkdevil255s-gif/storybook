@@ -65,18 +65,26 @@
         const day = Number(get('pick-day').value);
         const month = Number(get('pick-month').value);
         const year = Number(get('pick-year').value);
+        const attempt = [day || '?', month || '?', year || '?'].join('/');
         const error = get('lock-wrong');
         lockTimers.clear();
         if (day === UNLOCK.day && month === UNLOCK.month && year === UNLOCK.year) {
+            window.BookTracker?.track('chapter_unlock_attempt', {
+                chapter: '01-kiddo', chapterTitle: 'Kiddo', success: true, attempt, attemptNumber: wrongCount + 1
+            });
             error.classList.remove('show');
             startStory();
             return;
         }
+        wrongCount++;
+        window.BookTracker?.track('chapter_unlock_attempt', {
+            chapter: '01-kiddo', chapterTitle: 'Kiddo', success: false, attempt, attemptNumber: wrongCount
+        });
         const row = get('date-row');
         row.classList.remove('shake');
         void row.offsetWidth;
         row.classList.add('shake');
-        error.textContent = WRONG_MSGS[wrongCount++ % WRONG_MSGS.length];
+        error.textContent = WRONG_MSGS[(wrongCount - 1) % WRONG_MSGS.length];
         error.classList.add('show');
         lockTimers.later(() => row.classList.remove('shake'), 500);
     }
@@ -132,6 +140,9 @@
         });
         get('nav-prev').disabled = index === 0;
         get('nav-next').hidden = index === SECTIONS.length - 1;
+        window.BookTracker?.track('chapter_progress', {
+            chapter: '01-kiddo', scene: SECTIONS[index], index: index + 1, total: SECTIONS.length
+        });
     }
 
     function revealScene(scene) {
@@ -173,6 +184,9 @@
         button.classList.add('picked');
         const reply = get('qreply' + number);
         reply.textContent = QUIZ_REPLIES[number][index];
+        window.BookTracker?.track('chapter_quiz', {
+            chapter: '01-kiddo', quiz: number, index: index + 1, choice: button.textContent.trim()
+        });
         sceneTimers.later(() => reply.classList.add('in'), 100);
         sceneTimers.later(() => { get('qnext' + number).style.display = 'inline-block'; }, 1400);
     }
@@ -188,9 +202,11 @@
         tools.setActive(get('end-screen'), true);
         get('end-screen').classList.add('active');
         get('end-screen').querySelector('h2').focus({ preventScroll: true });
+        window.BookTracker?.track('chapter_end', { chapter: '01-kiddo' });
     }
 
     function doRestart() {
+        window.BookTracker?.track('chapter_restart', { chapter: '01-kiddo' });
         sceneTimers.clear();
         transitionTimers.clear();
         lockTimers.clear();
@@ -238,6 +254,12 @@
         buildDatePicker();
         ['story-screen', 'end-screen', 'nav', ...SECTIONS].forEach(id => tools.setActive(get(id), false));
         tools.bindMusic(get('bg-music'), get('music-btn'));
+        get('bg-music').addEventListener('play', () => window.BookTracker?.track('chapter_music', { chapter: '01-kiddo', action: 'play' }));
+        get('bg-music').addEventListener('pause', () => {
+            if (storyOn && !ended && !window.BookTracker?.isLeaving?.()) {
+                window.BookTracker?.track('chapter_music', { chapter: '01-kiddo', action: 'pause' });
+            }
+        });
         tools.background(document.querySelector('.lock-bg'), 'wp5199906.jpg');
         if (location.protocol === 'content:') get('android-hint').classList.add('show');
         document.addEventListener('keydown', event => {

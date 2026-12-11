@@ -6,6 +6,8 @@ import { resolve, join, extname, sep } from 'node:path';
 import { Readable } from 'node:stream';
 import proxy from '../proxy.js';
 import { handleAuth } from '../server/auth-handler.js';
+import { handleAdmin } from '../server/admin-handler.js';
+import { handleTrack } from '../server/track-handler.js';
 import { authConfiguration } from '../server/security.js';
 
 if (process.env.BOOK_DEV_MODE !== 'true' || process.env.VERCEL === '1') {
@@ -46,6 +48,8 @@ const server = createServer(async (req, res) => {
         const gate = proxy(request);
         if (gate.headers.get('x-middleware-next') !== '1') { await sendWebResponse(gate, res, req.method); return; }
         if (url.pathname === '/api/auth') { await sendWebResponse(await handleAuth(request), res, req.method); return; }
+        if (url.pathname === '/api/admin') { await sendWebResponse(await handleAdmin(request), res, req.method); return; }
+        if (url.pathname === '/api/track') { await sendWebResponse(await handleTrack(request), res, req.method); return; }
         for (const [name, value] of gate.headers) { if (!name.startsWith('x-middleware-')) res.setHeader(name, value); }
         if (!['GET', 'HEAD'].includes(req.method)) { res.writeHead(405); res.end(); return; }
         let pathname;

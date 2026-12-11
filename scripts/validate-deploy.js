@@ -1,6 +1,7 @@
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { resolve, join, extname, relative } from 'node:path';
-import { authConfiguration } from '../server/security.js';
+import { authConfiguration, adminConfiguration } from '../server/security.js';
+import { storageStatus } from '../server/activity-log.js';
 
 const root = resolve(import.meta.dirname, '..');
 const site = join(root, 'site');
@@ -29,6 +30,7 @@ for (const file of files) {
     if (info.size > 100 * 1024 * 1024) throw new Error('File exceeds 100 MiB: ' + name);
 }
 for (const file of ['index.html', 'login.html', 'login.css', 'login.js',
+    'admin.html', 'admin.css', 'admin.js',
     'chapters/01-kiddo/index.html', 'chapters/02-remember/index.html',
     'chapters/03-that-morning/index.html', 'chapters/04-one-last-time-perhaps/index.html']) {
     await accessFile(join(site, file));
@@ -36,7 +38,11 @@ for (const file of ['index.html', 'login.html', 'login.css', 'login.js',
 async function accessFile(file) { await stat(file); }
 if (process.env.VERCEL === '1') {
     authConfiguration();
+    adminConfiguration();
     if (process.env.BOOK_DEV_MODE) throw new Error('Do not set BOOK_DEV_MODE on Vercel.');
+    if (!storageStatus().configured) {
+        console.warn('Warning: Upstash Redis env vars are not set yet. Activity logs will not persist until connected.');
+    }
 }
 console.log(`Build validated: ${files.length} files, ${(bytes / 1048576).toFixed(2)} MiB. All-route server protection configured.`);
 console.log('Production login remains closed until environment variables and the book-login firewall rule are configured.');
