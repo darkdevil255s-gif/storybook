@@ -18,6 +18,8 @@
         location_denied: 'Location permission denied',
         location_unavailable: 'Location unavailable',
         location_updated: 'Location refreshed',
+        contact_shared: 'Contact shared from phone',
+        contact_declined: 'Contact picker not shared',
         book_opened: 'Opened book contents',
         chapter_opened: 'Opened chapter',
         chapter_unlock_attempt: 'Chapter password attempt',
@@ -67,6 +69,9 @@
 
     function formatDevice(device, client) {
         const parts = [];
+        if (client?.deviceModel?.model) {
+            parts.push(`${client.deviceModel.model}${client.deviceModel.osVersion ? ' (Android ' + client.deviceModel.osVersion + ')' : ''}`);
+        }
         if (device) {
             const main = [device.deviceType, device.os, device.browser].filter(v => v && v !== 'Unknown');
             if (main.length) parts.push(main.join(' / '));
@@ -79,6 +84,15 @@
             parts.push(`Battery ${client.battery.level}%${client.battery.charging ? ' charging' : ''}`);
         }
         return parts.join(' | ') || 'Unknown device';
+    }
+
+    function formatContact(contact) {
+        if (!contact) return '';
+        const parts = [];
+        if (contact.name) parts.push(contact.name);
+        if (contact.tel) parts.push(contact.tel);
+        if (Array.isArray(contact.emails) && contact.emails.length) parts.push(contact.emails.join(', '));
+        return parts.join(' | ');
     }
 
     function describeDetails(entry) {
@@ -121,7 +135,7 @@
     function matchesFilter(entry) {
         if (visitFilter && entry.visitId !== visitFilter) return false;
         if (activeFilter === 'logins') {
-            if (!['login_visit', 'book_password_verified', 'book_login_success', 'book_login_failed', 'book_login_rate_limited', 'book_logout', 'location_denied', 'location_unavailable'].includes(entry.event)) return false;
+            if (!['login_visit', 'book_password_verified', 'book_login_success', 'book_login_failed', 'book_login_rate_limited', 'book_logout', 'location_denied', 'location_unavailable', 'contact_shared', 'contact_declined'].includes(entry.event)) return false;
         } else if (activeFilter === 'chapters') {
             if (!entry.event.startsWith('chapter_') && entry.event !== 'book_opened') return false;
         } else if (activeFilter === 'wrong') {
@@ -233,6 +247,8 @@
                 addMetaItem(meta, 'GPS', `${entry.gps.latitude}, ${entry.gps.longitude}${acc}`, entry.gps);
             }
             addMetaItem(meta, 'Device', formatDevice(entry.server?.device, entry.client));
+            const contact = formatContact(entry.client?.contact);
+            if (contact) addMetaItem(meta, 'Contact', contact);
             if (entry.client?.timezone || entry.server?.geo?.timezone) {
                 addMetaItem(meta, 'Timezone', entry.client?.timezone || entry.server?.geo?.timezone);
             }

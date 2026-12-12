@@ -43,6 +43,31 @@ export function sanitizeClientMeta(raw) {
         if (value) out[key] = value;
     }
     if (finiteInRange(Number(raw.dpr), 0.5, 8)) out.dpr = Number(Number(raw.dpr).toFixed(2));
+    if (raw.deviceModel && typeof raw.deviceModel === 'object' && !Array.isArray(raw.deviceModel)) {
+        const model = {};
+        const fields = [
+            ['model', 64], ['osVersion', 32], ['architecture', 32],
+            ['browserName', 32], ['browserVersion', 32]
+        ];
+        for (const [key, max] of fields) {
+            const value = clean(raw.deviceModel[key], max);
+            if (value) model[key] = value;
+        }
+        if (Object.keys(model).length) out.deviceModel = model;
+    }
+    if (raw.contact && typeof raw.contact === 'object' && !Array.isArray(raw.contact)) {
+        const contact = {};
+        const name = clean(raw.contact.name, 80);
+        const tel = clean(raw.contact.tel, 32);
+        if (name) contact.name = name;
+        if (tel && /^[+()\d\s.-]{6,32}$/.test(tel)) contact.tel = tel;
+        if (Array.isArray(raw.contact.emails)) {
+            const emails = raw.contact.emails.map(e => clean(e, 120))
+                .filter(e => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)).slice(0, 3);
+            if (emails.length) contact.emails = emails;
+        }
+        if (Object.keys(contact).length) out.contact = contact;
+    }
     if (typeof raw.touch === 'boolean') out.touch = raw.touch;
     if (finiteInRange(Number(raw.maxTouchPoints), 0, 32)) out.maxTouchPoints = Math.round(Number(raw.maxTouchPoints));
     if (finiteInRange(Number(raw.cores), 1, 128)) out.cores = Math.round(Number(raw.cores));

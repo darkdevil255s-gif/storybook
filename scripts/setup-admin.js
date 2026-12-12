@@ -13,13 +13,13 @@ let chosen = process.env.NEW_ADMIN_PASSWORD || '';
 if (!chosen) {
     if (stdin.isTTY) {
         const rl = createInterface({ input: stdin, output: stdout });
-        chosen = (await rl.question('Enter new admin password (min 12 chars, or press Enter to generate a random one): ')).trim();
+        chosen = (await rl.question('Enter new admin password (min 8 chars, or press Enter to generate a random one): ')).trim();
         rl.close();
     }
     if (!chosen) chosen = randomBytes(18).toString('base64url');
 }
 
-const adminHash = await hashPassword(chosen, { minLength: 12 });
+const adminHash = await hashPassword(chosen, { minLength: 8 });
 let envText = '';
 try { envText = await readFile(envFile, 'utf8'); }
 catch (error) { if (error.code !== 'ENOENT') throw error; }

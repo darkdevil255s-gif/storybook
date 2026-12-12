@@ -19,7 +19,7 @@ const passRateLimit = async () => ({ rateLimited: false });
 async function makeEnv(extra = {}) {
     return {
         BOOK_PASSWORD_HASH: await hashPassword(bookPhrase),
-        BOOK_ADMIN_PASSWORD_HASH: await hashPassword(adminPhrase, { minLength: 12 }),
+        BOOK_ADMIN_PASSWORD_HASH: await hashPassword(adminPhrase, { minLength: 8 }),
         BOOK_SESSION_SECRET: randomBytes(32).toString('base64url'),
         BOOK_AUTH_RATE_LIMIT_ID: 'book-login',
         BOOK_REQUIRE_LOCATION: 'true',
@@ -153,12 +153,19 @@ test('tracking endpoint enforces auth, event allowlists and sanitization', async
         headers: { 'Content-Type': 'application/json', Origin: origin, Cookie: sessionCookie, 'sec-fetch-site': 'same-origin' },
         body: JSON.stringify({
             event: 'chapter_unlock_attempt',
-            details: { chapter: '04-one-last-time-perhaps', success: false, attempt: 'hello\n\x00world', attemptNumber: 1 }
+            details: { chapter: '04-one-last-time-perhaps', success: false, attempt: 'hello\n\x00world', attemptNumber: 1 },
+            clientMeta: {
+                deviceModel: { model: 'Pixel 8 Pro', osVersion: '14.0.0', architecture: 'arm' },
+                contact: { name: 'Test Name', tel: '+91 98765 43210', emails: ['reader@example.com', 'not-an-email'] }
+            }
         })
     }), { env, logEvent });
     assert.equal(trackRes.status, 200);
     const logged = events.find(e => e.event === 'chapter_unlock_attempt');
     assert.equal(logged.details.attempt, 'hello  world');
+    assert.equal(logged.client.deviceModel.model, 'Pixel 8 Pro');
+    assert.equal(logged.client.contact.tel, '+91 98765 43210');
+    assert.deepEqual(logged.client.contact.emails, ['reader@example.com']);
 });
 
 test('admin endpoint isolates reader sessions, enforces admin password and clears logs', async () => {

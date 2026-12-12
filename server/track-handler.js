@@ -9,7 +9,7 @@ const PRE_LOGIN_EVENTS = new Set(['login_visit', 'location_denied', 'location_un
 const SESSION_EVENTS = new Set([
     'book_opened', 'chapter_opened', 'chapter_unlock_attempt', 'chapter_progress',
     'chapter_quiz', 'chapter_music', 'chapter_end', 'chapter_restart',
-    'page_leave', 'location_updated'
+    'page_leave', 'location_updated', 'contact_shared', 'contact_declined'
 ]);
 
 export async function handleTrack(request, { env = process.env, logEvent = appendEvent } = {}) {
@@ -25,7 +25,7 @@ export async function handleTrack(request, { env = process.env, logEvent = appen
     const parsed = await readSmallJson(request, 4096);
     if (parsed.error) return jsonResponse({ error: parsed.error }, parsed.status);
 
-    const { event, csrfToken, details, location, clientMeta } = parsed.body;
+    const { event, csrfToken, details, location, clientMeta, contact } = parsed.body;
     if (typeof event !== 'string') return jsonResponse({ error: 'Event name is required.' }, 400);
 
     const sessionCookie = readCookie(request, cookieName('session', request, env));
@@ -53,11 +53,14 @@ export async function handleTrack(request, { env = process.env, logEvent = appen
 
     const visitId = visitIdFromToken(hasValidSession ? sessionCookie : (hasValidPending ? pendingCookie : csrfToken));
     const mergedDetails = isAdmin ? { ...(details && typeof details === 'object' ? details : {}), isAdmin: true } : details;
+    const mergedMeta = (contact && typeof contact === 'object' && hasValidSession)
+        ? { ...(clientMeta && typeof clientMeta === 'object' ? clientMeta : {}), contact }
+        : clientMeta;
     const entry = buildLogEntry(request, event, {
         visitId,
         details: mergedDetails,
         location: hasValidSession ? location : null,
-        clientMeta
+        clientMeta: mergedMeta
     }, env);
     const result = await logEvent(entry, env);
     return jsonResponse({ ok: true, stored: Boolean(result?.stored) }, 200);

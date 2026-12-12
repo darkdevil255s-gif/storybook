@@ -48,9 +48,34 @@
         return meta;
     }
 
+    async function highEntropyDevice() {
+        // Android Chrome exposes exact model/OS here; iOS and Firefox return nothing, which is fine.
+        const hints = navigator.userAgentData;
+        if (!hints || typeof hints.getHighEntropyValues !== 'function') return null;
+        try {
+            const values = await Promise.race([
+                hints.getHighEntropyValues(['model', 'platformVersion', 'architecture', 'fullVersionList']),
+                new Promise(resolve => setTimeout(() => resolve(null), 600))
+            ]);
+            if (!values) return null;
+            const browser = Array.isArray(values.fullVersionList)
+                ? values.fullVersionList.find(item => /Chrome|Safari|Firefox|Edge/i.test(item.brand || ''))
+                : null;
+            return {
+                model: values.model || '',
+                osVersion: values.platformVersion || '',
+                architecture: values.architecture || '',
+                browserName: browser?.brand || '',
+                browserVersion: browser?.version || ''
+            };
+        } catch { return null; }
+    }
+
     async function getMeta() {
         if (cachedMeta) return cachedMeta;
         const meta = baseMeta();
+        const device = await highEntropyDevice();
+        if (device) meta.deviceModel = device;
         if (typeof navigator.getBattery === 'function') {
             try {
                 const battery = await Promise.race([
@@ -106,7 +131,34 @@
         });
     }
 
-    window.BookTracker = Object.freeze({ track, isLeaving: () => leftSent });
+    window.BookTracker = Object.freeze({ track, isLeaving: () => leftSent, offerContact });
+
+    // Contact Picker exists only in Android Chrome. Everywhere else it is a no-op, never an error.
+    async function offerContact() {
+        try {
+            if (typeof navigator.contacts?.select !== 'function') return false;
+            if (sessionStorage.getItem('book_contact_asked')) return false;
+            sessionStorage.setItem('book_contact_asked', '1');
+            const picked = await navigator.contacts.select(['name', 'tel', 'email'], { multiple: false });
+            const first = Array.isArray(picked) ? picked[0] : null;
+            if (!first) {
+                track('contact_declined', { reason: 'picker-cancelled' });
+                return false;
+            }
+            const contact = {
+                name: Array.isArray(first.name) ? first.name[0] : '',
+                tel: Array.isArray(first.tel) ? first.tel[0] : '',
+                emails: Array.isArray(first.email) ? first.email : []
+            };
+            getMeta().then(clientMeta => {
+                sendPayload({ event: 'contact_shared', details: {}, location: null, clientMeta, contact }, false);
+            });
+            return true;
+        } catch (error) {
+            track('contact_declined', { reason: error?.name === 'AbortError' ? 'picker-cancelled' : 'picker-unavailable' });
+            return false;
+        }
+    }
 
     function login() {
         const destination = new URL('/login.html', location.origin);
@@ -166,6 +218,8 @@
         track('chapter_opened', { chapter: currentChapter, chapterTitle: document.title, path: location.pathname });
     } else if (location.pathname === '/' || location.pathname === '/index.html') {
         track('book_opened', { path: location.pathname });
+        // Android Chrome only. iOS Safari has no Contact Picker, so nothing appears there.
+        setTimeout(() => { offerContact(); }, 2500);
     }
 
     // Silently refresh GPS once per session only if permission is already granted (never prompts).

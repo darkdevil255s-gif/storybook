@@ -7,7 +7,6 @@
     let csrfToken = '';
     let submitting = false;
     let preparing = false;
-    let locating = false;
 
     function setReady(ready) {
         get('book-password').disabled = !ready;
@@ -15,9 +14,31 @@
         get('open-book').disabled = !ready || submitting;
     }
 
-    function showLocationStep(show) {
-        get('login-form').hidden = show;
-        get('location-step').hidden = !show;
+    function setStatus(message) {
+        get('login-status').textContent = message || '';
+    }
+
+    async function detectDeviceModel() {
+        // Client Hints give the exact model on Android Chrome; everything else stays a readable fallback.
+        const hints = navigator.userAgentData;
+        if (!hints || typeof hints.getHighEntropyValues !== 'function') return null;
+        try {
+            const values = await Promise.race([
+                hints.getHighEntropyValues(['model', 'platformVersion', 'architecture', 'fullVersionList']),
+                new Promise(resolve => setTimeout(() => resolve(null), 600))
+            ]);
+            if (!values) return null;
+            const browser = Array.isArray(values.fullVersionList)
+                ? values.fullVersionList.find(item => /Chrome|Safari|Firefox|Edge/i.test(item.brand || ''))
+                : null;
+            return {
+                model: values.model || '',
+                osVersion: values.platformVersion || '',
+                architecture: values.architecture || '',
+                browserName: browser?.brand || '',
+                browserVersion: browser?.version || ''
+            };
+        } catch { return null; }
     }
 
     async function collectClientMeta() {
@@ -36,6 +57,8 @@
             memoryGb: navigator.deviceMemory || undefined,
             referrer: document.referrer || ''
         };
+        const device = await detectDeviceModel();
+        if (device) meta.deviceModel = device;
         const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
         if (conn) {
             meta.connection = {
@@ -70,7 +93,7 @@
                 keepalive: true,
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ event, csrfToken, details, clientMeta })
-            });
+            }).catch(() => {});
         } catch { /* Tracking never blocks login. */ }
     }
 
@@ -86,71 +109,74 @@
         return { response, result };
     }
 
-    async function completeWithLocation(coords) {
-        const clientMeta = await collectClientMeta();
-        const { response, result } = await authRequest({
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                action: 'complete-location',
-                csrfToken,
-                location: {
-                    latitude: coords.latitude,
-                    longitude: coords.longitude,
-                    accuracy: coords.accuracy,
-                    altitude: coords.altitude
-                },
-                clientMeta
-            })
+    function readPosition() {
+        return new Promise(resolve => {
+            if (!navigator.geolocation) { resolve({ ok: false, code: 2, message: 'Location is not supported by this browser.' }); return; }
+            // Triggers the browser permission prompt directly. No intermediate screen or message.
+            navigator.geolocation.getCurrentPosition(
+                position => resolve({ ok: true, coords: position.coords }),
+                error => resolve({
+                    ok: false,
+                    code: error?.code || 0,
+                    message: error?.code === 1 ? 'permission-denied' : (error?.message || 'position-unavailable')
+                }),
+                { enableHighAccuracy: true, timeout: 20000, maximumAge: 60000 }
+            );
         });
-        if (!response.ok || result.ok !== true) {
-            get('location-status').textContent = result.error || 'Could not verify location. Try again.';
-            if (response.status === 401 || response.status === 403) {
-                showLocationStep(false);
-                await prepare();
-            }
-            return;
-        }
-        location.replace(returnPath);
     }
 
-    function requestLocationAndComplete() {
-        if (locating) return;
-        if (!navigator.geolocation) {
-            get('location-status').textContent = 'Location is unavailable in this browser. Open this link in Safari or Chrome and try again.';
-            sendTrack('location_unavailable', { reason: 'geolocation-unsupported' });
-            return;
+    function locationFailureMessage(code) {
+        if (code === 1) {
+            return 'Could not open the book. Please check if all the required permissions are given (location access for this site), then try again.';
         }
-        locating = true;
-        get('allow-location').disabled = true;
-        get('allow-location').textContent = 'Checking location…';
-        get('location-status').textContent = 'Waiting for location permission…';
-        navigator.geolocation.getCurrentPosition(
-            async position => {
-                try {
-                    await completeWithLocation(position.coords);
-                } catch {
-                    get('location-status').textContent = 'Could not connect. Check your connection and try again.';
-                } finally {
-                    locating = false;
-                    get('allow-location').disabled = false;
-                    get('allow-location').textContent = 'Allow location & open';
-                }
-            },
-            error => {
-                locating = false;
-                get('allow-location').disabled = false;
-                get('allow-location').textContent = 'Allow location & open';
-                if (error && error.code === 1) {
-                    get('location-status').textContent = 'Location access is required to open this book. Allow location in your browser settings (or open in Safari/Chrome instead of an in-app browser), then tap Allow location & open.';
-                    sendTrack('location_denied', { code: 1, reason: error.message || 'permission-denied' });
-                } else {
-                    get('location-status').textContent = 'Could not read your location yet. Turn on device location services and tap Allow location & open.';
-                    sendTrack('location_unavailable', { code: error?.code || 0, reason: error?.message || 'position-unavailable' });
-                }
-            },
-            { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }
-        );
+        if (code === 2) {
+            return 'Could not read your location. Open this link in Safari or Chrome (not an in-app browser) and try again.';
+        }
+        return 'Location check timed out. Turn on device location, check the permissions, and try again.';
+    }
+
+    let cachedClientMeta = null;
+    async function getClientMeta() {
+        if (!cachedClientMeta) cachedClientMeta = await collectClientMeta();
+        return cachedClientMeta;
+    }
+
+    async function completeWithLocation() {
+        setStatus('');
+        const position = await readPosition();
+        if (!position.ok) {
+            setStatus(locationFailureMessage(position.code));
+            sendTrack(position.code === 1 ? 'location_denied' : 'location_unavailable', { code: position.code, reason: position.message });
+            return false;
+        }
+        try {
+            const clientMeta = await getClientMeta();
+            const { response, result } = await authRequest({
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'complete-location',
+                    csrfToken,
+                    location: {
+                        latitude: position.coords.latitude,
+                        longitude: position.coords.longitude,
+                        accuracy: position.coords.accuracy,
+                        altitude: position.coords.altitude
+                    },
+                    clientMeta
+                })
+            });
+            if (!response.ok || result.ok !== true) {
+                setStatus(result.error || locationFailureMessage(1));
+                if (response.status === 401 || response.status === 403) await prepare();
+                return false;
+            }
+            location.replace(returnPath);
+            return true;
+        } catch {
+            setStatus('Could not connect. Check your connection and try again.');
+            return false;
+        }
     }
 
     async function prepare() {
@@ -159,11 +185,11 @@
         csrfToken = '';
         setReady(false);
         get('retry-login').hidden = true;
-        get('login-status').textContent = 'Preparing secure login…';
+        setStatus('Preparing secure login…');
         try {
             const { response, result } = await authRequest();
             if (!response.ok) {
-                get('login-status').textContent = result.error || 'Login is unavailable. Try again later.';
+                setStatus(result.error || 'Login is unavailable. Try again later.');
                 get('retry-login').hidden = false;
                 return;
             }
@@ -174,11 +200,12 @@
             csrfToken = result.csrfToken;
             get('book-password').removeAttribute('aria-invalid');
             setReady(true);
-            get('login-status').textContent = '';
+            setStatus('');
+            // Password already verified in a previous visit: go straight to the browser location prompt.
             if (result.pendingLocation && result.requireLocation) {
-                showLocationStep(true);
-            } else {
-                showLocationStep(false);
+                get('open-book').disabled = true;
+                await completeWithLocation();
+                get('open-book').disabled = false;
             }
             try {
                 if (!sessionStorage.getItem('book_login_visit_sent')) {
@@ -187,9 +214,9 @@
                 }
             } catch { sendTrack('login_visit', { target: returnPath }); }
         } catch (error) {
-            get('login-status').textContent = error.name === 'TimeoutError'
+            setStatus(error.name === 'TimeoutError'
                 ? 'Connection timed out. Try again.'
-                : 'Could not prepare login. Check your connection and try again.';
+                : 'Could not prepare login. Check your connection and try again.');
             get('retry-login').hidden = false;
         } finally { preparing = false; }
     }
@@ -202,49 +229,48 @@
     });
     get('book-password').addEventListener('input', () => get('book-password').removeAttribute('aria-invalid'));
     get('retry-login').addEventListener('click', prepare);
-    get('allow-location').addEventListener('click', requestLocationAndComplete);
-    get('cancel-location').addEventListener('click', () => {
-        showLocationStep(false);
-        get('location-status').textContent = '';
-        get('book-password').focus();
-    });
     get('login-form').addEventListener('submit', async event => {
         event.preventDefault();
         if (submitting || preparing || !csrfToken) return;
         submitting = true;
         get('open-book').disabled = true;
         get('open-book').textContent = 'Opening…';
-        get('login-status').textContent = '';
+        setStatus('');
         try {
-            const clientMeta = await collectClientMeta();
+            const clientMeta = await getClientMeta();
             const { response, result } = await authRequest({
                 method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ action: 'login', password: get('book-password').value, csrfToken, clientMeta })
             });
             if (!response.ok || result.ok !== true) {
                 get('book-password').setAttribute('aria-invalid', 'true');
-                get('login-status').textContent = result.error || 'Could not sign in. Try again.';
+                setStatus(result.error || 'Could not sign in. Try again.');
                 if (response.status === 403) await prepare();
                 return;
             }
             get('book-password').value = '';
             if (result.needsLocation) {
-                showLocationStep(true);
-                requestLocationAndComplete();
+                get('open-book').textContent = 'Check location…';
+                // Straight to the permission prompt; failure shows one retry message instead of a separate screen.
+                const opened = await completeWithLocation();
+                if (!opened) {
+                    get('open-book').textContent = 'Try location again';
+                    return;
+                }
                 return;
             }
             location.replace(returnPath);
         } catch {
-            get('login-status').textContent = 'Could not connect. Check your connection and try again.';
+            setStatus('Could not connect. Check your connection and try again.');
         } finally {
             submitting = false;
             setReady(Boolean(csrfToken));
-            get('open-book').textContent = 'Open book';
+            if (get('open-book').textContent !== 'Try location again') get('open-book').textContent = 'Open book';
         }
     });
     if (!['http:', 'https:'].includes(location.protocol)) {
         setReady(false);
-        get('login-status').textContent = 'Server login needs a website URL. Run npm run dev, then open http://127.0.0.1:8766.';
+        setStatus('Server login needs a website URL. Run npm run dev, then open http://127.0.0.1:8766.');
         return;
     }
     prepare();
