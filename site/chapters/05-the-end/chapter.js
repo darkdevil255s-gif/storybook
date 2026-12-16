@@ -89,28 +89,74 @@
         return /^[\w .&()'-]+\.mp3$/i.test(song.file) ? song.file : '';
     }
 
+    function songLink(song) {
+        if (!song || typeof song.link !== 'string' || !song.link) return '';
+        try {
+            const url = new URL(song.link);
+            return url.protocol === 'https:' ? url.href : '';
+        } catch { return ''; }
+    }
+
     function buildSongs() {
         const list = get('song-list');
         list.replaceChildren();
         SONGS.forEach((song, index) => {
             const item = document.createElement('li');
             const available = Boolean(songFile(song));
-            const card = document.createElement('button');
-            card.type = 'button';
+            const link = songLink(song);
+            const card = document.createElement(available ? 'button' : 'div');
+            if (available) card.type = 'button';
             card.className = 'song-card' + (available ? '' : ' unavailable');
             card.dataset.index = String(index);
-            card.setAttribute('aria-label', available
-                ? 'Play ' + song.title + ', ' + song.stage
-                : song.title + ', ' + song.stage + '. Audio not added yet.');
-            card.innerHTML =
-                '<span class="song-number">' + String(index + 1).padStart(2, '0') + '</span>' +
-                '<span class="song-copy">' +
-                '<span class="song-title">' + escapeHtml(song.title) + '</span>' +
-                '<span class="song-stage">' + escapeHtml(song.stage || '') + '</span>' +
-                '<span class="song-line">' + escapeHtml(song.line || '') + '</span>' +
-                '</span>' +
-                '<span class="song-play" aria-hidden="true">' + (available ? '▶' : '–') + '</span>';
-            card.addEventListener('click', () => toggleSong(index));
+            if (available) {
+                card.setAttribute('aria-label', 'Play ' + song.title + ' by ' + song.artist);
+                card.addEventListener('click', () => toggleSong(index));
+            }
+            const number = document.createElement('span');
+            number.className = 'song-number';
+            number.textContent = String(index + 1).padStart(2, '0');
+
+            const copy = document.createElement('span');
+            copy.className = 'song-copy';
+            const title = document.createElement('span');
+            title.className = 'song-title';
+            title.textContent = song.title;
+            const artist = document.createElement('span');
+            artist.className = 'song-artist';
+            artist.textContent = song.artist || '';
+            const stage = document.createElement('span');
+            stage.className = 'song-stage';
+            stage.textContent = song.stage || '';
+            const line = document.createElement('span');
+            line.className = 'song-line';
+            line.textContent = song.line || '';
+            copy.append(title, artist, stage, line);
+
+            const trailing = document.createElement('span');
+            trailing.className = 'song-trailing';
+            if (link) {
+                const anchor = document.createElement('a');
+                anchor.className = 'song-link';
+                anchor.href = link;
+                anchor.target = '_blank';
+                anchor.rel = 'noopener noreferrer';
+                anchor.textContent = 'Listen';
+                anchor.setAttribute('aria-label', 'Listen to ' + song.title + ' by ' + song.artist + ' (opens in a new tab)');
+                anchor.addEventListener('click', event => {
+                    event.stopPropagation();
+                    window.BookTracker?.track('chapter_music', { chapter: '05-the-end', action: 'link', index: index + 1, target: song.title });
+                });
+                trailing.appendChild(anchor);
+            }
+            if (available) {
+                const play = document.createElement('span');
+                play.className = 'song-play';
+                play.setAttribute('aria-hidden', 'true');
+                play.textContent = '▶';
+                trailing.appendChild(play);
+            }
+
+            card.append(number, copy, trailing);
             item.appendChild(card);
             list.appendChild(item);
         });
@@ -166,7 +212,7 @@
         button.textContent = 'Opening…';
         get('lock-heart').classList.add('healed');
         window.BookTracker?.track('chapter_unlock_attempt', {
-            chapter: '05-the-end', chapterTitle: 'The End...?', success: true, attempt: 'last page', attemptNumber: 1
+            chapter: '05-the-end', chapterTitle: 'The End...?', success: true, attempt: 'goodbye kiddo', attemptNumber: 1
         });
         get('lock-screen').classList.add('fade-out');
         timers.later(() => {
@@ -180,6 +226,30 @@
             revealSections();
             window.BookTracker?.track('chapter_opened', { chapter: '05-the-end', chapterTitle: 'The End...?' });
         }, 700);
+    }
+
+    let wrongLockAttempts = 0;
+    function tryOpen() {
+        if (opened) return;
+        const input = get('end-password');
+        const status = get('end-lock-status');
+        const answer = input.value.trim().toLowerCase().replace(/\s+/g, ' ');
+        if (answer === 'goodbye kiddo') {
+            input.removeAttribute('aria-invalid');
+            status.textContent = '';
+            openChapter();
+            return;
+        }
+        wrongLockAttempts++;
+        input.setAttribute('aria-invalid', 'true');
+        status.textContent = answer
+            ? 'Not quite. Two words. The way this chapter ends.'
+            : 'Type the two words I keep saying to you.';
+        window.BookTracker?.track('chapter_unlock_attempt', {
+            chapter: '05-the-end', chapterTitle: 'The End...?', success: false,
+            attempt: input.value.trim().slice(0, 60), attemptNumber: wrongLockAttempts
+        });
+        input.focus();
     }
 
     function revealSections() {
@@ -216,7 +286,11 @@
         syncToc();
         wirePulse();
         buildSongs();
-        get('open-last').addEventListener('click', openChapter);
+        get('end-unlock').addEventListener('submit', event => {
+            event.preventDefault();
+            tryOpen();
+        });
+        get('end-password').addEventListener('input', () => get('end-password').removeAttribute('aria-invalid'));
         const audio = get('bg-music');
         audio.addEventListener('play', paintCards);
         audio.addEventListener('pause', () => {

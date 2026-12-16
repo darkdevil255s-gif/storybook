@@ -68,8 +68,14 @@
             <h1 id="lock-title">The End<span class="ellipsis">...?</span></h1>
             <p class="end-tagline">Some people become memories before we're ready to let them go.</p>
             <p class="end-date">A story written between 2021 and 2026.</p>
-            <button id="open-last" class="end-open" type="button">Open the last chapter</button>
-            <p class="end-note">This one has no password. You've earned the last page.</p>
+            <form id="end-unlock" class="end-unlock" novalidate>
+                <label class="end-unlock-label" for="end-password">Two words, the way I say goodbye to you</label>
+                <input id="end-password" type="password" placeholder="type them here" autocomplete="off"
+                    autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40"
+                    aria-describedby="end-lock-status">
+                <button id="open-last" class="end-open" type="submit">Open the last chapter</button>
+                <p id="end-lock-status" class="end-lock-status" role="status" aria-live="polite"></p>
+            </form>
         </div>
     </section>
 
@@ -350,7 +356,7 @@
                 <p class="beat">I know that.</p>
                 <p>And God, sometimes I wish I hadn&#x27;t said no.</p>
                 <p>But I also remember why I did.</p>
-                <p>You were younger, and I didn&#x27;t think it was right for me to reciprocate those feelings at that point.</p>
+                <p>You were seventeen. I was four years older. In my head, that settled it, and I didn&#x27;t think it was right for me to reciprocate those feelings at that point.</p>
                 <p>I thought I was doing the sensible thing.</p>
                 <p>I still don&#x27;t know what would have happened if things had been different.</p>
                 <p class="beat">Maybe nothing.</p>
@@ -487,7 +493,7 @@
                 <p class="beat">You asking me for little things.</p>
                 <p>And me being ready to do absolutely anything for you.</p>
                 <p>I always said that if you needed something, I&#x27;d be there.</p>
-                <p>I even joked that I&#x27;d happily be your servant, hold your shoes, massage your feet, do whatever you asked.</p>
+                <p>I meant every version of that. The shoes, the little tasks, all of it. You already know the list by heart, so I won&#x27;t write it out again.</p>
                 <p class="beat">And I meant it.</p>
                 <p>But somewhere along the way, I started confusing being available with having a place in your life.</p>
                 <p>I started believing that as long as I was there, there might always be a possibility.</p>
@@ -525,7 +531,7 @@
                 <p class="beat">She loved holding his hand.</p>
                 <p>She used to hug him tight just to hear his heartbeat.</p>
                 <p>She eventually gathered the courage to tell him she loved him.</p>
-                <p>He didn&#x27;t reciprocate because she was younger, and he thought it was the right thing to do.</p>
+                <p>He didn&#x27;t reciprocate. She was seventeen and he was four years older, and he thought that was the right thing to do.</p>
                 <p class="beat">Then life happened.</p>
                 <p class="beat">She found someone else.</p>
                 <p class="beat">He cried.</p>
@@ -561,6 +567,9 @@
                     <span class="end-section-chevron" aria-hidden="true"></span>
                 </summary>
                 <div class="end-section-body">
+                    <p class="closing-line">The End...?</p>
+                    <p>Some people become memories before we&#x27;re ready to let them go.</p>
+                    <p>A story written between 2021 and 2026.</p>
                 </div>
             </details>
             <details class="end-section" data-reveal data-index="11">
