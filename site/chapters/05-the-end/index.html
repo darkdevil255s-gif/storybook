@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="description" content="Chapter V. The End...? The last page of a private story.">
+    <title>The End...?</title>
+    <link rel="stylesheet" href="../../assets/chapter.css">
+    <link rel="stylesheet" href="../../assets/book-session.css">
+    <script src="../../assets/book-session.js" defer></script>
+    <link rel="stylesheet" href="chapter.css">
+    <script src="../../assets/chapter-tools.js" defer></script>
+    <script src="songs.js" defer></script>
+    <script src="chapter.js" defer></script>
+</head>
+
+<body>
+    <a class="book-back" href="../../index.html">← Back to book</a>
+    <audio id="bg-music" loop preload="none"></audio>
+    <button id="music-toggle" class="music-toggle" type="button" aria-pressed="false"
+        data-playing-label="Pause song" data-paused-label="Play song" data-error-label="Retry song" hidden>Play song</button>
+
+    <noscript>
+        <div class="book-script-warning">
+            <p>Enable JavaScript to open the last chapter.</p>
+            <a href="../../index.html">Back to book</a>
+        </div>
+    </noscript>
+
+    <svg class="heart-defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+            <linearGradient id="heart-rose" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#e2aebf" />
+                <stop offset="45%" stop-color="#c97b93" />
+                <stop offset="100%" stop-color="#8e4a61" />
+            </linearGradient>
+            <path id="heart-path" d="M50 92 C50 92 4 66 4 34 C4 16 17 6 30 6 C40 6 47 12 50 19 C53 12 60 6 70 6 C83 6 96 16 96 34 C96 66 50 92 50 92 Z" />
+            <!-- The seam runs down the middle, so stitches cross it like a real repair. -->
+            <path id="heart-seam" d="M50 22 L50 88" />
+        </defs>
+    </svg>
+
+    <div id="heart-scene" aria-hidden="true">
+        <div class="heart-glow"></div>
+        <div class="heart-particles"></div>
+    </div>
+
+    <!-- ==================== LOCK ==================== -->
+    <section id="lock-screen" class="end-lock" aria-labelledby="lock-title">
+        <div class="end-lock-inner">
+            <div class="heart heart-lock" id="lock-heart" aria-hidden="true">
+                <svg class="heart-svg" viewBox="0 0 100 96" aria-hidden="true" focusable="false">
+                    <use href="#heart-path" class="heart-fill" fill="url(#heart-rose)" />
+                    <use href="#heart-path" class="heart-outline" />
+                    <use href="#heart-seam" class="heart-seam" />
+                    <g class="heart-stitches">
+                        <line x1="44" y1="30" x2="56" y2="34" />
+                        <line x1="44" y1="41" x2="56" y2="45" />
+                        <line x1="44" y1="52" x2="56" y2="56" />
+                        <line x1="44" y1="63" x2="56" y2="67" />
+                        <line x1="44" y1="74" x2="56" y2="78" />
+                    </g>
+                </svg>
+            </div>
+            <p class="chapter-marker">Chapter V · The last page</p>
+            <h1 id="lock-title">The End<span class="ellipsis">...?</span></h1>
+            <p class="end-tagline">Some people become memories before we're ready to let them go.</p>
+            <p class="end-date">A story written between 2021 and 2026.</p>
+            <button id="open-last" class="end-open" type="button">Open the last chapter</button>
+            <p class="end-note">This one has no password. You've earned the last page.</p>
+        </div>
+    </section>
+
+    <!-- ==================== CHAPTER ==================== -->
+    <main id="end-screen" hidden inert aria-hidden="true">
+        <header class="end-cover">
+            <p class="chapter-marker">Chapter V</p>
+            <h1 id="chapter-title" tabindex="-1">The End<span class="ellipsis">...?</span></h1>
+            <p class="end-tagline">Some people become memories before we're ready to let them go.</p>
+            <p class="end-date">A story written between 2021 and 2026.</p>
+        </header>
+
+        <article class="end-letter" aria-label="The last chapter">
+            <nav class="end-toc" aria-label="Sections in this chapter" id="end-toc">
+                <p class="end-toc-label">Sections</p>
+                <div class="end-toc-list" id="end-toc-list"></div>
+            </nav>
+            <details class="end-section" data-reveal data-index="1" open>
+                <summary class="end-section-summary">
+                    <span class="end-section-number">01</span>
+                    <span class="end-section-heading">
+                        <span class="end-section-title">The one I kept coming back to</span>
+                        <span class="end-section-blurb">Nine days earlier. A message you probably forgot.</span>
+                    </span>
+                    <span class="end-section-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="end-section-body">
+                    <p class="section-date">9 December</p>
+                <p>There&#x27;s something else I want to revisit.</p>
+                <p>Back in July 2025, I had sent you something.</p>
+                <p>I don&#x27;t know whether you remember the exact message, but I was going through some old memories. I remembered that incident when neighbour&#x27;s small kid had slapped me or something.</p>
+                <p class="beat">And the way you reacted.</p>
+                <p class="beat">The way you scolded her.</p>
+                <p class="beat">Damn.</p>
+                <p>I&#x27;d never seen you that angry before.</p>
+                <p>I remember thinking that I&#x27;d never felt someone care about me like that.</p>
+                <p class="beat">It was different.</p>
+                <p>And that memory made me realise how much I still valued having you in my life.</p>
+                <p class="beat">But I also confessed something.</p>
+                <p>I told you that I knew you had once felt differently about me. That perhaps those feelings weren&#x27;t there anymore, and that you might have fallen for someone else.</p>
+                <p>I told you I should probably stop hoping that things would ever return to how they were.</p>
+                <p>I even told you that sometimes I felt like a creepy neighbour.</p>
+                <p class="beat">Remember that?</p>
+                <p>I kept thinking about the way I&#x27;d behaved the previous Sunday. The way I continued clinging to you even when I wasn&#x27;t sure whether you were comfortable.</p>
+                <p class="beat">I felt terrible.</p>
+                <p>I genuinely started seeing myself as someone I never wanted to become.</p>
+                <p class="beat">I apologised.</p>
+                <p>And then I said something I meant with all my heart.</p>
+                <p>That I would always be just a call away.</p>
+                <p>You could do whatever you wanted. I&#x27;d somehow convince myself that you weren&#x27;t mine, but I&#x27;d still be there if you needed me.</p>
+                <p class="beat">I wasn&#x27;t expecting an answer.</p>
+                <p class="beat">I wasn&#x27;t expecting a confession.</p>
+                <p>I just wanted to get it off my chest.</p>
+                <p>And your response was:</p>
+                <p class="quote-line">&quot;Yaa suree, I know. You&#x27;ll always be there.&quot;</p>
+                <p class="beat">That&#x27;s it.</p>
+                <p class="beat">A small reply.</p>
+                <p>And maybe you thought it was enough.</p>
+                <p>But do you know how that feels?</p>
+                <p>Even now, when I write something this personal, when I open up about things I generally wouldn&#x27;t tell anyone, I don&#x27;t know what happens on your side.</p>
+                <p class="beat">I know you read it.</p>
+                <p class="beat">I know you sometimes respond.</p>
+                <p>But I can&#x27;t tell whether you&#x27;re actually feeling something or simply trying to acknowledge what I&#x27;ve said without getting into it.</p>
+                <p>And slowly, that has made me numb.</p>
+                <p>I genuinely feel like I should stop trying.</p>
+                <p class="beat">Not because I suddenly stopped caring.</p>
+                <p>But because I don&#x27;t know what I&#x27;m trying for anymore.</p>
+                <p>All I ever wanted was to be happy around you.</p>
+                <p class="beat">That&#x27;s it.</p>
+                <p>I wanted to laugh with you, talk to you, tease you, help you with your little things and have those stupid conversations that would make an ordinary day feel special.</p>
+                <p class="beat">I miss the old Kiddo.</p>
+                <p>The girl who used to find ways to stay connected to me.</p>
+                <p>Remember how I&#x27;d call you guys almost every day?</p>
+                <p>There was never anything important to discuss. I just wanted to hear your voice.</p>
+                <p class="beat">And you loved those calls.</p>
+                <p>You&#x27;d listen, talk, laugh, and somehow make me feel like I was someone you genuinely wanted around.</p>
+                <p>Now, sometimes, it feels like we&#x27;re strangers.</p>
+                <p class="beat">Not completely.</p>
+                <p>We know too much about each other for that.</p>
+                <p>But we&#x27;re no longer the people who could casually reach out without thinking twice.</p>
+                <p class="beat">And that hurts.</p>
+                </div>
+            </details>
+            <details class="end-section" data-reveal data-index="0">
+                <summary class="end-section-summary">
+                    <span class="end-section-number">02</span>
+                    <span class="end-section-heading">
+                        <span class="end-section-title">One quiet morning</span>
+                        <span class="end-section-blurb">Where it starts, eleven days before the end.</span>
+                    </span>
+                    <span class="end-section-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="end-section-body">
+                    <p class="section-date">11 December</p>
+                <p class="beat">Boy.</p>
+                <p>I know you cried after reading the previous chapter.</p>
+                <p>You even said you wanted to read more if I ever wrote anything ahead.</p>
+                <p>But you know what I&#x27;ve been thinking?</p>
+                <p>Maybe it wasn&#x27;t really the words that made you cry. Maybe it was the song. Maybe it brought back some memories, some feelings, some version of us that you hadn&#x27;t thought about in a while.</p>
+                <p class="beat">I don&#x27;t know.</p>
+                <p>And honestly, I&#x27;m scared to ask whether you felt anything while reading it. Whether you missed something too, or whether you were simply remembering an old chapter of your life.</p>
+                <p>Sometimes I feel you enjoy the attention I give you. You like knowing that someone cares, someone notices the smallest things about you, someone is always willing to do things for you.</p>
+                <p>But at the same time, you keep yourself guarded.</p>
+                <p>Maybe that&#x27;s unfair of me to say. I don&#x27;t know what&#x27;s happening inside your head. But that&#x27;s how it feels from where I&#x27;m standing.</p>
+                <p>I know you&#x27;re not always in the mood to talk. That&#x27;s completely fine. I don&#x27;t expect you to be available all the time.</p>
+                <p>But sometimes, when you&#x27;re in a different mood, you treat my words like they&#x27;re just jokes.</p>
+                <p>Yes, I flirt with you. Yes, I tease you. But you should know that when I say something affectionate, I&#x27;m rarely saying it just for fun.</p>
+                <p>There&#x27;s a difference between joking around and hiding genuine feelings behind a joke.</p>
+                <p>And I don&#x27;t think I&#x27;ve ever learnt how to do the latter with you.</p>
+                <p class="beat">Remember Goa?</p>
+                <p class="beat">I don&#x27;t think you do.</p>
+                <p>Before going to the club, Dad and your brother weren&#x27;t feeling well. I probably shouldn&#x27;t say this, but I was genuinely devastated.</p>
+                <p class="beat">Not because of the club itself.</p>
+                <p>I was scared that our plans of going out together would fall apart. Or worse, that everyone would go and I&#x27;d miss the chance to spend that time with you.</p>
+                <p>I know how selfish that sounds, but that&#x27;s honestly what was going through my mind.</p>
+                <p class="beat">And then you called.</p>
+                <p>It sounds like such a small thing, doesn&#x27;t it?</p>
+                <p class="beat">But it made me feel better.</p>
+                <p>Even at the beginning of that trip, I know you felt I was avoiding you.</p>
+                <p class="beat">And you weren&#x27;t entirely wrong.</p>
+                <p class="beat">I was trying to.</p>
+                <p>Not because I didn&#x27;t want to be around you, but because I wanted to stop feeling the way I did.</p>
+                <p>The same thing happened around your brother&#x27;s birthday in 2024.</p>
+                <p>Remember when he was nowhere to be found and we went around looking for him?</p>
+                <p>That was another period when I was trying to make myself emotionally numb. I was deliberately trying to avoid getting too close to you.</p>
+                <p class="beat">And you noticed.</p>
+                <p>You cried on the bike because you felt something was wrong.</p>
+                <p>Later, you even asked me what had happened.</p>
+                <p>I didn&#x27;t know what to tell you.</p>
+                <p>How could I explain that I was trying to stay away from the very person I wanted to be around?</p>
+                <p>Even before the Ray, I was doing the same thing.</p>
+                <p>I was trying to control myself, trying not to make things obvious, trying not to let my feelings ruin the trip.</p>
+                <p>But then I thought, why should I let my own confusion ruin everyone&#x27;s time?</p>
+                <p>So I started messing around with you more than I usually did.</p>
+                <p class="beat">You noticed that too.</p>
+                <p>The next morning, when we were alone, you asked me about it.</p>
+                <p>You probably never realised how hard I had been trying during all those occasions.</p>
+                <p>I wanted to be close to you.</p>
+                <p>At the same time, I was trying desperately not to be.</p>
+                <p>And somehow, you always noticed the difference.</p>
+                </div>
+            </details>
+            <details class="end-section" data-reveal data-index="2">
+                <summary class="end-section-summary">
+                    <span class="end-section-number">03</span>
+                    <span class="end-section-heading">
+                        <span class="end-section-title">The day you claimed me again</span>
+                        <span class="end-section-blurb">A short walk, and a small sentence with weight.</span>
+                    </span>
+                    <span class="end-section-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="end-section-body">
+                    <p class="section-date">13 December</p>
+                <p class="beat">Today we walked together.</p>
+                <p>I don&#x27;t even know why these little interactions affect me so much.</p>
+                <p>You were saying that I&#x27;m not allowed to help anyone else except you.</p>
+                <p class="beat">God.</p>
+                <p>I love that little sense of haq you sometimes show.</p>
+                <p>That casual way of claiming my attention, as if it&#x27;s the most natural thing in the world.</p>
+                <p>For a moment, I felt that old familiarity again.</p>
+                <p>That feeling of being someone special to you.</p>
+                <p>And then, while trying to understand whether you actually wanted me around, I asked if you wanted to stay.</p>
+                <p class="beat">You said no.</p>
+                <p>And just like that, back to square one.</p>
+                <p>I don&#x27;t know why I keep doing this.</p>
+                <p>One little moment makes me feel like everything is still there, and the next one reminds me that perhaps I&#x27;m the only person attaching so much meaning to it.</p>
+                </div>
+            </details>
+            <details class="end-section" data-reveal data-index="3">
+                <summary class="end-section-summary">
+                    <span class="end-section-number">04</span>
+                    <span class="end-section-heading">
+                        <span class="end-section-title">The sweater</span>
+                        <span class="end-section-blurb">Fourteen days. The coldest night of the year.</span>
+                    </span>
+                    <span class="end-section-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="end-section-body">
+                    <p class="section-date">14 December</p>
+                <p class="beat">Why, God?</p>
+                <p>I had actually decided not to call you today.</p>
+                <p>The previous nights, I&#x27;d called and you&#x27;d said no to coming out. So I thought I&#x27;d leave it.</p>
+                <p class="beat">But then you spotted me.</p>
+                <p class="beat">And we walked.</p>
+                <p class="beat">You said it was cold.</p>
+                <p class="beat">I gave you my sweater</p>
+                <p>And damn it, why couldn&#x27;t I control myself and simply tell you to keep what I had?</p>
+                <p>You looked so fucking cute in that.</p>
+                <p>When you returned it, all I wanted to say was that you could keep it if you wanted.</p>
+                <p>I didn&#x27;t even wear it back immediately.</p>
+                <p>And then, like an absolute idiot, I took a little sniff of it.</p>
+                <p class="beat">God.</p>
+                <p class="beat">I miss you, yrrrr.</p>
+                <p class="beat">I miss hugging you.</p>
+                <p>I miss having your arms around me.</p>
+                <p>I miss those moments when you would simply come close without either of us having to think about what it meant.</p>
+                <p>Sometimes I wonder how something as simple as walking together can leave me feeling this much.</p>
+                <p class="beat">And the worst part?</p>
+                <p class="beat">I don&#x27;t even sleep properly sometimes.</p>
+                <p>And when I do, somehow, you&#x27;re there.</p>
+                <p class="beat">In one dream or another.</p>
+                <p>I don&#x27;t know how long my brain intends to keep doing this to me.</p>
+                </div>
+            </details>
+            <details class="end-section" data-reveal data-index="4">
+                <summary class="end-section-summary">
+                    <span class="end-section-number">05</span>
+                    <span class="end-section-heading">
+                        <span class="end-section-title">The last good night</span>
+                        <span class="end-section-blurb">Fifteen days in. Nothing heavy. Just a laugh.</span>
+                    </span>
+                    <span class="end-section-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="end-section-body">
+                    <p class="section-date">15 December</p>
+                <p>I came to your home at night. I was bored.</p>
+                <p>Played with the kid. Saw some memes with you. We had a laugh.</p>
+                <p class="beat">Some of my best times in the past few days. Thanks a lot for that, kiddo.</p>
+                </div>
+            </details>
+            <details class="end-section" data-reveal data-index="4">
+                <summary class="end-section-summary">
+                    <span class="end-section-number">06</span>
+                    <span class="end-section-heading">
+                        <span class="end-section-title">The things I never understood</span>
+                        <span class="end-section-blurb">A wedding, a dance you skipped, a question with no answer.</span>
+                    </span>
+                    <span class="end-section-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="end-section-body">
+                <p>There&#x27;s something from 2022 that I still think about.</p>
+                <p>Remember when I asked why you didn&#x27;t dance at Didi&#x27;s wedding?</p>
+                <p>That day, I was with everyone. You guys were discussing the wedding, the performances, and your time in Lonavala.</p>
+                <p>But for some reason, both those memories made me feel left out.</p>
+                <p>Even when I was surrounded by everyone, I felt alone.</p>
+                <p>And while listening to the discussion about the dance performances, I remembered Chulu&#x27;s wedding.</p>
+                <p>You probably don&#x27;t realise how amazing I felt watching you dance there.</p>
+                <p>You knew absolutely nothing about the performance, yet you danced with so much energy. I couldn&#x27;t stop looking at you.</p>
+                <p>But at Didi&#x27;s wedding, you didn&#x27;t participate in the performance where you were paired with me.</p>
+                <p>You did other parts, but not that one.</p>
+                <p class="beat">I don&#x27;t know why.</p>
+                <p>At that time, we had our own complicated history. You had someone in your life around May, if I remember correctly.</p>
+                <p>Perhaps you simply didn&#x27;t want to be paired with me.</p>
+                <p class="beat">Perhaps it was something entirely different.</p>
+                <p class="beat">I never really knew.</p>
+                <p class="beat">But I remember feeling disappointed.</p>
+                <p>It&#x27;s funny how the smallest things stay with us.</p>
+                </div>
+            </details>
+            <details class="end-section" data-reveal data-index="5">
+                <summary class="end-section-summary">
+                    <span class="end-section-number">07</span>
+                    <span class="end-section-heading">
+                        <span class="end-section-title">The day you came back</span>
+                        <span class="end-section-blurb">The one time the old Kiddo returned.</span>
+                    </span>
+                    <span class="end-section-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="end-section-body">
+                <p>And then came the day you read the previous chapter.</p>
+                <p>For a moment, I felt like the old Kiddo was back.</p>
+                <p class="beat">God, that uneven English of yours.</p>
+                <p>The way you reacted, the way you spoke, the way you cried again.</p>
+                <p class="beat">I missed that.</p>
+                <p>I don&#x27;t know whether it was my words, the memories they brought back, or the song playing alongside them.</p>
+                <p class="beat">Maybe it was all three.</p>
+                <p>You also asked me a few things that day.</p>
+                <p>And honestly, I wasn&#x27;t able to answer truthfully.</p>
+                <p>Not because I wanted to hide something from you.</p>
+                <p>I just didn&#x27;t know how to put everything into words.</p>
+                <p>You said you were never uncomfortable around me.</p>
+                <p>But we both know there have been moments when I&#x27;ve crossed boundaries, when I&#x27;ve been too clingy, when I&#x27;ve failed to understand whether you wanted the same closeness I did.</p>
+                <p>I don&#x27;t want you to think that everything was your fault or that you somehow encouraged every single thing.</p>
+                <p class="beat">I have my share of responsibility.</p>
+                <p>I have spent so much time imagining myself as this creepy person around you that sometimes I genuinely don&#x27;t know how to look at myself in those memories.</p>
+                <p>And I don&#x27;t want you to think that your feelings back then were a mistake either.</p>
+                <p class="beat">You had feelings once.</p>
+                <p class="beat">I know that.</p>
+                <p>And God, sometimes I wish I hadn&#x27;t said no.</p>
+                <p>But I also remember why I did.</p>
+                <p>You were younger, and I didn&#x27;t think it was right for me to reciprocate those feelings at that point.</p>
+                <p>I thought I was doing the sensible thing.</p>
+                <p>I still don&#x27;t know what would have happened if things had been different.</p>
+                <p class="beat">Maybe nothing.</p>
+                <p class="beat">Maybe everything.</p>
+                <p class="beat">We&#x27;ll never know.</p>
+                <p>And perhaps that&#x27;s one of the hardest parts of this entire story.</p>
+                <p>Some things never got a chance to happen.</p>
+                </div>
+            </details>
+            <details class="end-section" data-reveal data-index="6">
+                <summary class="end-section-summary">
+                    <span class="end-section-number">08</span>
+                    <span class="end-section-heading">
+                        <span class="end-section-title">The uncomfortable truth</span>
+                        <span class="end-section-blurb">The part he could not keep hiding.</span>
+                    </span>
+                    <span class="end-section-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="end-section-body">
+                <p>Now comes something I haven&#x27;t been entirely honest about.</p>
+                <p>Before that, though, one thing I never want to defend, only admit.</p>
+                <p>You are the only person who has ever taken over my head and overridden my defaults. There is a song that matches it almost too well: &quot;I hate you, I love you, I hate that I love you.&quot;</p>
+                <p>Not hate. Nothing close to it. Just this. You compromised me, quietly, and I never learned how to undo it.</p>
+                <p>You asked me whether I had someone else.</p>
+                <p class="beat">Yes.</p>
+                <p class="beat">I do.</p>
+                <p>It&#x27;s been quite some time that we&#x27;ve been together. My family knows about her.</p>
+                <p class="beat">And I told you something different.</p>
+                <p class="beat">I know.</p>
+                <p>I remember 2023, when I went to Pune during Ganpati.</p>
+                <p class="beat">I couldn&#x27;t stay there.</p>
+                <p>I was missing you so much that I came back.</p>
+                <p>And when I told you I had someone, you were in a relationship yourself.</p>
+                <p class="beat">But you cried.</p>
+                <p class="beat">You cried uncontrollably.</p>
+                <p>I remember the video call at night when I was in Pune, your voice, the tears, and how you kept saying you didn&#x27;t know why you were crying.</p>
+                <p class="beat">I knew why.</p>
+                <p class="beat">I think you knew too.</p>
+                <p class="beat">But neither of us said it.</p>
+                <p>And now, when I look back, I wonder why I still hold onto that memory so tightly.</p>
+                <p class="beat">Why you?</p>
+                <p>That&#x27;s something even I haven&#x27;t been able to answer.</p>
+                <p>I&#x27;ve never really understood why my feelings around you have been so different.</p>
+                <p>I&#x27;ve never been someone who could easily look at someone and develop an attraction.</p>
+                <p>I don&#x27;t know how to explain it.</p>
+                <p>But with you, something always seemed to override my usual way of thinking.</p>
+                <p>Even when I was with someone else, those old feelings never completely disappeared.</p>
+                <p>And that&#x27;s something I need to take responsibility for.</p>
+                <p>It&#x27;s unfair to the person I&#x27;m with if I&#x27;m emotionally holding onto a possibility with someone else.</p>
+                <p>It&#x27;s unfair to you if I keep giving you reasons to believe that there&#x27;s something waiting for us when I haven&#x27;t even figured out my own life.</p>
+                <p class="beat">I don&#x27;t want to romanticise that.</p>
+                <p>I don&#x27;t want to pretend that having feelings makes everything okay.</p>
+                <p>I just want to admit that I haven&#x27;t resolved this part of myself.</p>
+                <p class="beat">And I don&#x27;t know why.</p>
+                </div>
+            </details>
+            <details class="end-section" data-reveal data-index="7">
+                <summary class="end-section-summary">
+                    <span class="end-section-number">09</span>
+                    <span class="end-section-heading">
+                        <span class="end-section-title">What I want you to understand</span>
+                        <span class="end-section-blurb">About worth, and talking before assuming.</span>
+                    </span>
+                    <span class="end-section-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="end-section-body">
+                <p>You once mentioned that you felt you had ruined the lives of so many people.</p>
+                <p>You used words like, &quot;Kiti lokanchi life barbad karnar?&quot;</p>
+                <p>I don&#x27;t know what made you think that way about yourself.</p>
+                <p>But I wish you&#x27;d stop speaking to yourself like that.</p>
+                <p class="beat">You deserve to be heard.</p>
+                <p class="beat">You deserve to be understood.</p>
+                <p>And you deserve to have someone you can talk to without feeling judged.</p>
+                <p>One thing I&#x27;ve learnt over all these years is that avoiding a conversation doesn&#x27;t necessarily make the problem disappear.</p>
+                <p>Sometimes it simply transfers the confusion to the other person.</p>
+                <p class="beat">You assume something.</p>
+                <p class="beat">They assume something else.</p>
+                <p>And before either of you realises it, you&#x27;re both hurting over things that could perhaps have been clarified with one honest conversation.</p>
+                <p class="beat">Communication matters.</p>
+                <p>If something is bothering you, talk about it.</p>
+                <p class="beat">If you need time, say so.</p>
+                <p>If you&#x27;re not ready to discuss something, that&#x27;s fine too.</p>
+                <p>Take your time. Gather yourself. But don&#x27;t convince yourself that staying silent is always the kinder option.</p>
+                <p>And please, if you&#x27;re carrying thoughts about having ruined people&#x27;s lives, talk to someone you trust.</p>
+                <p>I would genuinely love to listen to you. I love our deeper conversations, and I would happily sit and hear you out.</p>
+                <p>If you want my honest suggestion, it would be your brother. Not right now, after his exams. I know he is young. But for a girl, I don&#x27;t trust other girls to keep a secret, and I don&#x27;t trust other boys either. People can use these things against you.</p>
+                <p>And I know how it sounds if you tell anyone about us. The first instinct will be &quot;stay away from that boy.&quot; You will still wonder whether some of it was your fault. It wasn&#x27;t.</p>
+                <p>I can&#x27;t be your therapist, and I don&#x27;t want you to feel that you have to depend on me to work through everything.</p>
+                <p class="beat">Just please don&#x27;t keep everything inside.</p>
+                <p class="beat">You deserve better than that.</p>
+                <p>I am here if you ever want to talk about any of this. I can&#x27;t promise I can make it right. But you should know I am here.</p>
+                <p class="beat">At least until the 25th of December.</p>
+                <p>And about the person you were previously with, I don&#x27;t know the entire story.</p>
+                <p>But from what you&#x27;ve told me, I felt there was a double standard.</p>
+                <p>If someone expects you to stay away from certain people because they make him uncomfortable, he should be willing to follow the same expectations himself.</p>
+                <p>A relationship cannot survive on one person&#x27;s sacrifices and the other&#x27;s convenience.</p>
+                <p>And a hard thing I have to say, because nobody else will tell you: most men stay friends with a girl because they are waiting for an opening. If any of the boys you trust say otherwise, ask yourself why they hesitated first.</p>
+                <p>You deserve someone who does not make you do that arithmetic.</p>
+                <p>I hope someday you find someone with whom you never have to question your worth.</p>
+                <p class="beat">Someone who communicates.</p>
+                <p>Someone who makes you feel safe enough to be yourself.</p>
+                <p>Someone who chooses you without making you feel guilty for wanting to be chosen.</p>
+                <p class="beat">You deserve that.</p>
+                </div>
+            </details>
+            <details class="end-section" data-reveal data-index="8">
+                <summary class="end-section-summary">
+                    <span class="end-section-number">10</span>
+                    <span class="end-section-heading">
+                        <span class="end-section-title">Why I kept the door open</span>
+                        <span class="end-section-blurb">The possibility he has to put down.</span>
+                    </span>
+                    <span class="end-section-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="end-section-body">
+                <p class="beat">There&#x27;s one last thing.</p>
+                <p>Remember when you once said something about us meeting after our respective marriages?</p>
+                <p>Something along the lines of:</p>
+                <p class="quote-line">&quot;Aple veg vegle lagna zalya nntr jevha bhetu, aaplya navra baykola sangu tumhi tikde ja, amhi aamcha gondhal ghalto.&quot;</p>
+                <p>I don&#x27;t know whether you remember saying it.</p>
+                <p class="beat">But I do.</p>
+                <p>And I think that sentence became one of the reasons I kept imagining that perhaps there was still time.</p>
+                <p>That perhaps, even if things weren&#x27;t possible now, we could at least enjoy each other&#x27;s company until life eventually took us in different directions.</p>
+                <p class="beat">I know how that sounds.</p>
+                <p>I know there is no guarantee of a future.</p>
+                <p>I know we have our own lives, our families, our responsibilities and people who deserve honesty from us.</p>
+                <p>For a long time, though, I kept telling myself that we rarely met anyway. We barely talked. So why couldn&#x27;t we simply be happy during whatever little time we had?</p>
+                <p class="beat">But perhaps I was being selfish.</p>
+                <p>Perhaps I was keeping that door open because I wasn&#x27;t ready to close it myself.</p>
+                <p>Perhaps every little sign of affection gave me another reason to wait.</p>
+                <p>You saying I wasn&#x27;t allowed to help anyone else.</p>
+                <p class="beat">You wanting me to stay.</p>
+                <p class="beat">You holding my hand.</p>
+                <p class="beat">You asking me for little things.</p>
+                <p>And me being ready to do absolutely anything for you.</p>
+                <p>I always said that if you needed something, I&#x27;d be there.</p>
+                <p>I even joked that I&#x27;d happily be your servant, hold your shoes, massage your feet, do whatever you asked.</p>
+                <p class="beat">And I meant it.</p>
+                <p>But somewhere along the way, I started confusing being available with having a place in your life.</p>
+                <p>I started believing that as long as I was there, there might always be a possibility.</p>
+                <p>And maybe that&#x27;s what I need to let go of.</p>
+                <p class="beat">Not you as a person.</p>
+                <p class="beat">Not the memories.</p>
+                <p>But the possibility I&#x27;ve been holding onto for so long.</p>
+                <p>Because God, why does this feel like a breakup when there was never really a relationship to begin with?</p>
+                <p>Why does letting go hurt this much when there was never anything official to lose?</p>
+                <p>Why does it feel like I&#x27;m saying goodbye to someone I&#x27;ve never actually had?</p>
+                <p class="beat">I don&#x27;t know.</p>
+                <p class="beat">But perhaps it&#x27;s time.</p>
+                </div>
+            </details>
+            <details class="end-section" data-reveal data-index="9">
+                <summary class="end-section-summary">
+                    <span class="end-section-number">11</span>
+                    <span class="end-section-heading">
+                        <span class="end-section-title">The whole story, start to finish</span>
+                        <span class="end-section-blurb">Everything, in the fewest words.</span>
+                    </span>
+                    <span class="end-section-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="end-section-body">
+                <p>If someone ever asked me what happened between us, I think I&#x27;d describe it like this.</p>
+                <p class="beat">A boy met a girl.</p>
+                <p>He liked her from the time he first saw her, although neither of them knew what that would eventually become.</p>
+                <p class="beat">Years passed.</p>
+                <p>They grew up around each other, became friends, drifted apart and somehow found their way back.</p>
+                <p class="beat">She started noticing him differently.</p>
+                <p>She got jealous when she saw other girls getting close to him, not knowing they were his cousins.</p>
+                <p class="beat">He started talking to her.</p>
+                <p class="beat">They grew closer.</p>
+                <p>She would fall asleep around him like it was the safest place in the world.</p>
+                <p class="beat">She loved holding his hand.</p>
+                <p>She used to hug him tight just to hear his heartbeat.</p>
+                <p>She eventually gathered the courage to tell him she loved him.</p>
+                <p>He didn&#x27;t reciprocate because she was younger, and he thought it was the right thing to do.</p>
+                <p class="beat">Then life happened.</p>
+                <p class="beat">She found someone else.</p>
+                <p class="beat">He cried.</p>
+                <p>They grew apart, but never completely disappeared from each other&#x27;s lives.</p>
+                <p>She stood up for him when others disrespected him.</p>
+                <p class="beat">He took her side.</p>
+                <p>She cared for him in ways he had never experienced before.</p>
+                <p>He found himself doing the smallest things for her, carrying her shoes, helping with her work, looking after her whenever he could.</p>
+                <p class="beat">Eventually, he found someone too.</p>
+                <p>And somewhere along the way, they both lost the version of each other they once knew.</p>
+                <p class="beat">She was single again.</p>
+                <p class="beat">He was no longer.</p>
+                <p class="beat">They still had their moments.</p>
+                <p class="beat">The occasional hug.</p>
+                <p class="beat">The little conversations.</p>
+                <p class="beat">The teasing.</p>
+                <p class="beat">The memories.</p>
+                <p class="beat">The things they never said.</p>
+                <p>And despite everything, they never really got to be together again.</p>
+                <p class="beat">Perhaps they weren&#x27;t meant to.</p>
+                <p>Perhaps they simply met at the wrong time.</p>
+                <p>Or perhaps they were two people who cared about each other but never figured out what to do with those feelings.</p>
+                <p class="beat">I don&#x27;t know.</p>
+                </div>
+            </details>
+            <details class="end-section" data-reveal data-index="10">
+                <summary class="end-section-summary">
+                    <span class="end-section-number">12</span>
+                    <span class="end-section-heading">
+                        <span class="end-section-title">The End...?</span>
+                        <span class="end-section-blurb">The line where the story finally stops.</span>
+                    </span>
+                    <span class="end-section-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="end-section-body">
+                </div>
+            </details>
+            <details class="end-section" data-reveal data-index="11">
+                <summary class="end-section-summary">
+                    <span class="end-section-number">13</span>
+                    <span class="end-section-heading">
+                        <span class="end-section-title">One last thing</span>
+                        <span class="end-section-blurb">What he hopes you do with all of this.</span>
+                    </span>
+                    <span class="end-section-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="end-section-body">
+                <p>I don&#x27;t know whether I&#x27;ll write another chapter.</p>
+                <p>Maybe this really is the last one.</p>
+                <p>I don&#x27;t want to keep writing the same feelings in different words, hoping that one day something will finally make sense.</p>
+                <p>I don&#x27;t want you to feel guilty for reading this.</p>
+                <p>I don&#x27;t want you to feel responsible for my happiness.</p>
+                <p>And I don&#x27;t want you to think that all the beautiful things we shared were mistakes.</p>
+                <p class="beat">They weren&#x27;t.</p>
+                <p class="beat">At least, they weren&#x27;t for me.</p>
+                <p>I hope you find someone you can love without guilt, hesitation or regrets.</p>
+                <p>Someone you can hold without wondering what happens tomorrow.</p>
+                <p>Someone whose presence makes you feel peaceful.</p>
+                <p>Someone you can talk to about absolutely anything.</p>
+                <p>And I hope you let that person love you properly.</p>
+                <p>As for me, I&#x27;ll try to do the same with my own life.</p>
+                <p>I&#x27;ll try to stop looking for you in every little thing.</p>
+                <p>I&#x27;ll try to stop waiting for conversations that might never happen.</p>
+                <p>I&#x27;ll try to remember you without needing to revisit everything.</p>
+                <p>And I hope your New Year, 2027, begins with unimaginable happiness.</p>
+                <p class="beat">Keep smiling, kiddo.</p>
+                <p>You have one of those smiles that deserves to be seen.</p>
+                <p>And if someday you happen to remember these days, I hope you don&#x27;t remember the confusion, the distance or the tears.</p>
+                <p>Remember the boy who was always looking for excuses to spend a little more time with you.</p>
+                <p>Remember the way you used to laugh together.</p>
+                <p class="beat">Remember the little things.</p>
+                <p class="beat">And please, remember them happily.</p>
+                <p class="closing-line">Because if I have to leave this story somewhere, I&#x27;d rather leave it with a smile than another question.</p>
+                </div>
+            </details>
+        </article>
+
+        <section class="end-credits" aria-labelledby="credits-title">
+            <p class="chapter-marker">Credits</p>
+            <h2 id="credits-title">The soundtrack of this chapter</h2>
+            <p class="credits-intro">Each song is a different stage of the same story. Play them in order, or read on in silence.</p>
+            <ol id="song-list" class="song-list"></ol>
+            <p id="song-status" class="song-status" role="status" aria-live="polite"></p>
+            <p class="credits-note">You said these songs reminded you of something. They did the same to me, only louder. This is the closest I can get to handing you the headphones.</p>
+        </section>
+
+        <footer class="end-footer">
+            <div class="heart heart-small" aria-hidden="true">
+                <svg class="heart-svg" viewBox="0 0 100 96" aria-hidden="true" focusable="false">
+                    <use href="#heart-path" class="heart-fill" fill="url(#heart-rose)" />
+                    <use href="#heart-path" class="heart-outline" />
+                    <use href="#heart-seam" class="heart-seam" />
+                    <g class="heart-stitches">
+                        <line x1="44" y1="34" x2="56" y2="38" />
+                        <line x1="44" y1="52" x2="56" y2="56" />
+                        <line x1="44" y1="70" x2="56" y2="74" />
+                    </g>
+                </svg>
+            </div>
+            <p class="last-question" id="last-line">And perhaps, this time, I'll let the silence speak.</p>
+            <p class="end-greeting">Goodbye, perhaps.</p>
+            <nav class="book-chapter-nav" aria-label="Chapter navigation">
+                <a href="../04-one-last-time-perhaps/index.html">← Previous chapter</a>
+                <a href="../../index.html">Back to book</a>
+            </nav>
+        </footer>
+    </main>
+</body>
+
+</html>

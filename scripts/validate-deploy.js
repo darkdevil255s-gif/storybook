@@ -32,7 +32,8 @@ for (const file of files) {
 for (const file of ['index.html', 'login.html', 'login.css', 'login.js',
     'admin.html', 'admin.css', 'admin.js',
     'chapters/01-kiddo/index.html', 'chapters/02-remember/index.html',
-    'chapters/03-that-morning/index.html', 'chapters/04-one-last-time-perhaps/index.html']) {
+    'chapters/03-that-morning/index.html', 'chapters/04-one-last-time-perhaps/index.html',
+    'chapters/05-the-end/index.html', 'chapters/05-the-end/songs.js']) {
     await accessFile(join(site, file));
 }
 async function accessFile(file) { await stat(file); }

@@ -7,7 +7,16 @@
     button.type = 'button';
     button.textContent = 'Lock';
     button.setAttribute('aria-label', 'Lock book and sign out');
-    document.body.appendChild(button);
+    // Share one top bar with the Back link so the two never overlap at any width.
+    const back = document.querySelector('.book-back');
+    let topbar = document.querySelector('.book-topbar');
+    if (!topbar) {
+        topbar = document.createElement('div');
+        topbar.className = 'book-topbar';
+        document.body.insertBefore(topbar, document.body.firstChild);
+    }
+    if (back && back.parentElement !== topbar) topbar.appendChild(back);
+    topbar.appendChild(button);
     const notice = document.createElement('p');
     notice.id = 'book-access-notice';
     notice.setAttribute('role', 'status');

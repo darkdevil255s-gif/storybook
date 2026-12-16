@@ -9,6 +9,9 @@ const PUBLIC_PATHS = new Set([
     '/api/track'
 ]);
 
+// Book-reading pages that may be requested directly. Everything else (media, scripts, fonts) needs a session.
+const BOOK_DOCUMENT = /^\/chapters\/[a-z0-9-]+\/(?:index\.html)?$/;
+
 export default function proxy(request) {
     const url = new URL(request.url);
     const headers = securityHeaders();
