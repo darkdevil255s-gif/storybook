@@ -7,7 +7,7 @@
     const MUSIC_VOLUME = 0.32;
     const SECTIONS = [
         's-ch1', 's-ch2', 's-q1', 's-ch3', 's-v1',
-        's-ch4', 's-ch5', 's-ch6', 's-q2', 's-v2',
+        's-ch4', 's-ch5', 's-ch6', 's-ch-creep', 's-ch-future', 's-q2', 's-v2',
         's-ch7', 's-ch8', 's-v3', 's-ch9', 's-q3', 's-ch10'
     ];
     const QUIZ_REPLIES = {

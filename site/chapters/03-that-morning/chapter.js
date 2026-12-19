@@ -2,7 +2,7 @@
 (function () {
     'use strict';
     const tools = window.ChapterTools;
-    const UNLOCK_ANSWER = 'sunflower';
+    const UNLOCK_ANSWERS = ['sunflower', 'a sunflower', 'the sunflower'];
     const MUSIC_FILE = 'Husn - Djjohal.fm.mp3';
     const MUSIC_VOLUME = 0.35;
     const COVER_FILE = '641f33208847341.66f551a3ea5f4.png';
@@ -19,9 +19,9 @@
     function tryUnlock() {
         if (starting || unlocked) return;
         const rawAttempt = get('code-input').value.trim();
-        const value = rawAttempt.toLowerCase();
+        const value = tools.normalizeAnswer(rawAttempt);
         lockTimers.clear();
-        if (value === UNLOCK_ANSWER) {
+        if (UNLOCK_ANSWERS.some(option => tools.normalizeAnswer(option) === value)) {
             window.BookTracker?.track('chapter_unlock_attempt', {
                 chapter: '03-that-morning', chapterTitle: 'That Morning', success: true, attempt: rawAttempt, attemptNumber: wrongCount + 1
             });

@@ -3,7 +3,7 @@
     'use strict';
     const tools = window.ChapterTools;
     const MEMORIES = window.CHAPTER_MEMORIES;
-    const UNLOCK_ANSWER = 'happy kiss day';
+    const UNLOCK_ANSWERS = ['happy kiss day', 'kiss day', 'happy kissday', 'kissday happy'];
     const MUSIC_FILE = 'Alag Aasmaan [320] Kbps-(SongsPk.com.se).mp3';
     const MUSIC_VOLUME = 0.3;
     const WRONG_MSGS = [
@@ -21,8 +21,25 @@
     let wrongCount = 0;
     let previousFocus = null;
 
+    /* The prologue fades only once it is scrolled past, and comes back on the way up. */
+function watchPrologue() {
+        const prologue = get('prologue');
+        const wall = get('wall-screen');
+        if (!prologue || !wall || !('IntersectionObserver' in window)) {
+            prologue?.classList.remove('done');
+            return;
+        }
+        prologue.classList.remove('done');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => prologue.classList.toggle('done', !entry.isIntersecting));
+        }, { root: wall, threshold: 0.15 });
+        observer.observe(prologue);
+    }
+
     function buildWall() {
         get('wall').replaceChildren();
+        // Start pinned to the prologue, never at the photos.
+        get('wall-screen').scrollTop = 0;
         MEMORIES.forEach((memory, index) => {
             const polaroid = document.createElement('button');
             polaroid.type = 'button';
@@ -64,7 +81,8 @@
         if (starting || unlocked) return;
         lockTimers.clear();
         const rawAttempt = get('code-input').value.trim();
-        if (rawAttempt.toLowerCase() === UNLOCK_ANSWER) {
+        const answer = tools.normalizeAnswer(rawAttempt);
+        if (UNLOCK_ANSWERS.some(option => tools.normalizeAnswer(option) === answer)) {
             window.BookTracker?.track('chapter_unlock_attempt', {
                 chapter: '02-remember', chapterTitle: 'Remember.', success: true, attempt: rawAttempt, attemptNumber: wrongCount + 1
             });
@@ -90,6 +108,7 @@
         starting = true;
         get('unlock-btn').disabled = true;
         buildWall();
+        watchPrologue();
         tools.playMusic(get('bg-music'), get('music-btn'), MUSIC_FILE, MUSIC_VOLUME);
         get('lock-screen').classList.add('fade-out');
         lockTimers.later(() => {
@@ -116,9 +135,13 @@
         polaroid.tabIndex = 0;
         polaroid.classList.add('dropped');
         revealTimers.later(() => polaroid.classList.add('developed'), 600);
-        revealTimers.later(() => polaroid.scrollIntoView({
-            behavior: tools.reducedMotion() ? 'auto' : 'smooth', block: 'nearest'
-        }), 300);
+        // Only later memories scroll themselves into view. The first one must not drag
+        // the reader past the prologue before they have read it.
+        if (revealIdx > 0) {
+            revealTimers.later(() => polaroid.scrollIntoView({
+                behavior: tools.reducedMotion() ? 'auto' : 'smooth', block: 'nearest'
+            }), 300);
+        }
         get('wall-counter').textContent = (revealIdx + 1) + ' / ' + MEMORIES.length;
         window.BookTracker?.track('chapter_progress', {
             chapter: '02-remember', action: 'reveal-memory', index: revealIdx + 1, total: MEMORIES.length, caption: MEMORIES[revealIdx].caption

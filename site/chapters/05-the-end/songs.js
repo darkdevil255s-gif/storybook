@@ -5,11 +5,11 @@
 window.CHAPTER5_SONGS = [
     {
         title: 'Kalle Kalle',
-        artist: 'Jassi Sidhu',
+        artist: 'Priya Saraiya, Sachin-Jigar',
         stage: 'The parting',
         line: 'You already know why this one hits so hard, so I will not go deep into it. It belonged on this page more than anywhere else, because it is about being in separate parts of the world, alone.',
         file: '',
-        link: 'https://open.spotify.com/search/Kalle%20Kalle%20Jassi%20Sidhu'
+        link: 'https://open.spotify.com/track/5o6q9gQXi5umBrUczroW79?si=PY15ufcMRMGcCos3tdwg2Q'
     },
     {
         title: 'Husn',
@@ -17,7 +17,7 @@ window.CHAPTER5_SONGS = [
         stage: 'The one-sided love',
         line: 'That one-sided feeling I keep carrying. Sometimes, quietly, you carried it too. I noticed.',
         file: '',
-        link: 'https://open.spotify.com/search/Husn%20Anuv%20Jain'
+        link: 'https://open.spotify.com/track/0TL0LFcwIBF5eX7arDIKxY?si=w1HSqRIUSzShcMBcOgIzwQ'
     },
     {
         title: 'Dandelions',
@@ -25,7 +25,7 @@ window.CHAPTER5_SONGS = [
         stage: 'The wish',
         line: 'This one, and Kalle Kalle, ran through my head constantly. Damn, I wish you were mine. You did say it back once. I still do not know what happened to me that night.',
         file: '',
-        link: 'https://open.spotify.com/search/Dandelions%20Ruth%20B'
+        link: 'https://open.spotify.com/track/6cii6vbf1gITzGEpDrc5BP?si=ugJTLwQrRhebaBnSdlMljw'
     },
     {
         title: 'Cry',
@@ -33,7 +33,7 @@ window.CHAPTER5_SONGS = [
         stage: 'The vulnerability',
         line: 'This version takes me to that night out, when your brother took the whole bed and I had to sleep in the other room. You woke up, realised I was not there, and came to check on me. We talked, and you cried. This is exactly how we both felt.',
         file: '',
-        link: 'https://open.spotify.com/search/Cry%20Sally%20Kim%20Cigarettes%20After%20Sex'
+        link: 'https://open.spotify.com/track/7saNmEs7XAGGE6mRF3Nq9j?si=RWAQfUS3SDiY7X9z1QYmdQ'
     },
     {
         title: 'Back to Friends',
@@ -41,7 +41,7 @@ window.CHAPTER5_SONGS = [
         stage: 'The impossible normality',
         line: 'We keep avoiding this conversation, telling ourselves it will help us go back to being just friends. After everything, is that even possible?',
         file: '',
-        link: 'https://open.spotify.com/search/Back%20to%20Friends%20sombr'
+        link: 'https://open.spotify.com/track/0FTmksd2dxiE5e3rWyJXs6?si=WJGSpSInTbu0lFlj-nCu_A'
     },
     {
         title: 'Somewhere Only We Know',
@@ -49,7 +49,7 @@ window.CHAPTER5_SONGS = [
         stage: 'The world we made up',
         line: 'The calm of this one reminds me of the Doraemon mirror world we invented, where it was only you and me. You once said you wished we could actually live there.',
         file: '',
-        link: 'https://open.spotify.com/search/Somewhere%20Only%20We%20Know%20Rhianne'
+        link: 'https://open.spotify.com/track/3gC3hlgNjDj51QP4UKH8QU?si=Lv7p3zigTQyk0mFoexzJ2Q'
     },
     {
         title: 'If the World Was Ending',
@@ -57,7 +57,7 @@ window.CHAPTER5_SONGS = [
         stage: 'The last person',
         line: 'I cannot be sure, but I think if the world were ending, apart from your family, you would have chosen to be with me. I know I would have chosen you.',
         file: '',
-        link: 'https://open.spotify.com/search/If%20the%20World%20Was%20Ending%20JP%20Saxe%20Julia%20Michaels'
+        link: 'https://open.spotify.com/track/2kJwzbxV2ppxnQoYw4GLBZ?si=2m2c4KUuQDCFZ4UuwUux8Q'
     },
     {
         title: 'Jo Tum Mere Ho',
@@ -65,15 +65,15 @@ window.CHAPTER5_SONGS = [
         stage: 'The dream',
         line: 'If you were mine, what else would I ever need. That is the whole thought. It does not need a longer sentence.',
         file: '',
-        link: 'https://open.spotify.com/search/Jo%20Tum%20Mere%20Ho%20Anuv%20Jain'
+        link: 'https://open.spotify.com/track/0eCajpR75pDW0r64U6hP2x?si=93vgrf9FQCSztIE1S_OOmA'
     },
     {
         title: 'See You Again',
-        artist: 'Charlie Puth, Wiz Khalifa',
+        artist: 'The Chainsmokers, ILLENIUM, Carlie Hanson',
         stage: 'The hope of meeting again',
         line: 'The part about avoiding the difficult conversation by pretending neither of us could make the time. Maybe next time. Maybe. Let us keep hoping.',
         file: '',
-        link: 'https://open.spotify.com/search/See%20You%20Again%20Charlie%20Puth%20Wiz%20Khalifa'
+        link: 'https://open.spotify.com/track/1wYTR3Hg5rBQcdfxGEdsx0?si=KMMbK2lwStG0x9u8VbPwLw'
     },
     {
         title: 'Think of Us',
@@ -81,7 +81,7 @@ window.CHAPTER5_SONGS = [
         stage: 'The memories',
         line: 'Could we not just reach out whenever we miss each other? I keep wondering whether you think of us at all.',
         file: '',
-        link: 'https://open.spotify.com/search/Think%20of%20Us%20Chainsmokers%20Gracey'
+        link: 'https://open.spotify.com/track/4jpNmNXMzO3aVgJhy8sdxL?si=JgqMTWzcTQGRTzTVtp0rLQ'
     },
     {
         title: 'In the Pool',
@@ -89,7 +89,7 @@ window.CHAPTER5_SONGS = [
         stage: 'The escape',
         line: 'Intimate, controlled escape. Both of us dropping our guards and jumping in without worrying about drifting apart. Close, and never drowning. Like the old Kiddo with me.',
         file: '',
-        link: 'https://open.spotify.com/search/In%20the%20Pool%20Kensuke%20Ushio'
+        link: 'https://open.spotify.com/track/7bUyB6btwXllCHQhNBWZ2C?si=8wWJFGlBQ8yOcsvXeLeDNA'
     },
     {
         title: 'In the Sea',
@@ -97,6 +97,6 @@ window.CHAPTER5_SONGS = [
         stage: 'The reality',
         line: 'The overwhelming, unavoidable reality. Two different lives, two different currents, taking us to different places. Even if we bump into each other again, it does not mean we get to stay.',
         file: '',
-        link: 'https://open.spotify.com/search/In%20the%20Sea%20Kensuke%20Ushio'
+        link: 'https://open.spotify.com/track/3pFPWe9ZYmOFzSKBbSBUVD?si=P6H3lP_URDy6s8N0kwDbAw'
     },
 ];

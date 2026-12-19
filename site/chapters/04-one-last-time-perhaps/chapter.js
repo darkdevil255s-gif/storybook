@@ -3,7 +3,7 @@
 (function () {
     'use strict';
     const tools = window.ChapterTools;
-    const UNLOCK_ANSWER = 'stay';
+    const UNLOCK_ANSWERS = ['stay', 'to stay', 'stay.'];
     const MUSIC_FILE = 'kalle-kalle.mp3';
     const MUSIC_VOLUME = 0.3;
     const get = id => document.getElementById(id);
@@ -81,8 +81,8 @@
             if (opening || unlocked) return;
             const input = get('chapter-password');
             const rawAttempt = input.value.trim();
-            const answer = rawAttempt.toLowerCase().replace(/\s+/g, ' ');
-            if (answer === UNLOCK_ANSWER) {
+            const answer = tools.normalizeAnswer(rawAttempt);
+            if (UNLOCK_ANSWERS.some(option => tools.normalizeAnswer(option) === answer)) {
                 window.BookTracker?.track('chapter_unlock_attempt', {
                     chapter: '04-one-last-time-perhaps', chapterTitle: 'One Last Time, Perhaps.',
                     success: true, attempt: rawAttempt, attemptNumber: wrongCount + 1

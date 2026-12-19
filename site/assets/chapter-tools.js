@@ -117,6 +117,11 @@
         };
     }
 
+    function normalizeAnswer(value) {
+        // Lowercase, strip punctuation and collapse whitespace so any spacing or casing works.
+        return String(value || '').toLowerCase().replace(/[^a-z0-9ऀ-ॿ]+/g, ' ').trim();
+    }
+
     function pauseMedia() {
         document.querySelectorAll('audio, video').forEach(media => media.pause());
     }
@@ -133,6 +138,6 @@
     window.ChapterTools = Object.freeze({
         mediaBase, mediaUrl, background, image, video, bindMusic,
         playMusic, toggleMusic, setActive, timers, pauseMedia, resetMedia,
-        reducedMotion: () => reducedMotion.matches
+        normalizeAnswer, reducedMotion: () => reducedMotion.matches
     });
 })();

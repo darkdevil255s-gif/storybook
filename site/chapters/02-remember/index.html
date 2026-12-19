@@ -196,8 +196,7 @@
         #wall-screen {
             position: fixed;
             inset: 0;
-            display: flex;
-            flex-direction: column;
+            overflow-y: auto;
             opacity: 0;
             pointer-events: none;
             transition: opacity 1.6s ease;
@@ -265,6 +264,34 @@
         #tap-hint.show {
             opacity: 1;
         }
+
+        /* ===== PROLOGUE ===== */
+#prologue {
+    position: relative;
+    z-index: 1;
+    width: min(620px, 100%);
+    margin: 0 auto;
+    padding: calc(84px + env(safe-area-inset-top, 0px)) 1.6rem 2.6rem;
+}
+.prologue p {
+    margin: 0 0 1.4em;
+    font-family: Georgia, serif;
+    font-size: clamp(0.92rem, 1.6vw, 1rem);
+    line-height: 2;
+    color: rgba(240, 224, 200, 0.72);
+}
+.prologue .prologue-line {
+    color: rgba(240, 224, 200, 0.92);
+    font-style: italic;
+}
+.prologue .prologue-beat {
+    color: rgba(240, 224, 200, 0.92);
+}
+#prologue.done {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.2s ease;
+}
 
         /* ===== POLAROID ===== */
         .polaroid {
@@ -372,6 +399,11 @@
         }
 
         /* ===== WALL NAV ===== */
+        #wall-nav {
+            position: sticky;
+            bottom: 0;
+            flex-shrink: 0;
+        }
         #wall-nav {
             height: 76px;
             flex-shrink: 0;
@@ -781,7 +813,7 @@
         <div class="lock-vignette"></div>
         <div class="lock-content">
             <h1 class="lock-title">remember.</h1>
-            <p class="lock-hint">what did she say when she stood on her toes</p>
+            <p class="lock-hint">Some stories don't begin with love.<br>They begin with familiarity.</p>
             <div class="code-row">
                 <label class="book-input-label" for="code-input">Chapter password</label>
                 <input class="code-input" id="code-input" type="password" placeholder="type it here" autocomplete="off"
@@ -795,6 +827,21 @@
     <!-- ==================== WALL SCREEN ==================== -->
     <div id="wall-screen" inert aria-hidden="true">
         <div id="wall-bg"></div>
+        <div id="prologue" class="prologue">
+            <p class="prologue-line">Two houses close enough.</p>
+            <p class="prologue-line">Families that knew each other.</p>
+            <p class="prologue-line">Children running around, with no idea what they would one day mean to each other.</p>
+            <p>He first saw her in 2012.</p>
+            <p>She came with her brother to welcome them into the new house. A small girl, bright eyes, an easy
+                smile.</p>
+            <p class="prologue-beat">Back then, she was just another kid.</p>
+            <p>Years passed. They fought like kids do, played like nothing mattered, laughed without reason.</p>
+            <p>But even then, there was something different about her. She was calmer. More aware. Older than her
+                years.</p>
+            <p class="prologue-beat">And he noticed. He always did.</p>
+            <p>Then one day, he saw her in a saree.</p>
+            <p>He didn't understand what had happened in that moment. He only knew he couldn't look away.</p>
+        </div>
         <div id="wall">
             <!-- polaroids rendered by JS -->
         </div>
