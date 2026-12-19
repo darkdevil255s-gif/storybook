@@ -3,7 +3,12 @@
     'use strict';
     const tools = window.ChapterTools;
     const MEMORIES = window.CHAPTER_MEMORIES;
-    const UNLOCK_ANSWERS = ['happy kiss day', 'kiss day', 'happy kissday', 'kissday happy'];
+    // flexible password: strip all whitespace from input, compare against normalized answers
+const UNLOCK_ANSWER = 'happy kiss day';
+function normalizeAnswer(val) {
+    if (typeof val !== 'string') return '';
+    return val.replace(/\s+/g, '').toLowerCase();
+}
     const MUSIC_FILE = 'Alag Aasmaan [320] Kbps-(SongsPk.com.se).mp3';
     const MUSIC_VOLUME = 0.3;
     const WRONG_MSGS = [
@@ -27,11 +32,16 @@ function watchPrologue() {
         const wall = get('wall-screen');
         if (!prologue || !wall || !('IntersectionObserver' in window)) {
             prologue?.classList.remove('done');
+            // be visible by default if observer not available
+            prologue.style.opacity = '1';
             return;
         }
         prologue.classList.remove('done');
         const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => prologue.classList.toggle('done', !entry.isIntersecting));
+            entries.forEach(entry => {
+                // when prologue is scrolled past (not intersecting wall), fade out
+                prologue.classList.toggle('done', !entry.isIntersecting);
+            });
         }, { root: wall, threshold: 0.15 });
         observer.observe(prologue);
     }
@@ -81,8 +91,8 @@ function watchPrologue() {
         if (starting || unlocked) return;
         lockTimers.clear();
         const rawAttempt = get('code-input').value.trim();
-        const answer = tools.normalizeAnswer(rawAttempt);
-        if (UNLOCK_ANSWERS.some(option => tools.normalizeAnswer(option) === answer)) {
+        const answer = normalizeAnswer(rawAttempt);
+        if (normalizeAnswer(UNLOCK_ANSWER) === answer) {
             window.BookTracker?.track('chapter_unlock_attempt', {
                 chapter: '02-remember', chapterTitle: 'Remember.', success: true, attempt: rawAttempt, attemptNumber: wrongCount + 1
             });
