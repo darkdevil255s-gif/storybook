@@ -8,7 +8,7 @@ window.CHAPTER5_SONGS = [
         artist: 'Priya Saraiya, Sachin-Jigar',
         stage: 'The parting',
         line: 'You already know why this one hits so hard, so I will not go deep into it. It belonged on this page more than anywhere else, because it is about being in separate parts of the world, alone.',
-        file: 'site\chapters\04-one-last-time-perhaps\assets\kalle-kalle.mp3',
+        file: '../04-one-last-time-perhaps/assets/kalle-kalle.mp3',
         link: 'https://open.spotify.com/track/5o6q9gQXi5umBrUczroW79?si=PY15ufcMRMGcCos3tdwg2Q'
     },
     {
@@ -16,7 +16,7 @@ window.CHAPTER5_SONGS = [
         artist: 'Anuv Jain',
         stage: 'The one-sided love',
         line: 'That one-sided feeling I keep carrying. Sometimes, quietly, you carried it too. I noticed.',
-        file: 'site\chapters\03-that-morning\assets\Husn - Djjohal.fm.mp3',
+        file: '../03-that-morning/assets/Husn - Djjohal.fm.mp3',
         link: 'https://open.spotify.com/track/0TL0LFcwIBF5eX7arDIKxY?si=w1HSqRIUSzShcMBcOgIzwQ'
     },
     {
@@ -88,7 +88,7 @@ window.CHAPTER5_SONGS = [
         artist: 'JVKE',
         stage: 'The dream - when someone becomes your definition of beauty',
         line: 'For all the times you doubt how you look, I wish you could see yourself the way I see you. You\'re my personal definition of beauty, and nothing in this universe comes close. I don\'t think you realise just how beautiful you are to me.',
-        file: 'JVKE - pretty (official lyric video)(MP3_160K).mp3',
+        file: 'JVKE -  pretty (official lyric video)(MP3_160K).mp3',
         link: 'https://open.spotify.com/track/7zku2rvsa345C0kwQ4OEyZ?si=V6tlXRiQTjOFyPowusTmlA'
     },
     {

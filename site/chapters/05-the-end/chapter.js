@@ -85,8 +85,10 @@
 
     function songFile(song) {
         if (!song || typeof song.file !== 'string' || !song.file) return '';
-        // Local filenames only, so an entry cannot point at an external host.
-        return /^[\w .&()'-]+\.mp3$/i.test(song.file) ? song.file : '';
+        // This chapter's assets/, or a sibling chapter's assets/ (../<chapter>/assets/).
+        // Local files only, so an entry cannot point at an external host.
+        const pattern = /^(?:[^/\\:*?"<>|#]+\.mp3|\.\.\/[A-Za-z0-9][\w.-]*\/assets\/[^/\\:*?"<>|#]+\.mp3)$/i;
+        return pattern.test(song.file) ? song.file : '';
     }
 
     function songLink(song) {

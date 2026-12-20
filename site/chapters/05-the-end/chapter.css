@@ -511,7 +511,7 @@ button.song-card { cursor: pointer; }
     text-transform: uppercase;
 }
 .song-line { margin-top: 2px; color: var(--end-muted); font-size: 0.84rem; line-height: 1.55; }
-.song-trailing { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.song-trailing { display: flex; align-items: center; gap: 10px; flex-shrink: 0; justify-content: center; }
 .song-link {
     padding: 6px 10px;
     border: 1px solid var(--end-rule);

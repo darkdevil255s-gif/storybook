@@ -18,7 +18,27 @@
     }
 
     const mediaBase = getMediaBase();
-    const mediaUrl = filename => mediaBase + encodeURIComponent(filename);
+    function mediaUrl(filename) {
+        // Plain filenames live in this chapter's assets/ folder. A path containing
+        // '/' (e.g. a sibling chapter's assets/) resolves against the page instead.
+        if (typeof filename !== 'string' || !filename.includes('/')) {
+            return mediaBase + encodeURIComponent(filename);
+        }
+        const encodedPath = filename.split('/')
+            .map(segment => (segment === '..' || segment === '.') ? segment : encodeURIComponent(segment))
+            .join('/');
+        const href = window.location.href;
+        if (href.startsWith('content://')) {
+            try {
+                const match = href.match(/^content:\/\/([^/]+)\/([^/]+)\/(.+)$/);
+                if (match) {
+                    const resolved = new URL(encodedPath, decodeURIComponent(match[3])).href;
+                    return 'content://' + match[1] + '/' + match[2] + '/' + encodeURIComponent(resolved);
+                }
+            } catch (_) { /* fall through to the normal URL resolution */ }
+        }
+        return new URL(encodedPath, document.baseURI).href;
+    }
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     function background(element, filename) {
