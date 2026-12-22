@@ -214,7 +214,7 @@
         button.textContent = 'Opening…';
         get('lock-heart').classList.add('healed');
         window.BookTracker?.track('chapter_unlock_attempt', {
-            chapter: '05-the-end', chapterTitle: 'The End...?', success: true, attempt: 'goodbye kiddo', attemptNumber: 1
+            chapter: '05-the-end', chapterTitle: 'The End...?', success: true, attempt: 'goodbye pillu', attemptNumber: 1
         });
         get('lock-screen').classList.add('fade-out');
         timers.later(() => {
@@ -235,8 +235,8 @@
         if (opened) return;
         const input = get('end-password');
         const status = get('end-lock-status');
-        const answer = input.value.trim().toLowerCase().replace(/\s+/g, ' ');
-        if (answer === 'goodbye kiddo') {
+        const answer = input.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '');
+        if (answer.includes('pillu')) {
             input.removeAttribute('aria-invalid');
             status.textContent = '';
             openChapter();
@@ -245,8 +245,8 @@
         wrongLockAttempts++;
         input.setAttribute('aria-invalid', 'true');
         status.textContent = answer
-            ? 'Not quite. Two words. The way this chapter ends.'
-            : 'Type the two words I keep saying to you.';
+            ? 'Not quite. One word. What I call you.'
+            : 'Type the one word I call you.';
         window.BookTracker?.track('chapter_unlock_attempt', {
             chapter: '05-the-end', chapterTitle: 'The End...?', success: false,
             attempt: input.value.trim().slice(0, 60), attemptNumber: wrongLockAttempts

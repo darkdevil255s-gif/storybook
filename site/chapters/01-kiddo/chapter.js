@@ -68,7 +68,8 @@
         const attempt = [day || '?', month || '?', year || '?'].join('/');
         const error = get('lock-wrong');
         lockTimers.clear();
-        if (day === UNLOCK.day && month === UNLOCK.month && year === UNLOCK.year) {
+        const matches = [day === UNLOCK.day, month === UNLOCK.month, year === UNLOCK.year].filter(Boolean).length;
+        if (matches >= 2) {
             window.BookTracker?.track('chapter_unlock_attempt', {
                 chapter: '01-kiddo', chapterTitle: 'Kiddo', success: true, attempt, attemptNumber: wrongCount + 1
             });

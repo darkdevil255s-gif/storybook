@@ -3,11 +3,14 @@
     'use strict';
     const tools = window.ChapterTools;
     const MEMORIES = window.CHAPTER_MEMORIES;
-    // flexible password: strip all whitespace from input, compare against normalized answers
-const UNLOCK_ANSWER = 'happy kiss day';
+    // flexible password: any input containing "kiss" works, regardless of spaces, casing or punctuation
 function normalizeAnswer(val) {
     if (typeof val !== 'string') return '';
-    return val.replace(/\s+/g, '').toLowerCase();
+    return val.toLowerCase().replace(/[^a-z0-9]+/g, '');
+}
+function isCorrectAnswer(val) {
+    const answer = normalizeAnswer(val);
+    return answer.includes('kiss');
 }
     const MUSIC_FILE = 'Alag Aasmaan [320] Kbps-(SongsPk.com.se).mp3';
     const MUSIC_VOLUME = 0.3;
@@ -92,7 +95,7 @@ function watchPrologue() {
         lockTimers.clear();
         const rawAttempt = get('code-input').value.trim();
         const answer = normalizeAnswer(rawAttempt);
-        if (normalizeAnswer(UNLOCK_ANSWER) === answer) {
+        if (isCorrectAnswer(rawAttempt)) {
             window.BookTracker?.track('chapter_unlock_attempt', {
                 chapter: '02-remember', chapterTitle: 'Remember.', success: true, attempt: rawAttempt, attemptNumber: wrongCount + 1
             });

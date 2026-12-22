@@ -20,6 +20,14 @@ window.CHAPTER5_SONGS = [
         link: 'https://open.spotify.com/track/0TL0LFcwIBF5eX7arDIKxY?si=w1HSqRIUSzShcMBcOgIzwQ'
     },
     {
+        title: 'Love Me Not',
+        artist: 'Ravyn Lenae, Rex Orange County',
+        stage: 'Somewhere between loving you and not knowing where I stand',
+        line: 'The confusion of being in love with someone who gives you mixed signals. My mind keeps saying move on, while my heart keeps wanting you back. I am tired of not knowing whether you love me, but somehow I am even more afraid of losing you completely.',
+        file: 'Ravyn Lenae - Love Me Not (feat. Rex Orange County) (Official Audio)(MP3_160K).mp3',
+        link: 'https://open.spotify.com/track/3ld1FzyNgpZwGn4h9cOXrq?si=zaS4d6KxSRi9G8qfHkV-ZA'
+    },
+    {
         title: 'Bairan',
         artist: 'Banjaare',
         stage: 'The ache of separation',
