@@ -216,18 +216,111 @@
         window.BookTracker?.track('chapter_unlock_attempt', {
             chapter: '05-the-end', chapterTitle: 'The End...?', success: true, attempt: 'goodbye pillu', attemptNumber: 1
         });
+        // Start the quiet heartbeat inside this click, so mobile browsers allow the audio later.
+        startHeartbeat();
         get('lock-screen').classList.add('fade-out');
         timers.later(() => {
             tools.setActive(get('lock-screen'), false);
             get('lock-screen').hidden = true;
-            get('end-screen').hidden = false;
-            tools.setActive(get('end-screen'), true);
-            document.body.classList.add('unlocked');
-            get('chapter-title').focus({ preventScroll: true });
-            get('music-toggle').hidden = true;
-            revealSections();
-            window.BookTracker?.track('chapter_opened', { chapter: '05-the-end', chapterTitle: 'The End...?' });
+            showChapter();
+            const intro = window.ChapterSakura;
+            if (intro && typeof intro.play === 'function') {
+                intro.play(() => {
+                    get('chapter-title').focus({ preventScroll: true });
+                    revealSections();
+                    window.BookTracker?.track('chapter_opened', { chapter: '05-the-end', chapterTitle: 'The End...?' });
+                });
+            } else {
+                get('chapter-title').focus({ preventScroll: true });
+                revealSections();
+                window.BookTracker?.track('chapter_opened', { chapter: '05-the-end', chapterTitle: 'The End...?' });
+            }
         }, 700);
+    }
+
+    function showChapter() {
+        get('end-screen').hidden = false;
+        tools.setActive(get('end-screen'), true);
+        document.body.classList.add('unlocked');
+        get('chapter-title').focus({ preventScroll: true });
+        get('music-toggle').hidden = true;
+    }
+
+    // A quiet heartbeat sits under the page whenever no song is playing.
+    const HEARTBEAT_FILE = 'heartbeatloop.mp3';
+    const HEARTBEAT_VOLUME = 0.22;
+    const HEARTBEAT_LENGTH = 0.717;
+    let heartbeatOn = false;
+    let heartbeatFade = 0;
+    let heartbeatTarget = HEARTBEAT_VOLUME;
+
+    function heartbeatBeatSeconds() {
+        const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+        const progress = Math.min(1, Math.max(0, scrollY / max));
+        return 2.6 + progress * 3.9;
+    }
+
+    function syncHeartbeatRate() {
+        const audio = get('heartbeat');
+        if (!audio) return;
+        // Slowing the sample stretches one thump to match the on-screen pulse (2.6s -> 6.5s).
+        const rate = Math.min(1, Math.max(0.11, HEARTBEAT_LENGTH / heartbeatBeatSeconds()));
+        audio.playbackRate = rate;
+        audio.preservesPitch = false;
+        audio.webkitPreservesPitch = false;
+    }
+
+    function fadeHeartbeat(target, duration) {
+        const audio = get('heartbeat');
+        if (!audio) return;
+        heartbeatTarget = target;
+        window.clearInterval(heartbeatFade);
+        const start = audio.volume;
+        const steps = Math.max(1, Math.round(duration / 40));
+        let step = 0;
+        heartbeatFade = window.setInterval(() => {
+            step++;
+            const v = start + (target - start) * (step / steps);
+            audio.volume = Math.min(1, Math.max(0, v));
+            if (step >= steps) {
+                window.clearInterval(heartbeatFade);
+                if (target <= 0) audio.pause();
+            }
+        }, 40);
+    }
+
+    function startHeartbeat() {
+        const audio = get('heartbeat');
+        if (!audio || heartbeatOn) return;
+        heartbeatOn = true;
+        syncHeartbeatRate();
+        audio.volume = 0;
+        audio.loop = true;
+        if (audio.getAttribute('src') !== tools.mediaUrl(HEARTBEAT_FILE)) {
+            audio.src = tools.mediaUrl(HEARTBEAT_FILE);
+        }
+        audio.play().then(() => fadeHeartbeat(heartbeatTarget, 1200)).catch(() => {
+            // Autoplay blocked: try again on the first touch or key press.
+            const retry = () => {
+                audio.play().then(() => fadeHeartbeat(heartbeatTarget, 1200)).catch(() => {});
+                window.removeEventListener('pointerdown', retry);
+                window.removeEventListener('keydown', retry);
+            };
+            window.addEventListener('pointerdown', retry, { once: true });
+            window.addEventListener('keydown', retry, { once: true });
+        });
+    }
+
+    function pauseHeartbeat() {
+        if (!heartbeatOn) return;
+        fadeHeartbeat(0, 350);
+    }
+
+    function resumeHeartbeat() {
+        const audio = get('heartbeat');
+        if (!audio || !heartbeatOn) return;
+        syncHeartbeatRate();
+        audio.play().then(() => fadeHeartbeat(heartbeatTarget, 700)).catch(() => {});
     }
 
     let wrongLockAttempts = 0;
@@ -294,9 +387,10 @@
         });
         get('end-password').addEventListener('input', () => get('end-password').removeAttribute('aria-invalid'));
         const audio = get('bg-music');
-        audio.addEventListener('play', paintCards);
+        audio.addEventListener('play', () => { paintCards(); pauseHeartbeat(); });
         audio.addEventListener('pause', () => {
             paintCards();
+            if (currentSong >= 0) resumeHeartbeat();
             if (opened && !window.BookTracker?.isLeaving?.()) {
                 window.BookTracker?.track('chapter_music', { chapter: '05-the-end', action: 'pause' });
             }
@@ -304,15 +398,19 @@
         audio.addEventListener('ended', () => {
             get('song-status').textContent = 'That was the last song.';
             paintCards();
+            resumeHeartbeat();
         });
         audio.addEventListener('error', () => {
             get('song-status').textContent = 'That song could not be loaded.';
             paintCards();
+            resumeHeartbeat();
         });
         get('music-toggle').addEventListener('click', () => {
             if (currentSong < 0) return;
             tools.toggleMusic(audio, get('music-toggle'), songFile(SONGS[currentSong]), 0.32);
         });
+        window.addEventListener('scroll', syncHeartbeatRate, { passive: true });
+        window.addEventListener('resize', syncHeartbeatRate, { passive: true });
 
         window.addEventListener('pagehide', () => {
             if (!opened) return;

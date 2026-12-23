@@ -3,7 +3,7 @@
     const get = id => document.getElementById(id);
     const candidate = new URLSearchParams(location.search).get('next') || '/index.html';
     const returnPath = candidate === '/' || candidate === '/index.html'
-        || /^\/chapters\/[a-z0-9-]+\/(?:index\.html)?$/.test(candidate) ? candidate : '/index.html';
+        || /^\/(?:chapters\/[a-z0-9-]+|epilogue)\/(?:index\.html)?$/.test(candidate) ? candidate : '/index.html';
     let csrfToken = '';
     let submitting = false;
     let preparing = false;

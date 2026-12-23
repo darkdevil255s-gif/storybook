@@ -12,6 +12,7 @@
     <script src="../../assets/book-session.js" defer></script>
     <link rel="stylesheet" href="chapter.css">
     <script src="../../assets/chapter-tools.js" defer></script>
+    <script src="sakura.js" defer></script>
     <script src="songs.js" defer></script>
     <script src="chapter.js" defer></script>
 </head>
@@ -19,6 +20,7 @@
 <body>
     <a class="book-back" href="../../index.html">← Back to book</a>
     <audio id="bg-music" loop preload="none"></audio>
+    <audio id="heartbeat" loop preload="none"></audio>
     <button id="music-toggle" class="music-toggle" type="button" aria-pressed="false" data-playing-label="Pause song"
         data-paused-label="Play song" data-error-label="Retry song" hidden>Play song</button>
 
@@ -46,6 +48,13 @@
     <div id="heart-scene" aria-hidden="true">
         <div class="heart-glow"></div>
         <div class="heart-particles"></div>
+    </div>
+
+    <!-- ==================== SAKURA INTRO ==================== -->
+    <div id="sakura-intro" class="sakura-intro" hidden aria-hidden="true">
+        <canvas id="sakura-canvas" class="sakura-canvas"></canvas>
+        <p class="sakura-hint">tap to skip</p>
+        <button id="sakura-skip" class="sakura-skip" type="button" tabindex="-1">Skip</button>
     </div>
 
     <!-- ==================== LOCK ==================== -->
@@ -94,7 +103,7 @@
                 <p class="end-toc-label">Sections</p>
                 <div class="end-toc-list" id="end-toc-list"></div>
             </nav>
-            <details class="end-section" data-reveal data-index="1" open>
+            <details class="end-section" data-reveal data-index="0" open>
                 <summary class="end-section-summary">
                     <span class="end-section-number">01</span>
                     <span class="end-section-heading">
@@ -182,7 +191,7 @@
                     <p class="beat">And that hurts.</p>
                 </div>
             </details>
-            <details class="end-section" data-reveal data-index="0">
+            <details class="end-section" data-reveal data-index="1">
                 <summary class="end-section-summary">
                     <span class="end-section-number">02</span>
                     <span class="end-section-heading">
@@ -307,7 +316,8 @@
                     <p class="beat">Maybe I&#x27;m completely wrong.</p>
                     <p>Maybe all you feel for me is pity. But please, if you can, let me know honestly.</p>
                     <p>And if you really do have someone, tell me whether you&#x27;re happy with that.</p>
-                    <p>Last time, I cried because even though I felt it, I wasn&#x27;t ready to accept it. This time,
+                    <p>Last time, I cried on knowing you have someone because even though I felt it, I wasn&#x27;t ready
+                        to accept it. This time,
                         I&#x27;ve already made peace with the possibility. I just want to feel happy around you, or
                         maybe
                         even learn to be happy without you.</p>
@@ -438,7 +448,7 @@
                     <p>Then the time finally came.</p>
                     <p>You asked whether I was free the next day. I didn&#x27;t quite understand what you meant
                         initially. Then you mentioned the photoshoot, and as always, I was immediately ready.</p>
-                    <p>You seemed confused, asking whether I actually wanted to do a photoshoot.</p>
+                    <p>You seemed confused, asking whether you actually wanted to do a photoshoot.</p>
                     <p>I don&#x27;t know what I did to help you make that decision, but I&#x27;m glad we went ahead with
                         it.</p>
                     <p class="beat">And there you were. A princess in a white dress.</p>
@@ -447,6 +457,13 @@
                         different about the way you are around me when I&#x27;m trying to click your pictures.</p>
                     <p>But somewhere, unconsciously, you just couldn&#x27;t stop blushing.</p>
                     <p>It wasn&#x27;t even about smiling or posing. There was just something about the way you were.</p>
+                    <p>And the way you find different ways for me to say something... waiting until I say it, and me
+                        keeping on avoiding the exact things just to annoy you.</p>
+                    <p class="beat">I love how you love to hear me do your tarif.</p>
+                    <p>Tell you what I love about you. Your dress, your hair, your eyes, your smile. How it makes your
+                        day whenever you hear it, specially from me.</p>
+                    <p>I know you love to get tarif from everyone. I mean, who doesn&#x27;t? But you know that from me
+                        it feels special too.</p>
                     <p>You had mentioned that you weren&#x27;t able to be serious during the Devi photoshoot either. But
                         I&#x27;d still like to believe that it&#x27;s something that happens especially around me.</p>
                     <p>I wanted to click so many different poses, capture so many pictures and get so much for you. But
@@ -483,7 +500,8 @@
                     <p>Then Kaku came, and you told her.</p>
                     <p>I honestly couldn&#x27;t believe it at first. It took me a while to actually process what was
                         happening.</p>
-                    <p>I then asked Kishu to come along. I know you sometimes feel uncomfortable being alone with me,
+                    <p>I then asked your brother to come along. I know you sometimes feel uncomfortable being alone with
+                        me,
                         and honestly, I wasn&#x27;t entirely sure I&#x27;d be able to control myself either.</p>
                     <p>But he repeatedly refused, even when you asked him. I noticed you seemed a little worried too.
                     </p>
@@ -492,11 +510,11 @@
                         comfort you share.</p>
                     <p>After that, I went to check for the ring light.</p>
                     <p class="beat">And boom, it wasn&#x27;t there.</p>
-                    <p>I was so scared. I couldn&#x27;t find it anywhere. We checked both rooms, cupboards, drawers,
+                    <p>I was so scared. I couldn&#x27;t find it anywhere. I checked both rooms, cupboards, drawers,
                         practically everything.</p>
                     <p>Only one place remained: the storage space beneath the bed.</p>
-                    <p>I didn&#x27;t want you to have to search through everything, so I picked things up myself and
-                        searched the entire space.</p>
+                    <p>I didn&#x27;t want you to leave thinking I couldn’t find it, or that it was a little tricky to
+                        look through, so I decided to pick things up myself and search the entire space.</p>
                     <p class="beat">And finally, there it was.</p>
                     <p>I was so happy when I found it.</p>
                     <p>I set everything up upstairs and came down to call you.</p>
@@ -524,7 +542,8 @@
                         too.</p>
                     <p class="beat">Somewhere, I wanted you to stay a little longer.</p>
                     <p>Eventually, when you were done and there weren&#x27;t any more excuses left, I looked at you and
-                        asked:</p>
+                        wanted to
+                        ask:</p>
                     <p class="quote-line">&quot;Can I just...?&quot;</p>
                     <p>And then I looked at you.</p>
                     <p>You said you were feeling something weird and told me I shouldn&#x27;t look at you that way.</p>
@@ -534,8 +553,8 @@
                     <p>And then, after making sure you were comfortable, I hugged you tightly, kissed your forehead and
                         held you close for a moment.</p>
                     <p>And I loved your immediate reaction too.</p>
-                    <p>My cute little baby shorty kissed my shoulder and then started panicking about the lipstick
-                        stain.</p>
+                    <p>My cute little baby shorty instinctively kissed my shoulder and then started panicking about the
+                        lipstick stain.</p>
                     <p class="beat">God, it was too cute.</p>
                     <p>And afterwards, you were like, &quot;Oh, why is my nose so red?&quot;</p>
                     <p>You were blushing, and then squeezed your face into me, you dumbass.</p>
@@ -551,6 +570,34 @@
             <details class="end-section" data-reveal data-index="8">
                 <summary class="end-section-summary">
                     <span class="end-section-number">09</span>
+                    <span class="end-section-heading">
+                        <span class="end-section-title">Come quietly, come cooler</span>
+                        <span class="end-section-blurb">Twenty-two December. The cold, your eyes, and your
+                            hoodie.</span>
+                    </span>
+                    <span class="end-section-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="end-section-body">
+                    <p class="section-date">22 December</p>
+                    <p>I came up to you. Had to run away from your neighbor's kid from below first.</p>
+                    <p>Saw you, and asked if you wanted to join for a walk. The night was too cold, and you said you
+                        wouldn&#x27;t be able to.</p>
+                    <p class="beat">But then you asked me quietly, &quot;Maybe today you don&#x27;t go either?&quot;</p>
+                    <p>That silent stay. How could I just say no to it? To your eyes.</p>
+                    <p>I know you genuinely feel cold. But I also love the way it becomes an excuse for us to hold
+                        hands,
+                        your fingers sliding softly into my hoodie.</p>
+                    <p>And before the end, we held again.</p>
+                    <p>Remembering the memories casually, it all felt so simple and natural.</p>
+                    <p class="beat">I was at peace.</p>
+                    <p>I didn&#x27;t want to go, but it was late.</p>
+                    <p>I was thirsty too. But if I had told you, you would have left the room to get me some water. I
+                        didn&#x27;t want you to leave.</p>
+                </div>
+            </details>
+            <details class="end-section" data-reveal data-index="9">
+                <summary class="end-section-summary">
+                    <span class="end-section-number">10</span>
                     <span class="end-section-heading">
                         <span class="end-section-title">The things you said you would remember</span>
                         <span class="end-section-blurb">What you said you would always remember about me.</span>
@@ -584,9 +631,9 @@
                     <p class="beat">And that means a lot.</p>
                 </div>
             </details>
-            <details class="end-section" data-reveal data-index="9">
+            <details class="end-section" data-reveal data-index="10">
                 <summary class="end-section-summary">
-                    <span class="end-section-number">10</span>
+                    <span class="end-section-number">11</span>
                     <span class="end-section-heading">
                         <span class="end-section-title">The things I never understood</span>
                         <span class="end-section-blurb">A wedding, a dance you skipped, a question with no
@@ -619,9 +666,9 @@
                     <p>It&#x27;s funny how the smallest things stay with us.</p>
                 </div>
             </details>
-            <details class="end-section" data-reveal data-index="10">
+            <details class="end-section" data-reveal data-index="11">
                 <summary class="end-section-summary">
-                    <span class="end-section-number">11</span>
+                    <span class="end-section-number">12</span>
                     <span class="end-section-heading">
                         <span class="end-section-title">Is she here yet?</span>
                         <span class="end-section-blurb">A wedding where I was fully present, until you were on your
@@ -642,9 +689,9 @@
                     <p class="beat">All I could think about was you.</p>
                 </div>
             </details>
-            <details class="end-section" data-reveal data-index="11">
+            <details class="end-section" data-reveal data-index="12">
                 <summary class="end-section-summary">
-                    <span class="end-section-number">12</span>
+                    <span class="end-section-number">13</span>
                     <span class="end-section-heading">
                         <span class="end-section-title">The day you came back</span>
                         <span class="end-section-blurb">The one time the old Kiddo returned.</span>
@@ -715,9 +762,9 @@
                     <p>Some things never got a chance to happen.</p>
                 </div>
             </details>
-            <details class="end-section" data-reveal data-index="12">
+            <details class="end-section" data-reveal data-index="13">
                 <summary class="end-section-summary">
-                    <span class="end-section-number">13</span>
+                    <span class="end-section-number">14</span>
                     <span class="end-section-heading">
                         <span class="end-section-title">The uncomfortable truth</span>
                         <span class="end-section-blurb">The truth he owes you, straight.</span>
@@ -768,9 +815,9 @@
                     <p class="beat">And I don&#x27;t know why.</p>
                 </div>
             </details>
-            <details class="end-section" data-reveal data-index="13">
+            <details class="end-section" data-reveal data-index="14">
                 <summary class="end-section-summary">
-                    <span class="end-section-number">14</span>
+                    <span class="end-section-number">15</span>
                     <span class="end-section-heading">
                         <span class="end-section-title">What I want you to understand</span>
                         <span class="end-section-blurb">About worth, and talking before assuming.</span>
@@ -831,9 +878,9 @@
                     <p class="beat">You deserve that.</p>
                 </div>
             </details>
-            <details class="end-section" data-reveal data-index="14">
+            <details class="end-section" data-reveal data-index="15">
                 <summary class="end-section-summary">
-                    <span class="end-section-number">15</span>
+                    <span class="end-section-number">16</span>
                     <span class="end-section-heading">
                         <span class="end-section-title">Somewhere, between hope and fear</span>
                         <span class="end-section-blurb">The part where I still find myself choosing you.</span>
@@ -891,9 +938,9 @@
                     <p class="beat">I hope, someday, you understand just how much.</p>
                 </div>
             </details>
-            <details class="end-section" data-reveal data-index="15">
+            <details class="end-section" data-reveal data-index="16">
                 <summary class="end-section-summary">
-                    <span class="end-section-number">16</span>
+                    <span class="end-section-number">17</span>
                     <span class="end-section-heading">
                         <span class="end-section-title">Why I kept the door open</span>
                         <span class="end-section-blurb">The possibility he has to put down.</span>
@@ -945,9 +992,9 @@
                     <p class="beat">But perhaps it&#x27;s time.</p>
                 </div>
             </details>
-            <details class="end-section" data-reveal data-index="16">
+            <details class="end-section" data-reveal data-index="17">
                 <summary class="end-section-summary">
-                    <span class="end-section-number">17</span>
+                    <span class="end-section-number">18</span>
                     <span class="end-section-heading">
                         <span class="end-section-title">The whole story, start to finish</span>
                         <span class="end-section-blurb">Everything, in the fewest words.</span>
@@ -998,9 +1045,9 @@
                     <p class="beat">I don&#x27;t know.</p>
                 </div>
             </details>
-            <details class="end-section" data-reveal data-index="17">
+            <details class="end-section" data-reveal data-index="18">
                 <summary class="end-section-summary">
-                    <span class="end-section-number">18</span>
+                    <span class="end-section-number">19</span>
                     <span class="end-section-heading">
                         <span class="end-section-title">The End...?</span>
                         <span class="end-section-blurb">The line where the story finally stops.</span>
@@ -1013,9 +1060,9 @@
                     <p>A story written between 2021 and 2026.</p>
                 </div>
             </details>
-            <details class="end-section" data-reveal data-index="18">
+            <details class="end-section" data-reveal data-index="19">
                 <summary class="end-section-summary">
-                    <span class="end-section-number">19</span>
+                    <span class="end-section-number">20</span>
                     <span class="end-section-heading">
                         <span class="end-section-title">One last thing</span>
                         <span class="end-section-blurb">What he hopes you do with all of this.</span>
@@ -1032,7 +1079,8 @@
                     <p>And I don&#x27;t want you to think that all the beautiful things we shared were mistakes.</p>
                     <p class="beat">They weren&#x27;t.</p>
                     <p class="beat">At least, they weren&#x27;t for me.</p>
-                    <p>I hope you find someone you can love without guilt, hesitation or regrets.</p>
+                    <p>If you already have someone in your life, I hope it's someone you can love without guilt,
+                        hesitation or regrets.</p>
                     <p>Someone you can hold without wondering what happens tomorrow.</p>
                     <p>Someone whose presence makes you feel peaceful.</p>
                     <p>Someone you can talk to about absolutely anything.</p>
@@ -1042,7 +1090,7 @@
                     <p>I&#x27;ll try to stop waiting for conversations that might never happen.</p>
                     <p>I&#x27;ll try to remember you without needing to revisit everything.</p>
                     <p>And I hope your New Year, 2027, begins with unimaginable happiness.</p>
-                    <p class="beat">Keep smiling, kiddo.</p>
+                    <p class="beat">Keep smiling, pillu.</p>
                     <p>You have one of those smiles that deserves to be seen.</p>
                     <p>And if someday you happen to remember these days, I hope you don&#x27;t remember the confusion,
                         the distance or the tears.</p>
@@ -1086,6 +1134,7 @@
                 <a href="../04-one-last-time-perhaps/index.html">← Previous chapter</a>
                 <a href="../../index.html">Back to book</a>
             </nav>
+            <a class="epilogue-link" href="../../epilogue/index.html">Read the epilogue: The words I call you →</a>
         </footer>
     </main>
 </body>

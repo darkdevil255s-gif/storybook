@@ -1,0 +1,180 @@
+/* Epilogue: the word portrait, at reading size with zoom and pan.
+   Same night tones as Chapter V so it reads as the last page of the book. */
+:root {
+    --ep-ground: #0c0a10;
+    --ep-surface: #171320;
+    --ep-ink: #efe6f0;
+    --ep-muted: #b9aec2;
+    --ep-accent: #d9a2b8;
+    --ep-rule: #4a394d;
+    --ep-shadow: rgba(6, 4, 8, 0.9);
+    --ep-display: Georgia, 'Times New Roman', serif;
+    --ep-body: Georgia, 'Times New Roman', serif;
+    --ep-utility: 'Trebuchet MS', 'Segoe UI', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--ep-ground); color-scheme: dark; }
+body {
+    margin: 0;
+    min-height: 100svh;
+    overflow-x: hidden;
+    color: var(--ep-ink);
+    background:
+        radial-gradient(ellipse at 50% 30%, rgba(201, 123, 147, 0.14), transparent 60%),
+        var(--ep-ground);
+    font: 1.02rem/1.85 var(--ep-body);
+    text-shadow: 0 2px 14px var(--ep-shadow);
+}
+
+.epilogue {
+    width: min(820px, 100%);
+    margin: 0 auto;
+    padding: calc(96px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-left, 0px)) 72px;
+}
+
+.epilogue-head { text-align: center; margin-bottom: 36px; }
+.epilogue-marker {
+    margin: 0 0 14px;
+    color: var(--ep-muted);
+    font: 0.7rem/1.6 var(--ep-utility);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+}
+.epilogue h1 {
+    margin: 0;
+    font: 400 clamp(2.3rem, 6vw, 3.8rem)/1.1 var(--ep-display);
+    color: var(--ep-ink);
+    text-wrap: balance;
+}
+.epilogue-sub {
+    margin: 18px 0 0;
+    color: var(--ep-muted);
+    font-style: italic;
+    font-size: clamp(0.9rem, 1.6vw, 1.05rem);
+}
+
+.epilogue-portrait { text-align: center; }
+.epilogue-lead {
+    max-width: 54ch;
+    margin: 0 auto 1.1em;
+    color: var(--ep-muted);
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+.portrait-frame {
+    width: min(780px, 100%);
+    margin: 26px auto 18px;
+    padding: 14px;
+    border: 1px solid var(--ep-rule);
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(29, 24, 39, 0.9), rgba(20, 17, 28, 0.9));
+}
+.portrait-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--ep-ground);
+    touch-action: pan-y;
+    cursor: zoom-in;
+    min-height: 240px;
+}
+.portrait-stage.zoomed { touch-action: none; cursor: grab; }
+.portrait-stage:focus-visible { outline: 2px solid var(--ep-accent); outline-offset: 3px; }
+.portrait-canvas {
+    display: block;
+    max-width: 100%;
+    cursor: inherit;
+    touch-action: pan-y;
+    transform-origin: 50% 50%;
+    will-change: transform;
+    user-select: none;
+    -webkit-user-select: none;
+}
+.portrait-canvas.zoomed { cursor: inherit; touch-action: none; }
+
+.portrait-hint {
+    margin: 12px 0 0;
+    color: var(--ep-muted);
+    font: 0.74rem/1.6 var(--ep-utility);
+    letter-spacing: 0.06em;
+    text-align: center;
+}
+
+.portrait-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 14px;
+}
+.portrait-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 6px 14px;
+    border: 1px solid var(--ep-rule);
+    border-radius: 999px;
+    background: var(--ep-surface);
+    color: var(--ep-ink);
+    font: 1.15rem/1 var(--ep-body);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: border-color 180ms ease, opacity 180ms ease;
+}
+.portrait-btn:hover { border-color: var(--ep-accent); }
+.portrait-btn:focus-visible { outline: 2px solid var(--ep-accent); outline-offset: 3px; }
+.portrait-btn:disabled { opacity: 0.35; cursor: default; }
+.portrait-btn-text { font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.portrait-zoom-label {
+    min-width: 3.4em;
+    color: var(--ep-muted);
+    font: 0.78rem var(--ep-utility);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+.portrait-caption {
+    max-width: 60ch;
+    margin: 0 auto;
+    color: var(--ep-muted);
+    font-size: 0.82rem;
+    font-style: italic;
+    line-height: 1.85;
+}
+
+.epilogue-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 56px;
+    padding-top: 30px;
+    border-top: 1px solid var(--ep-rule);
+}
+.epilogue-nav a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    border: 1px solid var(--ep-rule);
+    border-radius: 4px;
+    color: var(--ep-ink);
+    font-size: 0.82rem;
+    text-decoration: none;
+    transition: border-color 180ms ease;
+}
+.epilogue-nav a:hover { border-color: var(--ep-accent); }
+.epilogue-nav a:focus-visible { outline: 2px solid var(--ep-accent); outline-offset: 3px; }
+
+@media (max-width: 600px) {
+    .epilogue { padding-top: calc(84px + env(safe-area-inset-top, 0px)); }
+    .portrait-frame { padding: 10px; }
+    body { font-size: 0.98rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+}
