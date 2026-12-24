@@ -10,7 +10,7 @@ const PUBLIC_PATHS = new Set([
 ]);
 
 // Book-reading pages that may be requested directly. Everything else (media, scripts, fonts) needs a session.
-const BOOK_DOCUMENT = /^\/chapters\/[a-z0-9-]+\/(?:index\.html)?$/;
+const BOOK_DOCUMENT = /^\/(?:chapters\/[a-z0-9-]+|epilogue)\/(?:index\.html)?$/;
 
 export default function proxy(request) {
     const url = new URL(request.url);
@@ -39,7 +39,7 @@ export default function proxy(request) {
     if (['GET', 'HEAD'].includes(request.method) && documentRequest) {
         const login = new URL('/login.html', url);
         const returnPath = url.pathname === '/index.html' || url.pathname === '/'
-            || /^\/chapters\/[a-z0-9-]+\/(?:index\.html)?$/.test(url.pathname) ? url.pathname : '/index.html';
+            || /^\/(?:chapters\/[a-z0-9-]+|epilogue)\/(?:index\.html)?$/.test(url.pathname) ? url.pathname : '/index.html';
         login.searchParams.set('next', returnPath);
         headers.set('Location', login.href);
         return new Response(null, { status: 303, headers });

@@ -497,9 +497,36 @@ body.unlocked {
     outline: none;
 }
 
+.end-cover,
+.end-credits,
+.end-footer {
+    text-shadow: 0 2px 10px var(--end-shadow), 0 0 26px rgba(6, 4, 8, 0.85);
+}
+
 .end-letter {
     width: min(660px, 100%);
     margin: 0 auto;
+}
+
+.end-opening {
+    grid-column: 2;
+    margin: 0 0 28px;
+    padding: 22px 22px 8px;
+    border: 1px solid var(--end-rule);
+    border-left: 2px solid rgba(217, 162, 184, 0.55);
+    border-radius: 8px;
+    background: linear-gradient(180deg, rgba(29, 24, 39, 0.94), rgba(20, 17, 28, 0.94));
+    color: var(--end-ink);
+    box-shadow: 0 10px 30px rgba(4, 3, 7, 0.35);
+}
+
+.end-opening p {
+    margin: 0 0 1.2em;
+    font-style: italic;
+}
+
+.end-opening p:last-child {
+    margin-bottom: 0;
 }
 
 /* ---------- contents list ---------- */
@@ -594,6 +621,11 @@ body.unlocked {
 
     .end-section {
         grid-column: 2;
+    }
+
+    .end-opening {
+        grid-column: 2;
+        grid-row: 1;
     }
 }
 
@@ -715,6 +747,21 @@ body.unlocked {
     margin-bottom: 0;
 }
 
+.end-section h3.end-subhead {
+    margin: 34px 0 14px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(74, 57, 77, 0.55);
+    color: var(--end-ink);
+    font: 400 clamp(1.05rem, 2.2vw, 1.22rem)/1.35 var(--end-display);
+    letter-spacing: 0.02em;
+}
+
+.end-section h3.end-subhead:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+}
+
 .end-section p.beat {
     color: var(--end-muted);
     font-style: italic;
@@ -800,10 +847,13 @@ body.sakura-live #end-screen {
 
 /* ---------- credits ---------- */
 .end-credits {
-    width: min(680px, 100%);
-    margin: 40px auto 0;
-    padding-top: 48px;
-    border-top: 1px solid var(--end-rule);
+    width: min(700px, 100%);
+    margin: 56px auto 0;
+    padding: 34px 26px 30px;
+    border: 1px solid var(--end-rule);
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(29, 24, 39, 0.95), rgba(19, 16, 27, 0.95));
+    box-shadow: 0 10px 30px rgba(4, 3, 7, 0.35);
     text-align: center;
 }
 
@@ -978,12 +1028,17 @@ button.song-card {
 
 /* ---------- footer ---------- */
 .end-footer {
-    width: min(720px, 100%);
-    margin: 64px auto 0;
-    padding: 48px 0 72px;
-    border-top: 1px solid var(--end-rule);
+    width: min(700px, 100%);
+    margin: 40px auto 0;
+    padding: 38px 26px 30px;
+    border: 1px solid var(--end-rule);
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(29, 24, 39, 0.95), rgba(19, 16, 27, 0.95));
+    box-shadow: 0 10px 30px rgba(4, 3, 7, 0.35);
     text-align: center;
+    margin-bottom: 56px;
 }
+
 
 .last-question {
     margin: 0;
