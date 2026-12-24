@@ -23,7 +23,8 @@
     let branches = [], blossoms = [], petals = [];
     let maxS = 1;
     let blossomSprites = [], petalSprites = [];
-    let raf = 0, startTime = 0, finished = false, doneCb = null, fadeTimer = 0;
+    let raf = 0, startTime = 0, revealed = false, doneCb = null;
+    const liveClass = 'live';
 
     function makeBlossomSprite(color) {
         const c = document.createElement('canvas');
@@ -238,48 +239,58 @@
         }
     }
 
+    // The tree is the art, not a splash: once it has grown it stays as the backdrop,
+    // petals keep drifting, and the chapter scrolls up over it.
+    function reveal() {
+        if (revealed) return;
+        revealed = true;
+        overlay.classList.add(liveClass);
+        document.body.classList.add('sakura-live');
+        const cb = doneCb;
+        doneCb = null;
+        if (cb) cb();
+    }
+
     function finishNow() {
-        if (finished) return;
-        finished = true;
-        window.cancelAnimationFrame(raf);
-        window.clearTimeout(fadeTimer);
-        window.removeEventListener('resize', onResize);
-        overlay.classList.add('done');
-        fadeTimer = window.setTimeout(() => {
-            overlay.hidden = true;
-            const cb = doneCb;
-            doneCb = null;
-            if (cb) cb();
-        }, 850);
+        startTime = performance.now() - TIMELINE.total * 1000;
+        render(TIMELINE.total);
+        reveal();
     }
 
     function frame(now) {
-        if (finished) return;
         const t = (now - startTime) / 1000;
-        render(Math.min(t, TIMELINE.total));
-        if (t >= TIMELINE.total) { finishNow(); return; }
+        render(t);
+        if (t >= TIMELINE.total) reveal();
         raf = requestAnimationFrame(frame);
     }
 
-    function onResize() { resize(); }
+    function onResize() {
+        resize();
+        if (reduced.matches) render(TIMELINE.total);
+    }
 
     function play(done) {
         doneCb = done;
-        if (reduced.matches) { finishNow(); return; }
         overlay.hidden = false;
-        overlay.classList.remove('done');
+        overlay.classList.remove(liveClass);
+        document.body.classList.remove('sakura-live');
         resize();
+        if (reduced.matches) {
+            // Calm static blossom: draw the finished tree once and free the page.
+            render(TIMELINE.total);
+            reveal();
+            window.addEventListener('resize', onResize);
+            return;
+        }
         window.addEventListener('resize', onResize);
         startTime = performance.now();
-        finished = false;
-        if (skip) {
-            skip.onclick = finishNow;
-        }
-        canvas.addEventListener('pointerdown', finishNow, { once: true });
+        revealed = false;
+        if (skip) skip.onclick = reveal;
+        canvas.addEventListener('pointerdown', reveal, { once: true });
         window.addEventListener('keydown', function onKey(e) {
             if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
                 window.removeEventListener('keydown', onKey);
-                finishNow();
+                reveal();
             }
         });
         raf = requestAnimationFrame(frame);
