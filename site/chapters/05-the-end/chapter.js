@@ -329,7 +329,7 @@
         const input = get('end-password');
         const status = get('end-lock-status');
         const answer = input.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '');
-        if (answer.includes('pillu')) {
+        if (answer.includes('pillu1')) {
             input.removeAttribute('aria-invalid');
             status.textContent = '';
             openChapter();

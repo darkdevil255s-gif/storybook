@@ -12,7 +12,7 @@
     const WORDS = [
         'Pillu', 'Kiddo', 'Miss uh', 'Good girl', 'Sayloo', 'Dukkrrrr', 'Makda',
         'Jevlis ka', 'anything for my lady', 'always there for you', 'doi',
-        'im sorry', 'Can I get a hug', "I'll be waiting"
+        'im sorry', 'Can I get a hug', "I'll be waiting", 'Jevlis ka', 'जेवलीस का?', 'खाना खाया?', 'ご飯食べた？',   'anything for my lady', 'माझ्या राणीसाठी काहीही', 'मेरी रानी के लिए कुछ भी', '君のためなら何でも',   'always there for you', 'मी नेहमी तुझ्यासोबत आहे', 'मैं हमेशा तुम्हारे साथ हूँ', 'いつもそばにいるよ',   'मला माफ कर', 'मुझे माफ कर दो', 'ごめんなさい',   'Can I get a hug?', 'एक मिठी मारू का?', 'क्या एक झप्पी मिलेगी?', 'ハグしてもいい？',   'मी वाट पाहत असेन', 'मैं इंतज़ार करूँगा', '待ってるね',    'Te amo', 'Te quiero',  'Je t’aime', 'Mon amour', 'Ti amo', 'Amore mio', 'Eu te amo', 'Meu amor', 'Ich liebe dich', 'Mein Schatz',  '愛してる',    '大好きだよ',    '사랑해',  '내 사랑',   'Σ’ αγαπώ', 'Αγάπη μου', 'أحبك',    'حبيبتي', 'Seni seviyorum', 'Aşkım', 'Я тебя люблю', 'Любимая',
     ];
 
     // Rows of words across the portrait height. More rows = finer portrait detail at 1x;
