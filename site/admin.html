@@ -81,11 +81,27 @@
 
             <p id="dash-status" class="status-line" role="status" aria-live="polite"></p>
             <div id="events-list" class="events-list"></div>
-            <nav id="pagination" class="pagination" aria-label="Log pages" hidden>
-                <button id="page-prev" class="btn-secondary" type="button">← Previous</button>
-                <span id="page-info" class="page-info" aria-live="polite"></span>
-                <button id="page-next" class="btn-secondary" type="button">Next →</button>
-            </nav>
+            <div class="pager-wrap">
+                <nav id="pagination" class="pagination" aria-label="Log pages" hidden>
+                    <button id="page-first" class="pager-btn pager-step" type="button" aria-label="First page">«</button>
+                    <button id="page-prev" class="pager-btn pager-step" type="button" aria-label="Previous page">‹</button>
+                    <span id="page-numbers" class="page-numbers" role="group" aria-label="Page numbers"></span>
+                    <button id="page-next" class="pager-btn pager-step" type="button" aria-label="Next page">›</button>
+                    <button id="page-last" class="pager-btn pager-step" type="button" aria-label="Last page">»</button>
+                </nav>
+                <div class="page-size-wrap">
+                    <label for="page-size">Per page</label>
+                    <select id="page-size">
+                        <option value="5">5</option>
+                        <option value="10" selected>10</option>
+                        <option value="25">25</option>
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                        <option value="all">All</option>
+                    </select>
+                </div>
+            </div>
+            <p id="page-info" class="page-info" aria-live="polite"></p>
         </section>
     </main>
 </body>

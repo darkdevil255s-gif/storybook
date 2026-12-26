@@ -25,6 +25,7 @@
     let pending = false;
     const openedAt = Date.now();
     let leftSent = false;
+    let lastAttempt = { key: '', at: 0 };
     let cachedMeta = null;
 
     const chapterMatch = location.pathname.match(/\/chapters\/([a-z0-9-]+)\//);
@@ -121,6 +122,13 @@
         const payloadDetails = currentChapter && !details.chapter
             ? { chapter: currentChapter, ...details }
             : details;
+        // Guard against repeated submits of the same answer (e.g. double-tapping the lock button).
+        if (event === 'chapter_unlock_attempt' && payloadDetails && typeof payloadDetails.attempt === 'string') {
+            const key = (payloadDetails.chapter || '') + '|' + payloadDetails.attempt + '|' + String(payloadDetails.success);
+            const now = Date.now();
+            if (key === lastAttempt.key && now - lastAttempt.at < 4000) return;
+            lastAttempt = { key, at: now };
+        }
         if (options.beacon) {
             sendPayload({
                 event,

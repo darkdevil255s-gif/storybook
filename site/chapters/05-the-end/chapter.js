@@ -7,6 +7,7 @@
     const timers = tools.timers();
     let opened = false;
     let currentSong = -1;
+    let endLogged = false;
 
     function buildToc() {
         const list = get('end-toc-list');
@@ -24,9 +25,6 @@
                 section.open = true;
                 section.scrollIntoView({ behavior: tools.reducedMotion() ? 'auto' : 'smooth', block: 'start' });
                 section.querySelector('summary')?.focus({ preventScroll: true });
-                window.BookTracker?.track('chapter_progress', {
-                    chapter: '05-the-end', action: 'section-open', index: index + 1, target: title
-                });
             });            list.appendChild(button);
         });
     }
@@ -228,12 +226,10 @@
                 intro.play(() => {
                     get('chapter-title').focus({ preventScroll: true });
                     revealSections();
-                    window.BookTracker?.track('chapter_opened', { chapter: '05-the-end', chapterTitle: 'The End...?' });
                 });
             } else {
                 get('chapter-title').focus({ preventScroll: true });
                 revealSections();
-                window.BookTracker?.track('chapter_opened', { chapter: '05-the-end', chapterTitle: 'The End...?' });
             }
         }, 700);
     }
@@ -364,7 +360,10 @@
                     if (pct && !seen.has(pct)) {
                         seen.add(pct);
                         window.BookTracker?.track('chapter_progress', { chapter: '05-the-end', percent: pct });
-                        if (pct === 100) window.BookTracker?.track('chapter_end', { chapter: '05-the-end' });
+                        if (pct === 100 && !endLogged) {
+                            endLogged = true;
+                            window.BookTracker?.track('chapter_end', { chapter: '05-the-end' });
+                        }
                     }
                     observer.unobserve(entry.target);
                 });
@@ -413,7 +412,8 @@
         window.addEventListener('resize', syncHeartbeatRate, { passive: true });
 
         window.addEventListener('pagehide', () => {
-            if (!opened) return;
+            if (!opened || endLogged) return;
+            endLogged = true;
             // Beacon so the final event survives navigation.
             window.BookTracker?.track('chapter_end', { chapter: '05-the-end', reason: 'left-credits' });
         });

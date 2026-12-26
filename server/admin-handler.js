@@ -38,8 +38,11 @@ export async function handleAdmin(request, { env = process.env, rateLimit = chec
         try {
             // Server-side pagination + filtering: the admin page requests one page at a time.
             const rawPage = Math.floor(Number(url.searchParams.get('page')) || 1);
-            const rawSize = Math.floor(Number(url.searchParams.get('pageSize') || url.searchParams.get('limit') || 25));
-            const pageSize = Math.max(1, Math.min(100, rawSize || 25));
+            const sizeParam = (url.searchParams.get('pageSize') || url.searchParams.get('limit') || '10').toLowerCase();
+            const allPages = sizeParam === 'all';
+            const rawSize = Math.floor(Number(sizeParam));
+            const pageSize = allPages ? 'all' : Math.max(1, Math.min(100, rawSize || 10));
+            const sliceSize = allPages ? MAX_EVENTS : pageSize;
             const filter = (url.searchParams.get('filter') || 'all').toLowerCase();
             const query = (url.searchParams.get('q') || '').trim().slice(0, 120);
             const visitId = (url.searchParams.get('visitId') || '').trim().slice(0, 24);
@@ -47,15 +50,15 @@ export async function handleAdmin(request, { env = process.env, rateLimit = chec
             const summary = summarizeEvents(events);
             const filtered = filterEvents(events, { filter, query, visitId });
             const total = filtered.length;
-            const totalPages = Math.max(1, Math.ceil(total / pageSize));
+            const totalPages = allPages ? 1 : Math.max(1, Math.ceil(total / sliceSize));
             const page = Math.min(Math.max(1, rawPage), totalPages);
-            const start = (page - 1) * pageSize;
+            const start = (page - 1) * sliceSize;
             return jsonResponse({
                 authenticated: true,
                 csrfToken,
                 storage,
                 summary,
-                events: filtered.slice(start, start + pageSize),
+                events: filtered.slice(start, start + sliceSize),
                 pagination: { page, pageSize, total, totalPages, filter, query, visitId }
             }, 200, { 'Set-Cookie': cookieHeader });
         } catch {

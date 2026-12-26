@@ -6,7 +6,7 @@
     let activeFilter = 'all';
     let visitFilter = '';
     let page = 1;
-    let pageSize = 25;
+    let pageSize = 10;
     let totalPages = 1;
     let totalEvents = 0;
     let requestSeq = 0;
@@ -158,16 +158,59 @@
         container.appendChild(item);
     }
 
+    // Numbered pager: « ‹ 1 2 3 … 6 7 › », like the Dribbble shot.
+    function pageWindow(current, total) {
+        if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+        const out = [1];
+        let start = Math.max(2, current - 1);
+        let end = Math.min(total - 1, current + 1);
+        if (current <= 2) { start = 2; end = 3; }
+        else if (current === 3) { start = 2; end = 4; }
+        if (current >= total - 2) { start = total - 3; end = total - 1; }
+        if (start > 2) out.push('gap');
+        for (let i = start; i <= end; i++) out.push(i);
+        if (end < total - 1) out.push('gap');
+        out.push(total);
+        return out;
+    }
+
     function renderPagination() {
         const nav = get('pagination');
-        if (!nav) return;
+        const numbers = get('page-numbers');
+        if (!nav || !numbers) return;
         const hasEvents = totalEvents > 0;
         nav.hidden = !hasEvents;
+        if (!hasEvents) return;
+        get('page-first').disabled = page <= 1;
         get('page-prev').disabled = page <= 1;
         get('page-next').disabled = page >= totalPages;
-        get('page-info').textContent = hasEvents
-            ? `Page ${page} of ${totalPages} · ${totalEvents} event${totalEvents === 1 ? '' : 's'}`
-            : '';
+        get('page-last').disabled = page >= totalPages;
+        numbers.replaceChildren();
+        pageWindow(page, totalPages).forEach(item => {
+            if (item === 'gap') {
+                const gap = document.createElement('span');
+                gap.className = 'pager-gap';
+                gap.textContent = '…';
+                gap.setAttribute('aria-hidden', 'true');
+                numbers.appendChild(gap);
+                return;
+            }
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'pager-btn';
+            btn.textContent = String(item);
+            btn.setAttribute('aria-label', 'Page ' + item);
+            if (item === page) btn.setAttribute('aria-current', 'page');
+            btn.addEventListener('click', () => {
+                if (item === page) return;
+                page = item;
+                loadPage(true);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            numbers.appendChild(btn);
+        });
+        const info = get('page-info');
+        if (info) info.textContent = `${totalEvents} event${totalEvents === 1 ? '' : 's'} · showing ${pageSize === 'all' ? 'all' : 'up to ' + pageSize + ' per page'}`;
     }
 
     function renderEvents() {
@@ -481,6 +524,12 @@
         page = 1;
         loadPage(true);
     });
+    get('page-first').addEventListener('click', () => {
+        if (page <= 1) return;
+        page = 1;
+        loadPage(true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
     get('page-prev').addEventListener('click', () => {
         if (page <= 1) return;
         page -= 1;
@@ -492,6 +541,18 @@
         page += 1;
         loadPage(true);
         window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    get('page-last').addEventListener('click', () => {
+        if (page >= totalPages) return;
+        page = totalPages;
+        loadPage(true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    get('page-size').addEventListener('change', () => {
+        const value = get('page-size').value;
+        pageSize = value === 'all' ? 'all' : Number(value);
+        page = 1;
+        loadPage(true);
     });
 
     if (!['http:', 'https:'].includes(location.protocol)) {
