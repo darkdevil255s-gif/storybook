@@ -5,6 +5,12 @@
     let allEvents = [];
     let activeFilter = 'all';
     let visitFilter = '';
+    let page = 1;
+    let pageSize = 25;
+    let totalPages = 1;
+    let totalEvents = 0;
+    let requestSeq = 0;
+    let searchTimer = 0;
     let submitting = false;
     let preparing = false;
 
@@ -38,9 +44,10 @@
     }
 
     async function adminRequest(options = {}) {
-        const response = await fetch('/api/admin', {
+        const { url = '/api/admin', ...rest } = options;
+        const response = await fetch(url, {
             credentials: 'same-origin', cache: 'no-store', redirect: 'error',
-            signal: AbortSignal.timeout(15000), ...options
+            signal: AbortSignal.timeout(15000), ...rest
         });
         let result;
         try { result = await response.json(); }
@@ -132,23 +139,6 @@
         return '';
     }
 
-    function matchesFilter(entry) {
-        if (visitFilter && entry.visitId !== visitFilter) return false;
-        if (activeFilter === 'logins') {
-            if (!['login_visit', 'book_password_verified', 'book_login_success', 'book_login_failed', 'book_login_rate_limited', 'book_logout', 'location_denied', 'location_unavailable', 'contact_shared', 'contact_declined'].includes(entry.event)) return false;
-        } else if (activeFilter === 'chapters') {
-            if (!entry.event.startsWith('chapter_') && entry.event !== 'book_opened') return false;
-        } else if (activeFilter === 'wrong') {
-            const wrongChapter = entry.event === 'chapter_unlock_attempt' && entry.details?.success === false;
-            if (!wrongChapter && !['book_login_failed', 'book_login_rate_limited', 'location_denied'].includes(entry.event)) return false;
-        } else if (activeFilter === 'gps') {
-            if (!entry.gps) return false;
-        }
-        const query = get('log-search').value.trim().toLowerCase();
-        if (!query) return true;
-        return JSON.stringify(entry).toLowerCase().includes(query);
-    }
-
     function addMetaItem(container, label, value, mapCoords) {
         const item = document.createElement('div');
         item.className = 'meta-item';
@@ -168,19 +158,32 @@
         container.appendChild(item);
     }
 
+    function renderPagination() {
+        const nav = get('pagination');
+        if (!nav) return;
+        const hasEvents = totalEvents > 0;
+        nav.hidden = !hasEvents;
+        get('page-prev').disabled = page <= 1;
+        get('page-next').disabled = page >= totalPages;
+        get('page-info').textContent = hasEvents
+            ? `Page ${page} of ${totalPages} · ${totalEvents} event${totalEvents === 1 ? '' : 's'}`
+            : '';
+    }
+
     function renderEvents() {
         const list = get('events-list');
         list.replaceChildren();
         get('clear-visit-filter').hidden = !visitFilter;
-        const filtered = allEvents.filter(matchesFilter);
-        if (!filtered.length) {
+        renderPagination();
+        if (!allEvents.length) {
             const empty = document.createElement('div');
             empty.className = 'empty-state';
-            empty.textContent = allEvents.length ? 'No events match the current filter.' : 'No activity recorded yet.';
+            empty.textContent = totalEvents || activeFilter !== 'all' || visitFilter || get('log-search').value.trim()
+                ? 'No events match the current filter.' : 'No activity recorded yet.';
             list.appendChild(empty);
             return;
         }
-        for (const entry of filtered) {
+        for (const entry of allEvents) {
             const card = document.createElement('article');
             card.className = 'event-card ' + eventTone(entry);
 
@@ -219,7 +222,8 @@
                 visitBtn.textContent = 'Visit ' + entry.visitId;
                 visitBtn.addEventListener('click', () => {
                     visitFilter = visitFilter === entry.visitId ? '' : entry.visitId;
-                    renderEvents();
+                    page = 1;
+                    loadPage(true);
                 });
                 titleRow.appendChild(visitBtn);
             }
@@ -266,20 +270,68 @@
         const banner = get('storage-banner');
         if (data.storage?.configured) {
             banner.className = 'storage-banner';
-            banner.textContent = `Log storage active: ${data.storage.label}. Showing ${data.events.length} recent events.`;
+            banner.textContent = `Log storage active: ${data.storage.label}. Showing ${data.pagination ? data.pagination.total : data.events.length} recent events.`;
         } else {
             banner.className = 'storage-banner warn';
             banner.textContent = 'Persistent log storage is not connected yet. Add Upstash Redis (upstash/upstash-kv) in Vercel Marketplace so logs persist across visits.';
         }
-        const s = data.summary || {};
+        renderSummary(data.summary || {});
+        allEvents = Array.isArray(data.events) ? data.events : [];
+        if (data.pagination) {
+            page = data.pagination.page;
+            pageSize = data.pagination.pageSize;
+            totalPages = data.pagination.totalPages;
+            totalEvents = data.pagination.total;
+        }
+        renderEvents();
+    }
+
+    function logQuery() {
+        const params = new URLSearchParams();
+        params.set('view', 'logs');
+        params.set('page', String(page));
+        params.set('pageSize', String(pageSize));
+        params.set('filter', activeFilter);
+        const q = get('log-search').value.trim();
+        if (q) params.set('q', q);
+        if (visitFilter) params.set('visitId', visitFilter);
+        return '/api/admin?' + params.toString();
+    }
+
+    // Fetch one page (server does filtering + pagination); stats come along in the same response.
+    async function loadPage(showLoading) {
+        const seq = ++requestSeq;
+        if (showLoading) get('dash-status').textContent = 'Loading…';
+        try {
+            const { response, result } = await adminRequest({ url: logQuery() });
+            if (seq !== requestSeq) return;
+            if (!response.ok) {
+                get('dash-status').textContent = result.error || 'Could not read activity logs.';
+                return;
+            }
+            if (!result.authenticated) { await prepare(); return; }
+            get('dash-status').textContent = '';
+            if (result.pagination) {
+                page = result.pagination.page;
+                pageSize = result.pagination.pageSize;
+                totalPages = result.pagination.totalPages;
+                totalEvents = result.pagination.total;
+            }
+            allEvents = Array.isArray(result.events) ? result.events : [];
+            if (result.summary) renderSummary(result.summary);
+            renderEvents();
+        } catch {
+            if (seq === requestSeq) get('dash-status').textContent = 'Could not read activity logs.';
+        }
+    }
+
+    function renderSummary(s) {
         get('stat-unlocks').textContent = String(s.bookUnlocks || 0);
         get('stat-failed').textContent = String(s.failedBookLogins || 0);
         get('stat-chapters').textContent = String((s.chaptersUnlocked || []).length);
         get('stat-wrong-ch').textContent = String(s.wrongChapterAttempts || 0);
         get('stat-gps').textContent = String(s.gpsCaptures || 0);
         get('stat-ips').textContent = String(s.uniqueIps || 0);
-        allEvents = Array.isArray(data.events) ? data.events : [];
-        renderEvents();
     }
 
     async function prepare() {
@@ -299,6 +351,7 @@
             csrfToken = result.csrfToken || '';
             if (result.authenticated) {
                 renderDashboard(result);
+                await loadPage(false);
                 return;
             }
             get('admin-login-panel').hidden = false;
@@ -351,19 +404,29 @@
     });
 
     get('refresh-logs').addEventListener('click', async () => {
-        get('dash-status').textContent = 'Refreshing…';
-        await prepare();
-        get('dash-status').textContent = '';
+        await loadPage(true);
     });
 
-    get('export-logs').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(allEvents, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = `book-activity-${new Date().toISOString().slice(0, 10)}.json`;
-        link.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    get('export-logs').addEventListener('click', async () => {
+        get('dash-status').textContent = 'Preparing export…';
+        try {
+            const params = new URLSearchParams({ view: 'logs', page: '1', pageSize: '100', filter: activeFilter });
+            const q = get('log-search').value.trim();
+            if (q) params.set('q', q);
+            if (visitFilter) params.set('visitId', visitFilter);
+            const { response, result } = await adminRequest({ url: '/api/admin?' + params.toString() });
+            if (!response.ok || !Array.isArray(result.events)) throw new Error('export');
+            const blob = new Blob([JSON.stringify(result.events, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `book-activity-${new Date().toISOString().slice(0, 10)}.json`;
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            get('dash-status').textContent = '';
+        } catch {
+            get('dash-status').textContent = 'Could not export logs.';
+        }
     });
 
     get('clear-logs').addEventListener('click', () => { get('clear-confirm').hidden = false; });
@@ -380,7 +443,7 @@
                 get('dash-status').textContent = result.error || 'Could not clear logs.';
                 return;
             }
-            await prepare();
+            await loadPage(false);
             get('dash-status').textContent = 'Logs cleared.';
         } catch {
             get('dash-status').textContent = 'Could not clear logs.';
@@ -405,13 +468,30 @@
             document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             activeFilter = btn.dataset.filter || 'all';
-            renderEvents();
+            page = 1;
+            loadPage(true);
         });
     });
-    get('log-search').addEventListener('input', renderEvents);
+    get('log-search').addEventListener('input', () => {
+        window.clearTimeout(searchTimer);
+        searchTimer = window.setTimeout(() => { page = 1; loadPage(false); }, 220);
+    });
     get('clear-visit-filter').addEventListener('click', () => {
         visitFilter = '';
-        renderEvents();
+        page = 1;
+        loadPage(true);
+    });
+    get('page-prev').addEventListener('click', () => {
+        if (page <= 1) return;
+        page -= 1;
+        loadPage(true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    get('page-next').addEventListener('click', () => {
+        if (page >= totalPages) return;
+        page += 1;
+        loadPage(true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
     if (!['http:', 'https:'].includes(location.protocol)) {

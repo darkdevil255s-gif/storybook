@@ -4,7 +4,7 @@ import { dirname, resolve } from 'node:path';
 import { clientContext } from './security.js';
 
 const LOG_KEY = 'book:activity:v1';
-const MAX_EVENTS = 1000;
+export const MAX_EVENTS = 1000;
 const DEFAULT_LOCAL_LOG = resolve(import.meta.dirname, '..', 'local-only', 'activity-log.jsonl');
 
 function clean(value, max = 160) {
@@ -253,6 +253,35 @@ export async function clearEvents(env = process.env) {
         return { cleared: true, mode: 'local-file' };
     }
     return { cleared: false, mode: 'none' };
+}
+
+const LOGIN_EVENTS = new Set([
+    'login_visit', 'book_password_verified', 'book_login_success', 'book_login_failed',
+    'book_login_rate_limited', 'book_logout', 'location_denied', 'location_unavailable',
+    'contact_shared', 'contact_declined'
+]);
+const WRONG_EVENTS = new Set(['book_login_failed', 'book_login_rate_limited', 'location_denied']);
+
+// Mirrors the admin viewer's category/search filters so pagination happens on the server.
+export function filterEvents(events, { filter = 'all', query = '', visitId = '' } = {}) {
+    const q = String(query || '').trim().toLowerCase();
+    const visit = String(visitId || '').trim();
+    return events.filter(entry => {
+        if (!entry || typeof entry !== 'object') return false;
+        if (visit && entry.visitId !== visit) return false;
+        if (filter === 'logins') {
+            if (!LOGIN_EVENTS.has(entry.event)) return false;
+        } else if (filter === 'chapters') {
+            if (!String(entry.event || '').startsWith('chapter_') && entry.event !== 'book_opened') return false;
+        } else if (filter === 'wrong') {
+            const wrongChapter = entry.event === 'chapter_unlock_attempt' && entry.details?.success === false;
+            if (!wrongChapter && !WRONG_EVENTS.has(entry.event)) return false;
+        } else if (filter === 'gps') {
+            if (!entry.gps) return false;
+        }
+        if (q && !JSON.stringify(entry).toLowerCase().includes(q)) return false;
+        return true;
+    });
 }
 
 export function summarizeEvents(events) {

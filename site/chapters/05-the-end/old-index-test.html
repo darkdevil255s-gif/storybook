@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="description" content="Chapter V. The End...? The last page of a private story.">
+    <title>The End...?</title>
+    <link rel="stylesheet" href="../../assets/chapter.css">
+    <link rel="stylesheet" href="../../assets/book-session.css">
+    <script src="../../assets/book-session.js" defer></script>
+    <link rel="stylesheet" href="chapter.css">
+    <script src="../../assets/chapter-tools.js" defer></script>
+    <script src="sakura.js" defer></script>
+    <script src="songs.js" defer></script>
+    <script src="chapter.js" defer></script>
+</head>
+
+<body>
+    <a class="book-back" href="../../index.html">← Back to book</a>
+    <audio id="bg-music" loop preload="none"></audio>
+    <audio id="heartbeat" loop preload="none"></audio>
+    <button id="music-toggle" class="music-toggle" type="button" aria-pressed="false" data-playing-label="Pause song"
+        data-paused-label="Play song" data-error-label="Retry song" hidden>Play song</button>
+
+    <noscript>
+        <div class="book-script-warning">
+            <p>Enable JavaScript to open the last chapter.</p>
+            <a href="../../index.html">Back to book</a>
+        </div>
+    </noscript>
+
+    <svg class="heart-defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+            <linearGradient id="heart-rose" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#e2aebf" />
+                <stop offset="45%" stop-color="#c97b93" />
+                <stop offset="100%" stop-color="#8e4a61" />
+            </linearGradient>
+            <path id="heart-path"
+                d="M50 92 C50 92 4 66 4 34 C4 16 17 6 30 6 C40 6 47 12 50 19 C53 12 60 6 70 6 C83 6 96 16 96 34 C96 66 50 92 50 92 Z" />
+            <!-- The seam runs down the middle, so stitches cross it like a real repair. -->
+            <path id="heart-seam" d="M50 22 L50 88" />
+        </defs>
+    </svg>
+
+    <div id="heart-scene" aria-hidden="true">
+        <div class="heart-glow"></div>
+        <div class="heart-particles"></div>
+    </div>
+
+    <!-- ==================== SAKURA INTRO ==================== -->
+    <div id="sakura-intro" class="sakura-intro" hidden aria-hidden="true">
+        <canvas id="sakura-canvas" class="sakura-canvas"></canvas>
+        <p class="sakura-hint">tap to skip</p>
+        <button id="sakura-skip" class="sakura-skip" type="button" tabindex="-1">Skip</button>
+    </div>
+
+    <!-- ==================== LOCK ==================== -->
+    <section id="lock-screen" class="end-lock" aria-labelledby="lock-title">
+        <div class="end-lock-inner">
+            <div class="heart heart-lock" id="lock-heart" aria-hidden="true">
+                <svg class="heart-svg" viewBox="0 0 100 96" aria-hidden="true" focusable="false">
+                    <use href="#heart-path" class="heart-fill" fill="url(#heart-rose)" />
+                    <use href="#heart-path" class="heart-outline" />
+                    <use href="#heart-seam" class="heart-seam" />
+                    <g class="heart-stitches">
+                        <line x1="44" y1="30" x2="56" y2="34" />
+                        <line x1="44" y1="41" x2="56" y2="45" />
+                        <line x1="44" y1="52" x2="56" y2="56" />
+                        <line x1="44" y1="63" x2="56" y2="67" />
+                        <line x1="44" y1="74" x2="56" y2="78" />
+                    </g>
+                </svg>
+            </div>
+            <p class="chapter-marker">Chapter V · The last page</p>
+            <h1 id="lock-title">The End<span class="ellipsis">...?</span></h1>
+            <p class="end-tagline">Some people become memories before we're ready to let them go.</p>
+            <p class="end-date">A story written between 2021 and 2026.</p>
+            <form id="end-unlock" class="end-unlock" novalidate>
+                <label class="end-unlock-label" for="end-password">One word, type it here</label>
+                <input id="end-password" type="password" placeholder="type them here" autocomplete="off"
+                    autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40"
+                    aria-describedby="end-lock-status">
+                <button id="open-last" class="end-open" type="submit">Open the last chapter</button>
+                <p id="end-lock-status" class="end-lock-status" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==================== CHAPTER ==================== -->
+    <main id="end-screen" hidden inert aria-hidden="true">
+        <header class="end-cover">
+            <p class="chapter-marker">Chapter V</p>
+            <h1 id="chapter-title" tabindex="-1">The End<span class="ellipsis">...?</span></h1>
+            <p class="end-tagline">Some people become memories before we're ready to let them go.</p>
+            <p class="end-date">A story written between 2021 and 2026.</p>
+        </header>
+
+        <article class="end-letter" aria-label="The last chapter">
+            <nav class="end-toc" aria-label="Sections in this chapter" id="end-toc">
+                <p class="end-toc-label">Sections</p>
+                <div class="end-toc-list" id="end-toc-list"></div>
+            </nav>
+            <details class="end-section" data-reveal data-index="0" open>
+                <summary class="end-section-summary">
+                    <span class="end-section-number">01</span>
+                    <span class="end-section-heading">
+                        <span class="end-section-title">The message I kept coming back to</span>
+                        <span class="end-section-blurb">9 December. A message from July 2025, and everything it made me
+                            remember.</span>
+                    </span>
+                    <span class="end-section-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="end-section-body">
+                    <p class="section-date">9 December</p>
+                    <p>There's something I want to revisit.</p>
+                    <p>Back in July 2025, I had sent you a long message. I was remembering that incident when Shivanya
+                        slapped me, and how you had stood up for me. I don't think I'd ever seen you react like that
+                        before.</p>
+                    <p>I remember feeling genuinely touched. It meant a lot that you cared enough to defend me.</p>
+                    <p>But that message wasn't only about that incident. I also apologised for being clingy, for the
+                        times I might have made you uncomfortable, and for not always understanding when I should give
+                        you space.</p>
+                    <p>I kept thinking about the way I'd behaved the previous Sunday. The way I kept clinging to you
+                        even when I wasn't sure whether you were comfortable. I genuinely started seeing myself as
+                        someone I never wanted to become.</p>
+                    <p>I told you that I knew things weren't the same anymore. Perhaps you had moved on, perhaps you
+                        liked someone else, and perhaps I was still holding on to something that had already ended.</p>
+                    <p>I even called myself a creepy neighbour.</p>
+                    <p>I didn't want to make you feel responsible for my feelings. I just wanted you to know that,
+                        whatever happened, I'd be a call away if you ever needed me. I'd somehow convince myself that
+                        you weren't mine, but I'd still be there.</p>
+                    <p class="beat">I wasn't expecting an answer.</p>
+                    <p class="beat">I wasn't expecting a confession.</p>
+                    <p>I just wanted to get it off my chest.</p>
+                    <p>You replied:</p>
+                    <p class="quote-line">"Yaa suree I know<br>You'll always be there."</p>
+                    <p>I still remember that reply.</p>
+                    <p>I don't know what you thought while reading my message. Maybe you understood what I was trying to
+                        say. Maybe you didn't want to get into a long conversation about it. I never really asked.</p>
+                    <p>Lately, I've been wondering whether you actually feel anything when you read the things I write.
+                        When you cried after reading the previous chapter, I kept wondering if it was because of the
+                        words or because of the song. Maybe the song brought back memories. Maybe it was the whole
+                        thing. I can't tell.</p>
+                    <p>And slowly, that has made me numb. I genuinely feel like I should stop trying.</p>
+                    <p class="beat">Not because I suddenly stopped caring.</p>
+                    <p>But because I don't know what I'm trying for anymore.</p>
+                    <p class="beat">And I don't want to keep deciding what you feel on my behalf.</p>
+                    <p>Still, I miss the old Kiddo.</p>
+                    <p>The girl who used to call me for no particular reason. The one who would find something random to
+                        talk about just to keep the conversation going. I remember how I'd call you guys almost every
+                        day, even when there was nothing to discuss. I just wanted to hear your voice.</p>
+                    <p>And you loved those calls. You'd listen, talk, laugh, and somehow make me feel like I was someone
+                        you genuinely wanted around.</p>
+                    <p>I miss the way you'd feed me even when I said I didn't want anything.</p>
+                    <p class="quote-line">"Mere haath se kha na."</p>
+                    <p>And I'd end up eating anyway.</p>
+                    <p>And somehow, everything tasted a little better when it came from your hands.</p>
+                    <p>I remember how you'd wipe your wet hands on my shirt after washing them. I'd offer you a
+                        handkerchief, but apparently my shirt was the preferred option. You did it so casually that I
+                        never even thought much about it at the time.</p>
+                    <p>Such a tiny thing, but God, how precious it feels now.</p>
+                    <p>And those silly games. Whenever I'd almost catch you, you'd look at me and say, "You're mine na?"
+                    </p>
+                    <p>Fuck, it's crazy how the smallest things become the biggest memories.</p>
+                    <p>I don't just miss the big moments with you. I miss all these silly, effortless little things that
+                        made being with you feel like home.</p>
+                    <p>I don't know why I remember such random things so clearly.</p>
+                    <p>Maybe because they were never planned. You weren't trying to make a moment special. We were just
+                        being ourselves.</p>
+                    <p>Now, even when we're together, I sometimes feel like I have to think twice before saying
+                        something. I don't know when that started happening.</p>
+                    <p>I also keep thinking about the time you read the previous chapter. You said you'd like to read
+                        more if I wrote something. I was happy hearing that, obviously. But I wondered whether you
+                        wanted to read more because you enjoyed the writing or because you wanted to know what I still
+                        felt about you.</p>
+                    <p>I wish I could ask you that without making things awkward.</p>
+                    <p>Now, sometimes, it feels like we're strangers.</p>
+                    <p class="beat">Not completely.</p>
+                    <p>We know too much about each other for that.</p>
+                    <p>But we're no longer the people who could casually reach out without thinking twice.</p>
+                    <p class="beat">And that hurts.</p>
+                </div>
+            </details>
+            <details class="end-section" data-reveal data-index="1">
+                <summary class="end-section-summary">
+                    <span class="end-section-number">02</span>
+                    <span class="end-section-heading">
+                        <span class="end-section-title">A quiet morning</span>
+                        <span class="end-section-blurb">11 December. The things I never managed to explain.</span>
+                    </span>
+                    <span class="end-section-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="end-section-body">
+                    <p class="section-date">11 December</p>
+                    <p>I know you cried after reading the previous chapter. You told me you'd like to read more if I
+                        ever wrote anything.</p>
+                    <p>I keep coming back to that.</p>
+                    <p>I wonder what exactly made you cry. Was it the song? Was it something I wrote? Did a particular
+                        memory come back? Did you miss those days too?</p>
+                    <p class="beat">I wish I knew.</p>
+                    <p>And honestly, I'm scared to ask whether you felt anything while reading it. Whether you missed
+                        something too, or whether you were simply remembering an old chapter of your life.</p>
+                    <p>Sometimes I feel you enjoy the attention I give you. You like knowing that someone cares, someone
+                        notices the smallest things about you, someone is always willing to do things for you.</p>
+                    <p>But at the same time, you keep yourself guarded.</p>
+                    <p>Maybe that's unfair of me to say. I don't know what's happening inside your head. But that's how
+                        it feels from where I'm standing.</p>
+                    <p>I know you're not always in the mood to talk. That's completely fine. I don't expect you to be
+                        available all the time.</p>
+                    <p>But sometimes, when you're in a different mood, you treat my words like they're just jokes.</p>
+                    <p>Yes, I flirt with you. Yes, I tease you. But you should know that when I say something
+                        affectionate, I'm rarely saying it just for fun.</p>
+                    <p>There's a difference between joking around and hiding genuine feelings behind a joke.</p>
+                    <p>And I don't think I've ever learnt how to do the latter with you.</p>
+                    <p>Maybe that's why even the smallest things have always affected me more than they should.</p>
+                    <p>I remember Goa, actually.</p>
+                    <p>Before we went to the club, Dad and Krushna weren't feeling well. I was genuinely upset. I wasn't
+                        thinking about the club as much as I was thinking about our plans. I was worried we wouldn't get
+                        to go out together, or that you might end up going with everyone else while I stayed back.</p>
+                    <p>I know how selfish that sounds, but that's honestly what was going through my mind.</p>
+                    <p>Then you called me.</p>
+                    <p>It was such a small thing, but I felt better.</p>
+                    <p>At the beginning of that trip, you had also felt that I was avoiding you. And you weren't
+                        entirely wrong.</p>
+                    <p>I'd been trying to keep my distance because I was trying to get my feelings under control. I
+                        didn't want to keep getting attached and then spend the rest of the day wondering what every
+                        little thing meant.</p>
+                    <p>Something similar had happened around Krushna's birthday in 2024.</p>
+                    <p>Remember when he was nowhere to be found and we went around looking for him?</p>
+                    <p>I was deliberately trying to avoid you and keep my feelings to myself. I thought if I acted
+                        normally enough, eventually I'd feel normal too.</p>
+                    <p>But you noticed something was wrong.</p>
+                    <p>You cried on the bike. Later, you asked me what had happened.</p>
+                    <p>I couldn't explain it.</p>
+                    <p>How was I supposed to tell you that I was trying to stay away because I wanted to be around you
+                        too much?</p>
+                    <p>Before the Ray, I was doing something similar. I was trying to control myself, but I didn't want
+                        to spoil the trip. So I ended up messing around with you more than usual.</p>
+                    <p>I thought, why should I let my own confusion ruin everyone's time?</p>
+                    <p>You noticed that too and asked me about it the next morning.</p>
+                    <p>I don't think you ever realised how much effort went into acting as though everything was fine.
+                    </p>
+                    <p>I wanted to be close to you. At the same time, I knew I had to be careful about how I behaved. I
+                        wasn't always successful at that.</p>
+                    <p>And somehow, you always noticed the difference.</p>
+                    <p>And then there was the day you read the previous chapter. I keep wondering if you felt anything
+                        beyond the memories. Maybe I'm asking too much of a simple reaction. I don't know.</p>
+                    <p>I just miss talking to you the way we used to.</p>
+                </div>
+            </details>
+            <details class="end-section" data-reveal data-index="2">
+                <summary class="end-section-summary">
+                    <span class="end-section-number">03</span>
+                    <span class="end-section-heading">
+                        <span class="end-section-title">Small things, familiar feelings</span>
+                        <span class="end-section-blurb">13 December. A short walk, and a small sentence with
+                            weight.</span>
+                    </span>
+                    <span class="end-section-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="end-section-body">
+                    <p class="section-date">13 December</p>
+                    <p>We went for a walk.</p>
+                    <p>You said I'm not allowed to help anyone else except you.</p>
+                    <p>I loved hearing that. I really did.</p>
+                    <p>There's something about the way you sometimes say these things, so casually, as if you have every
+                        right to make that little claim. I suppose that's what people mean by haq.</p>
+                    <p>For a moment, it felt like the old days.</p>
+                    <p>That feeling of being someone special to you.</p>
+                    <p>Later, I asked if you wanted to stay.</p>
+                    <p class="beat">You said no.</p>
+                    <p>And I was back to wondering whether I'd imagined the whole thing.</p>
+                    <p>I know I attach too much meaning to little interactions. A sentence like that can make me happy
+                        for hours, and a simple no can leave me thinking about it all night.</p>
+                    <p class="beat">I wish I didn't do that.</p>
+                    <p>I don't expect you to stay every time I ask. You have your own plans, and you're allowed to say
+                        no. I know that.</p>
+                    <p>But sometimes I wish I could understand where I stand without having to read between every line.
+                    </p>
+                    <p>Sometimes I feel like I can't even look at you, because the thought of not being able to call you
+                        mine hurts too much.</p>
+                    <p>And yet, even knowing that, I still want to see you. Just to have your presence around me.</p>
+                    <p>I don't know if you truly feel what I feel, but I can't seem to stop loving you.</p>
+                    <p>My mind keeps telling me to move on. My heart keeps whispering that it wants you back.</p>
+                    <p>I'm tired of not knowing where I stand with you.</p>
+                    <p class="beat">But somehow, I'm even more afraid of losing you completely.</p>
+                    <p>It's hard to forget someone when they're always on your mind.</p>
+                    <p>And I also have this feeling that you might have someone in your life too.</p>
+                    <p>I sometimes convince myself that you still have feelings for me, even if they aren't as strong as
+                        they once were. Maybe that's why you try to resist. Maybe that's why you feel what we do is
+                        wrong.</p>
+                    <p>Even the way you sometimes look at me when no one's around... Goddd.</p>
+                    <p>But I have to admit that I don't actually know what those moments mean to you.</p>
+                    <p>I just try to be around you because somewhere, deep down, I feel you might want me around too.
+                        But when you keep controlling yourself, it makes me wonder whether I'm crossing a line or poking
+                        my nose into something I shouldn't.</p>
+                    <p>Sometimes you clearly tell me to stop thinking about you or to delete your pictures from my
+                        phone. But it isn't that simple.</p>
+                    <p>I need you to talk to me. I need you to tell me honestly where you stand, not just that you don't
+                        want anything to happen between us. Because otherwise, these feelings and questions keep coming
+                        back every now and then.</p>
+                    <p class="beat">Maybe I'm completely wrong.</p>
+                    <p>Maybe all you feel for me is pity. But please, if you can, let me know honestly.</p>
+                    <p>And if you really do have someone, tell me whether you're happy with that.</p>
+                    <p>Last time, I cried on knowing you had someone because even though I felt it, I wasn't ready to
+                        accept it.</p>
+                    <p>This time, I've already made peace with the possibility.</p>
+                    <p>I just want to feel happy around you, or maybe even learn to be happy without you.</p>
+                </div>
+            </details>
+            <details class="end-section" data-reveal data-index="3">
+                <summary class="end-section-summary">
+                    <span class="end-section-number">04</span>
+                    <span class="end-section-heading">
+                        <span class="end-section-title">The sweater</span>
+                        <span class="end-section-blurb">14 December. The cold, and the things I couldn't say.</span>
+                    </span>
+                    <span class="end-section-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="end-section-body">
+                    <p class="section-date">14 December</p>
+                    <p>I had decided not to call you that night.</p>
+                    <p>The previous few nights, I'd asked if you wanted to come out and you'd said no. So I thought I'd
+                        leave you alone for a bit.</p>
+                    <p>Then you spotted me.</p>
+                    <p>We went for a walk.</p>
+                    <p>You said it was cold, and I gave you my sweater.</p>
+                    <p>I wish I'd told you to keep it.</p>
+                    <p>You looked so cute in it. I wanted to say something, but I didn't. When you returned it, I just
+                        took it back.</p>
+                    <p>And then, after coming home, I did something rather stupid.</p>
+                    <p>I hadn't put it on immediately. I picked it up and caught the smell of your perfume on it.</p>
+                    <p>I miss hugging you, yaar.</p>
+                    <p>I miss having your arms around me. I miss the way you'd come close when you were cold and how
+                        natural it used to feel to hold your hand.</p>
+                    <p>I miss those moments when you would simply come close without either of us having to think about
+                        what it meant.</p>
+                    <p>I don't know why I keep finding myself back in these memories.</p>
+                    <p>I haven't been sleeping properly either. And when I do fall asleep, you somehow turn up in my
+                        dreams.</p>
+                    <p class="beat">It's getting ridiculous.</p>
+                    <p>Sometimes I wonder how something as simple as walking together can leave me feeling this much.
+                    </p>
+                    <p>I don't know how long my brain intends to keep doing this to me.</p>
+                </div>
+            </details>
+            <details class="end-section" data-reveal data-index="4">
+                <summary class="end-section-summary">
+                    <span class="end-section-number">05</span>
+                    <span class="end-section-heading">
+                        <span class="end-section-title">The last good night</span>
+                        <span class="end-section-blurb">15 and 19 December. Ordinary evenings that stayed with
+                            me.</span>
+                    </span>
+                    <span class="end-section-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="end-section-body">
+                    <p class="section-date">15 December</p>
+                    <p>I came over at night because I was bored.</p>
+                    <p>Played with the kid, saw some memes with you, and we laughed for a while.</p>
+                    <p>Honestly, it was one of my favourite evenings in the past few days.</p>
+                    <p>Nothing extraordinary happened. We were just sitting around, doing random things.</p>
+                    <p class="beat">Thanks for that, kiddo.</p>
+                    <p>I think I've started appreciating these ordinary evenings more than anything else. There's no big
+                        plan, no special occasion. I get to see you, we laugh about something stupid, and I go home
+                        feeling a little lighter.</p>
+                    <p>I miss that kind of normality.</p>
+                    <p class="section-date">19 December</p>
+                    <p>Mumma and Papa had gone out, so I was home alone.</p>
+                    <p>You guys were sleepy too, but still tried to stay awake for me.</p>
+                    <p>At one point, you rested your eyes on my shoulder.</p>
+                    <p class="beat">I liked that.</p>
+                    <p>After a while, you seemed to get a little uncomfortable and went to sleep separately. So I came
+                        back home.</p>
+                    <p>And once again, I was left wondering whether I was simply forcing myself into your life.</p>
+                    <p>I don't know why I keep feeling this way, but sometimes even the smallest things make me question
+                        whether you actually want me around, or whether I'm just trying too hard to be there.</p>
+                    <p>I don't want to make a bigger story out of that moment than it was. You were tired, and that's
+                        probably all there was to it.</p>
+                    <p>Still, I remember it.</p>
+                    <p>Sometimes I think I'm so used to analysing every little thing that I forget to simply enjoy it
+                        while it's happening.</p>
+                    <p>Maybe that's what happens when you spend so much time wondering where you stand with someone.
+                        Even a quiet moment becomes something you analyse on your way home.</p>
+                </div>
+            </details>
+            <details class="end-section" data-reveal data-index="5">
+                <summary class="end-section-summary">
+                    <span class="end-section-number">06</span>
+                    <span class="end-section-heading">
+                        <span class="end-section-title">The message I had waited for</span>
+                        <span class="end-section-blurb">20 December. After midnight, you messaged first.</span>
+                    </span>
+                    <span class="end-section-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="end-section-body">
+                    <p class="section-date">20 December</p>
+                    <p>It was around 12:30 AM when you messaged me on WhatsApp.</p>
+                    <p>You said you were bored.</p>
+                    <p>I don't think you realise how happy that made me.</p>
+                    <p>Usually, I was the one starting conversations. And when you messaged, it was often because you
+                        needed help with something. So seeing you reach out just because you were bored felt different.
+                    </p>
+                    <p>I immediately video-called you.</p>
+                    <p>We started talking. I was flirting and teasing you, as usual, while you were a little quiet
+                        because your family was around.</p>
+                    <p>Then you showed me that your brother was there.</p>
+                    <p>I got a little nervous at first, but then I noticed you had your earphones in.</p>
+                    <p>You weren't saying much, but you didn't seem to want to end the call either. At least, that's how
+                        it felt to me.</p>
+                    <p>You were blushing, not talking much, and yet it seemed like you wanted the call to continue.</p>
+                    <p>So we stayed on the call.</p>
+                    <p>I know I probably messed around a little too much and might have made you awkward.</p>
+                    <p>After some time, I asked whether you were still bored and how you were feeling.</p>
+                    <p>You didn't answer immediately.</p>
+                    <p>Then you said:</p>
+                    <p class="quote-line">"I really felt good yrrr. Like how to explain, Idk. But feels like comfort and
+                        havingg peace."</p>
+                    <p>I read that message more than once.</p>
+                    <p>I don't know what you meant by it exactly. Maybe you were just happy to have someone to talk to
+                        at that hour. But it made me happy too.</p>
+                    <p>I had missed this. I had missed you reaching out without needing a reason.</p>
+                    <p>I didn't need a long conversation about us. I didn't need you to say anything dramatic.</p>
+                    <p>You were bored, you messaged me, and we talked.</p>
+                    <p class="beat">That's all.</p>
+                    <p class="beat">And I was happy.</p>
+                </div>
+            </details>
+            <details class="end-section" data-reveal data-index="6">
+                <summary class="end-section-summary">
+                    <span class="end-section-number">07</span>
+                    <span class="end-section-heading">
+                        <span class="end-section-title">The princess in white</span>
+                        <span class="end-section-blurb">21 December. A white dress, a drive, and an evening that didn't
+                            quite end.</span>
+                    </span>
+                    <span class="end-section-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="end-section-body">
+                    <p class="section-date">21 December</p>
+                    <p>For a while, I had started wondering whether the photoshoot was the main reason you kept asking
+                        me to spend time with you.</p>
+                    <p>Maybe you knew I'd happily do it for you. Maybe it was simply something you wanted to get done. I
+                        couldn't tell.</p>
+                    <p>Then you finally asked whether I was free the next day.</p>
+                    <p>I didn't understand at first. When you mentioned the photoshoot, I was ready immediately.</p>
+                    <p>You seemed a little surprised that I actually wanted to do it.</p>
+                    <p class="beat">Of course I did.</p>
+                    <p>You seemed confused, asking whether you actually wanted to do a photoshoot. I don't know what I
+                        did to help you make that decision, but I'm glad we went ahead with it.</p>
+                    <p>And then I saw you in that white dress.</p>
+                    <p class="beat">A princess.</p>
+                    <p>We went for the photoshoot and then a drive. You were excited, and I loved seeing you like that.
+                        I kept trying different poses and clicking pictures.</p>
+                    <p>You sometimes find it difficult to be serious when I'm taking your pictures. You mentioned the
+                        same thing about the Devi photoshoot.</p>
+                    <p>But I'd still like to believe that it's something that happens especially around me.</p>
+                    <p>I don't know whether it's because I'm the one behind the camera or whether you simply get shy. I
+                        won't pretend I know. But I did notice you blushing quite a bit.</p>
+                    <p>But somewhere, unconsciously, you just couldn't stop blushing. It wasn't even about smiling or
+                        posing. There was just something about the way you were.</p>
+                    <p>And I loved taking your pictures.</p>
+                    <p>And godddd, I don't even know how many times I had to collect myself from completely melting down
+                        just by looking at you.</p>
+                    <p>I wanted to get so many different shots for you. I wanted you to have pictures you would actually
+                        like looking at later.</p>
+                    <p>With your brother around, though, I felt a little conscious. There were things I wanted to say,
+                        but I held back.</p>
+                    <p>You know how much you enjoy hearing me compliment you. Your dress, your hair, your eyes, your
+                        smile. You keep finding ways to make me say it, and I keep avoiding the exact words just to
+                        annoy you.</p>
+                    <p>I know you like getting compliments from everyone. Who doesn't?</p>
+                    <p>But you know that from me it feels special too.</p>
+                    <p>But I hope you know that when I say something, I mean it.</p>
+                    <h3 class="end-subhead">The ring light</h3>
+                    <p>After coming home, I felt a little sad that the day had ended so quickly.</p>
+                    <p>Somehow, the ring light came into the conversation. I thought it was somewhere in the room, and
+                        you suggested going to Tai's place at the neighbours'.</p>
+                    <p>I was fine with it at first, but then more people started arriving.</p>
+                    <p>I didn't really want everyone to be around. I was already feeling a little conscious, especially
+                        with the neighbours' Dada there.</p>
+                    <p>Everyone came and complimented your look. Then your mom called, and I thought the ring light plan
+                        might not happen.</p>
+                    <p>Still, I wanted to try.</p>
+                    <p>I waited, hoping that somehow we'd still manage to get it done.</p>
+                    <p>Then Kaku came, and you told her. I honestly couldn't believe it at first. It took me a while to
+                        process what was happening.</p>
+                    <p>I asked your brother to come along. I know you sometimes feel uncomfortable being alone with me,
+                        and honestly, I wasn't entirely sure I'd be able to control myself either.</p>
+                    <p>But he kept refusing, even when you asked him. I noticed you seemed a little worried too.</p>
+                    <p>I was so nervous while walking you home. Mumma loved your look. I genuinely love the warmth
+                        between you two, the way you talk and the comfort you share.</p>
+                    <p>Before that, I had to find the ring light.</p>
+                    <p>I checked the rooms, cupboards and drawers. It wasn't anywhere.</p>
+                    <p>The only place left was the storage space under the bed.</p>
+                    <p>I didn't want to tell you I couldn't find it, so I started moving things around and searching
+                        properly. Finally, there it was.</p>
+                    <p>I was so happy when I found it.</p>
+                    <p>I set everything up upstairs and came down to call you. Before that, I asked Mum where we could
+                        do the pictures. She suggested the parlour.</p>
+                    <p>I got the ring light ready, showed you the different lights and helped set everything up.</p>
+                    <p>And then we were alone.</p>
+                    <p>I won't pretend I wasn't struggling to keep my feelings to myself. I kept looking at you and then
+                        looking away.</p>
+                    <p>There were things I wanted to do, but I knew I shouldn't assume anything. I didn't want to make
+                        you uncomfortable.</p>
+                    <p>I attached my phone to the ring light so you could click your own pictures while I tried to
+                        distract myself.</p>
+                    <p>I don't even remember what I said in one of the pictures where you blushed. I just remember
+                        looking at you and going blank.</p>
+                    <p>I still remember looking at you and feeling completely lost in that moment.</p>
+                    <p>Even now, while writing this, I'm still blank. There are so many things I want to put into words,
+                        but somehow, I can't.</p>
+                    <p>Your mom called after a while.</p>
+                    <p>You were looking at yourself in the mirror, fixing things, and I wondered whether you were
+                        waiting for something. Maybe you were just checking your pictures. I couldn't tell.</p>
+                    <p>Somewhere, I wanted you to stay a little longer.</p>
+                    <p>Eventually, when you were almost done, I looked at you and wanted to ask:</p>
+                    <p class="quote-line">"Can I just...?"</p>
+                    <p>You said you were feeling something weird and told me not to look at you that way.</p>
+                    <p>I think I understood what you meant, but I didn't want to assume. I apologised.</p>
+                    <p>You clarified that it wasn't exactly that kind of weird feeling.</p>
+                    <p>After making sure you were comfortable, I hugged you, kissed your forehead and held you for a
+                        moment.</p>
+                    <p>And I loved your immediate reaction too.</p>
+                    <p>You immediately kissed my shoulder and then started panicking about the lipstick stain.</p>
+                    <p class="beat">God, that was cute.</p>
+                    <p>Then you noticed your nose had gone red and started squeezing your face into me.</p>
+                    <p class="beat">My little shorty.</p>
+                    <p>Your mom called again, and we eventually had to leave.</p>
+                    <p>I'm glad we got to spend that little time together.</p>
+                    <p>I wish we'd had a little more time. I had enjoyed the day so much that going home felt a bit
+                        disappointing.</p>
+                    <p>I don't know whether you felt the same way. I only know I didn't want the evening to end.</p>
+                    <p>Still, somehow, the whole thing felt incomplete. It left me wanting more time, more conversations
+                        and more moments like those.</p>
+                    <p>Perhaps we should either never be alone or, when we are, have enough time to actually enjoy being
+                        together without constantly worrying about when we'll have to leave.</p>
+                    <p class="beat">Godddd, I wish for that so much.</p>
+                </div>
+            </details>
+            <details class="end-section" data-reveal data-index="7">
+                <summary class="end-section-summary">
+                    <span class="end-section-number">08</span>
+                    <span class="end-section-heading">
+                        <span class="end-section-title">Come quietly, come closer</span>
+                        <span class="end-section-blurb">22 December. The cold, your eyes, and your hoodie.</span>
+                    </span>
+                    <span class="end-section-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="end-section-body">
+                    <p class="section-date">22 December</p>
+                    <p>I came up to see you.</p>
+                    <p>Before that, I had to run away from the neighbour's kid downstairs.</p>
+                    <p>I asked if you wanted to join me for a walk. It was very cold, and you said you wouldn't be able
+                        to.</p>
+                    <p>Then you quietly asked:</p>
+                    <p class="quote-line">"Maybe today you don't go either?"</p>
+                    <p>I couldn't really say no to that.</p>
+                    <p>We stayed for a while.</p>
+                    <p>And before the end, we held again.</p>
+                    <p>I remember looking at your eyes and thinking how much I had missed just being around you.</p>
+                    <p>You said you were cold. I know you genuinely feel cold, but I also love how it sometimes ends
+                        with your fingers finding their way into my hoodie and us holding hands.</p>
+                    <p>We remembered a few things and talked casually.</p>
+                    <p class="beat">I felt at peace.</p>
+                    <p>I didn't want to leave, but it was getting late. I was thirsty too, but I didn't say anything
+                        because I knew you'd get up to bring me water.</p>
+                    <p>I didn't want you to leave the room.</p>
+                    <p>It's funny how I keep wishing for more time, and then when I get it, I start looking for little
+                        reasons to make it last.</p>
+                </div>
+            </details>
+            <details class="end-section" data-reveal data-index="8">
+                <summary class="end-section-summary">
+                    <span class="end-section-number">09</span>
+                    <span class="end-section-heading">
+                        <span class="end-section-title">The things you said you would remember</span>
+                        <span class="end-section-blurb">The little things you chose to keep.</span>
+                    </span>
+                    <span class="end-section-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="end-section-body">
+                    <p>For a few days, I'd been asking you what things you'd always remember about me.</p>
+                    <p>And you said:</p>
+                    <p class="quote-line">"The way I look at me 🫠🫠🫠<br>The way u sayyy pillu to me 🥺🥺🥺<br>The way
+                        ur jealous of shivansh and dada 😁😁😁<br>The way u always understand me like u know exactlyyy
+                        how I'm idk how u figure it outt"</p>
+                    <p>I wasn't expecting that answer.</p>
+                    <p>I don't think I've heard you speak about these little things so openly in a long time.</p>
+                    <p>The way you look at me. The way I call you pillu. My jealousy of Shivansh and Dada. The fact that
+                        you feel I understand you without you having to explain everything.</p>
+                    <p>I kept reading those lines.</p>
+                    <p>I suppose I wanted to know whether you remembered these things too. Whether they stayed with you
+                        in the way they stayed with me.</p>
+                    <p class="beat">Apparently, some of them did.</p>
+                    <p>And I was happy to know that.</p>
+                    <p>And hearing you mention those things made me realise that perhaps you do notice more than I think
+                        you do. Perhaps some of the things I do actually stay with you, even when I assume they don't.
+                    </p>
+                    <p>And that means a lot.</p>
+                    <p>I wish I could get that old Kiddo back sometimes. The one who'd keep bugging my phone, send
+                        random messages and find reasons to talk.</p>
+                    <p class="beat">I miss her.</p>
+                    <p>I miss that version of us. Not because I want everything to be exactly the same as it once was,
+                        but because I miss feeling wanted in those little, effortless ways.</p>
+                </div>
+            </details>
+            <details class="end-section" data-reveal data-index="9">
+                <summary class="end-section-summary">
+                    <span class="end-section-number">10</span>
+                    <span class="end-section-heading">
+                        <span class="end-section-title">The memories that came back</span>
+                        <span class="end-section-blurb">Some questions have been waiting for years.</span>
+                    </span>
+                    <span class="end-section-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="end-section-body">
+                    <p>There are a few things from our past that I still think about.</p>
+                    <p>Maybe it's because of everything that's happened this month. Maybe reading the previous chapter
+                        brought some of those memories back. Or maybe I've simply never managed to put them away
+                        properly.</p>
+                    <h3 class="end-subhead">The wedding dance</h3>
+                    <p>That day, I also asked you why you hadn't danced at Didi's wedding.</p>
+                    <p>I don't know if you remember the discussion about Lonavala and the performances. Everyone was
+                        talking, and I was sitting there feeling a little left out.</p>
+                    <p>Even when I was surrounded by everyone, I felt alone.</p>
+                    <p>It took me back to Chulu's wedding.</p>
+                    <p>You barely knew the steps there, but you danced so beautifully. I remember watching you and
+                        thinking how lovely you looked. You seemed to enjoy yourself so much.</p>
+                    <p>At Didi's wedding, though, you didn't take part in the performance where you were paired with me.
+                        You did other parts, but not that one.</p>
+                    <p>I've wondered about it a few times.</p>
+                    <p>Was it because I was your partner? Was it because things between us had become complicated? You
+                        had someone in your life around May, if I remember correctly. Maybe you simply didn't want to be
+                        paired with me.</p>
+                    <p>I never got an answer, and perhaps there wasn't anything to explain.</p>
+                    <p class="beat">But I remember feeling disappointed.</p>
+                    <p>It's funny how the smallest things stay with us.</p>
+                    <h3 class="end-subhead">Is she here yet?</h3>
+                    <p>There's another memory from Didi's wedding that I don't think I've told you properly.</p>
+                    <p>I was busy with everything. Helping my sister, running around, taking care of things. I was
+                        genuinely enjoying myself.</p>
+                    <p>Then I found out you were coming around the engagement.</p>
+                    <p>And suddenly, I kept looking towards the road.</p>
+                    <p>I would be doing something, then glance outside to see whether you had arrived. I'd ask someone
+                        if you were here yet. I couldn't help it.</p>
+                    <p>I was perfectly occupied until I knew there was a chance of seeing you.</p>
+                    <p>It's strange, isn't it? I was perfectly happy and occupied in my own world, but the moment there
+                        was even the slightest possibility of seeing you, boom... everything else went blank. All I
+                        could think about was you.</p>
+                    <p>I don't think you ever noticed how excited I was.</p>
+                    <h3 class="end-subhead">The day you came back</h3>
+                    <p>When you read the previous chapter, I felt like I was seeing a little bit of the old you again.
+                    </p>
+                    <p>The way you reacted, the way you spoke, even that uneven English of yours.</p>
+                    <p>You cried, and I didn't know what to do with that.</p>
+                    <p>You asked me questions I couldn't answer honestly. I wasn't trying to lie. I just couldn't find a
+                        way to explain everything without opening up things I had been trying to keep under control.</p>
+                    <p>You said you were never uncomfortable around me.</p>
+                    <p>I know you said that, and I appreciate it.</p>
+                    <p>But I also know there have been times when I crossed boundaries. I've been clingy. I've assumed
+                        things. There have been moments when I wanted closeness and didn't properly consider whether you
+                        wanted the same thing.</p>
+                    <p>I can't put all of that on you.</p>
+                    <p>Sometimes I look back and feel embarrassed about how I behaved. I don't want to be someone who
+                        makes another person feel they have to tolerate his affection.</p>
+                    <p>I wish I had understood certain things earlier.</p>
+                    <p>I also wish I could stop looking at every interaction between us as evidence of something. You
+                        can be affectionate with me without it having to mean that you want a relationship. You can
+                        enjoy my company without promising me anything.</p>
+                    <p class="beat">I need to understand that properly.</p>
+                    <p>There was one thing in the last chapter that I felt might have hit you differently. A few lines I
+                        shared with you. You might not even remember them now, but they went something like this:</p>
+                    <p class="quote-line">"One day, you will meet someone who feels like home, and your first instinct
+                        would be to push them away.<br>Not because you don't love them, but because life taught you that
+                        good things don't stay.<br>So you will overthink, go distant, act unbothered, while secretly
+                        hoping they'll notice your silence and stay anyway."</p>
+                    <p>Well, that's the saddest part of being hurt too many times. You stop asking for love directly and
+                        just hope someone will finally understand the kind of love you don't know how to explain.</p>
+                    <p class="beat">But let me add something to that.</p>
+                    <p>One day, perhaps we will realise that we suffer more in our imagination than we do in reality.
+                    </p>
+                    <p>Perhaps the love we keep waiting for doesn't exist in the exact form we've imagined. Not because
+                        we or the people around us are bad, but simply because everyone has their own unique way of
+                        loving someone.</p>
+                    <p>Love might not always look the way we imagined it would. It might not come wrapped in the
+                        gestures, words or reassurances we keep expecting.</p>
+                    <p class="beat">But that doesn't make it any less meaningful.</p>
+                    <p>Maybe, one day, we'll realise that some of those little things we overlooked, some of those
+                        seemingly insignificant gestures, were actually acts of love. Acts we never really gave enough
+                        importance to, because we were too busy looking for love in a particular form.</p>
+                    <p>And perhaps that's something we all need to learn: to recognise love, even when it doesn't arrive
+                        in the way we expected.</p>
+                    <p>And I don't want you to think that your feelings back then were a mistake either.</p>
+                    <p>You had feelings once.</p>
+                    <p class="beat">I know that.</p>
+                    <p>And God, sometimes I wish I hadn't said no.</p>
+                    <p>But I also remember why I did. You were seventeen. I was twenty-one. In my head, that settled it.
+                        I didn't think it was right for me to reciprocate those feelings then. I thought I was doing the
+                        sensible thing.</p>
+                    <p>I still don't know what would have happened if things had been different.</p>
+                    <p class="beat">Maybe nothing.</p>
+                    <p class="beat">Maybe everything.</p>
+                    <p>We'll never know.</p>
+                    <p>And perhaps that's one of the hardest parts of this whole story. Some things never got a chance
+                        to happen.</p>
+                </div>
+            </details>
+            <details class="end-section" data-reveal data-index="10">
+                <summary class="end-section-summary">
+                    <span class="end-section-number">11</span>
+                    <span class="end-section-heading">
+                        <span class="end-section-title">What I couldn't answer</span>
+                        <span class="end-section-blurb">The truth, the questions, and the things I wish we'd talked
+                            about.</span>
+                    </span>
+                    <span class="end-section-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="end-section-body">
+                    <h3 class="end-subhead">The truth</h3>
+                    <p>There's something I want to be honest about.</p>
+                    <p>You asked whether I had someone else.</p>
+                    <p class="beat">Yes, I do.</p>
+                    <p>I'm not saying this to justify anything or to soften the truth. It's simply the truth, and you
+                        deserve a straight answer.</p>
+                    <p>I remember that Ganpati in 2023. I had gone to Pune, but I came back because I missed you.</p>
+                    <p>I told you I had someone, while you were in a relationship too.</p>
+                    <p>And you cried.</p>
+                    <p>I remember that video call. You were crying uncontrollably and kept saying you didn't know why.
+                    </p>
+                    <p>I thought I knew why.</p>
+                    <p>Maybe you did too.</p>
+                    <p>But neither of us really spoke about it.</p>
+                    <p>Sometimes I still wonder why that memory affects me so much.</p>
+                    <p class="beat">Why you?</p>
+                    <p>That's something even I haven't been able to answer.</p>
+                    <p>I don't know why I have continued feeling this way about you, even when I've had someone else in
+                        my life. I don't know why I find it so difficult to separate the person you were from the person
+                        you are now.</p>
+                    <p>I've never really understood why my feelings around you have been so different. I've never been
+                        someone who could easily look at someone and develop an attraction. I don't know how to explain
+                        it. But with you, something always seemed to be different.</p>
+                    <p>I don't have an explanation for it, and maybe I've never understood it myself. I just know that
+                        even after all these years, despite everything and the lives we've both lived, I'm still not
+                        able to get you out of my mind.</p>
+                    <p class="beat">I honestly don't know why.</p>
+                    <p>But I do know that it's unfair to keep someone else in my life while emotionally holding on to
+                        the possibility of being with you.</p>
+                    <p>I have to take responsibility for that.</p>
+                    <p>I can't keep expecting you to tell me where I stand while avoiding the truth about where I stand
+                        in my own relationship.</p>
+                    <h3 class="end-subhead">What I want you to understand</h3>
+                    <p>You once said something along the lines of:</p>
+                    <p class="quote-line">"Kiti lokanchi life barbad krnar?"</p>
+                    <p>I didn't know what to say.</p>
+                    <p>I don't think you should see yourself as someone who ruins people's lives. Relationships can be
+                        messy. People get hurt. Sometimes we make mistakes, sometimes other people do. It doesn't mean
+                        you are responsible for everyone's unhappiness.</p>
+                    <p>But I wish you'd stop speaking to yourself like that.</p>
+                    <p>You deserve to be heard. You deserve to be understood. And you deserve to have someone you can
+                        talk to without feeling judged.</p>
+                    <p>I told you that you should talk to someone you trust.</p>
+                    <p>I said I'd love to be your therapist, but I know I'm not the right person to take that role. I'm
+                        too involved in this myself.</p>
+                    <p>I would genuinely love to listen to you. I love our deeper conversations, and I would happily sit
+                        and hear you out. Just please don't keep everything inside. You deserve better than that.</p>
+                    <p>I am here if you ever want to talk about any of this. I can't promise I can make it right. But
+                        you should know I am here.</p>
+                    <p>I suggested your brother, perhaps after his exams. I know he's young, but I hope you have someone
+                        you can speak to without worrying about being judged. I have a hard time trusting other people
+                        with something this personal. I worry that people might use things shared in confidence against
+                        you.</p>
+                    <p>And I know how it sounds if you tell anyone about us. The first instinct will be "stay away from
+                        that boy." You will still wonder whether some of it was your fault. It wasn't.</p>
+                    <p>I also want to say something about communication.</p>
+                    <p>I wish you'd talk when something is bothering you. If you need time, say so. If you don't want to
+                        discuss something, that's okay. But silence often leaves the other person guessing.</p>
+                    <p>You assume something. They assume something else. And before either of you realises it, you're
+                        both hurting over things that could perhaps have been clarified with one honest conversation.
+                    </p>
+                    <p>Take your time. Gather yourself. But don't convince yourself that staying silent is always the
+                        kinder option.</p>
+                    <p>And I know I'm guilty of doing the same thing.</p>
+                    <p>I've written long messages because I haven't known how to say these things to you in person. We
+                        rarely get time alone, and when we do, I often don't know how to begin.</p>
+                    <p>I also remember what you told me about your previous relationship.</p>
+                    <p>From what you described, there were some double standards. If someone expects you to stay away
+                        from a male friend because it makes him uncomfortable, he should be willing to consider the same
+                        boundaries himself.</p>
+                    <p>A relationship cannot survive on one person's sacrifices and the other's convenience.</p>
+                    <p>I don't know the whole story, so I won't pretend I do.</p>
+                    <p>I just hope you don't end up in a relationship where you're constantly having to defend ordinary
+                        friendships or explain yourself for things your partner wouldn't question in his own life.</p>
+                    <p>And one hard thing I have to say, because I don't think anyone else will tell you: I've become
+                        wary of the intentions people can have when they stay close to someone. Sometimes a friendship
+                        is genuine, and sometimes someone is just waiting for an opening. I don't want you to have to
+                        keep guessing which one it is.</p>
+                    <p>You deserve someone who doesn't make you do that arithmetic.</p>
+                    <p>I hope someday you find someone with whom you never have to question your worth.</p>
+                    <p>Someone who communicates.</p>
+                    <p>Someone who makes you feel safe enough to be yourself.</p>
+                    <p>Someone who chooses you without making you feel guilty for wanting to be chosen.</p>
+                    <p class="beat">You deserve that.</p>
+                </div>
+            </details>
+            <details class="end-section" data-reveal data-index="11">
+                <summary class="end-section-summary">
+                    <span class="end-section-number">12</span>
+                    <span class="end-section-heading">
+                        <span class="end-section-title">Somewhere, between hope and fear</span>
+                        <span class="end-section-blurb">The part I still find difficult to admit.</span>
+                    </span>
+                    <span class="end-section-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="end-section-body">
+                    <p>I don't know what we are anymore.</p>
+                    <p>Sometimes, your actions make me feel incredibly special. Other times, I find myself questioning
+                        everything all over again.</p>
+                    <p>Sometimes you say something that makes me feel like we're still close. Sometimes we have an
+                        evening that reminds me of how things used to be. And then we go back to barely talking.</p>
+                    <p>I keep trying to understand whether you're opening up again or whether I'm simply happy to
+                        receive any little bit of affection from you.</p>
+                    <p>Maybe you enjoy flirting with me. Maybe it's become normal between us. Maybe you don't attach the
+                        same meaning to it that I do.</p>
+                    <p>I have never really learnt how to treat it as a joke when it comes from you.</p>
+                    <p>I don't want you to feel obligated to reciprocate anything just because I care so much. But I
+                        also don't want to keep pretending that none of this affects me.</p>
+                    <p class="beat">And I know that isn't your responsibility.</p>
+                    <p>I love doing things for you. I love seeing you happy. I love the way you blush, the way you get
+                        excited, the way you call me, the way you sometimes express things without even realising how
+                        much they mean to me.</p>
+                    <p>And perhaps most importantly, I love the comfort of simply having you around.</p>
+                    <p>Honestly speaking, my mood depends a lot on you. Whether you appreciate the things I do, whether
+                        you appreciate me, whether you notice my efforts, or whether you simply don't care. All these
+                        things affect me more than I'd like to admit.</p>
+                    <p>You ask me to do things, and I genuinely love doing them for you. But sometimes, once I've done
+                        what you needed, I get this strange feeling that my job is done, and now you don't need me
+                        anymore. And perhaps, because you don't need me, you won't care as much either.</p>
+                    <p>You once asked about a setup, and I took your laptop to get it done. I stayed up working on it
+                        until around 1 AM. Honestly, I'd been sleepy since 11, but I still wanted to resolve it for you.
+                    </p>
+                    <p>The next day, when I came over, I know you noticed me dozing off in between. I wasn't even able
+                        to explain everything properly. You did say, "Zop, I don't care much about it."</p>
+                    <p>But that's the thing about me. I always feel that if I don't do something, someone else will.</p>
+                    <p class="beat">And that thought scares me.</p>
+                    <p>I feel like I'm too easily replaceable, especially in your life. And honestly, I don't even know
+                        what my worth is here sometimes.</p>
+                    <p>But beyond all these little moments, I wish to know that my presence matters too.</p>
+                    <p>That you don't just remember me when you need something, that you sometimes think of me simply
+                        because you want to talk to me.</p>
+                    <p>That I am not just someone who makes things happen for you, but someone whose presence you
+                        genuinely enjoy.</p>
+                    <p>I don't expect you to have all the answers. I don't even have all of mine.</p>
+                    <p>I just wish we could be a little more honest with ourselves and each other.</p>
+                    <p>Because somewhere between wanting to hold on and trying to let go, between understanding your
+                        silences and overthinking them, between the little moments that make me happiest and the
+                        uncertainties that hurt the most...</p>
+                    <p class="beat">I still find myself choosing you.</p>
+                    <p>And perhaps that's the most confusing part of all.</p>
+                    <p>I don't know what the future holds for us, but I know that these moments have meant something to
+                        me.</p>
+                    <p>I hope, someday, you understand just how much.</p>
+                    <p>I also know that I've continued trying even when I should have stepped back. I kept thinking that
+                        if I stayed around long enough, things might somehow return to what they once were.</p>
+                    <p>They might not.</p>
+                    <p>You once told me that you had hurt me many times. I don't think you ever intentionally set out to
+                        do that.</p>
+                    <p>But I wish you'd talk to me when something is wrong. I'd rather hear something difficult than
+                        spend days making up explanations in my head.</p>
+                    <p>At the same time, I can't keep asking you for clarity while refusing to give myself any.</p>
+                    <p>I have someone in my life. I have a responsibility towards that person too. I can't keep treating
+                        my feelings for you as something separate from the choices I make.</p>
+                    <p>I need to be honest about that.</p>
+                    <p>And I need to stop making you feel that you have to take care of me emotionally.</p>
+                    <p>I don't want you to feel guilty when you say no to a walk. I don't want you to feel that you have
+                        to hug me because I've written something sad. I don't want you to think that every time you're
+                        affectionate, I'll take it as a promise.</p>
+                    <p>I do still have feelings for you. I'm not going to pretend otherwise.</p>
+                    <p class="beat">But feelings don't give me a right to anything.</p>
+                </div>
+            </details>
+            <details class="end-section" data-reveal data-index="12">
+                <summary class="end-section-summary">
+                    <span class="end-section-number">13</span>
+                    <span class="end-section-heading">
+                        <span class="end-section-title">Why I kept the door open</span>
+                        <span class="end-section-blurb">The possibility I have to put down.</span>
+                    </span>
+                    <span class="end-section-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="end-section-body">
+                    <p>There's something you once said that I've remembered for years.</p>
+                    <p>You joked about us meeting after we'd both got married. We'd tell our respective spouses to go
+                        somewhere else while we spent time together.</p>
+                    <p class="quote-line">"Aple veg vegle lagna zalya nntr jevha bhetu, aaplya navra baykola sangu tumhi
+                        tikde ja, amhi aamcha gondhal ghalto."</p>
+                    <p>I don't know if you remember saying it.</p>
+                    <p class="beat">I do.</p>
+                    <p>And I think I held on to that little joke far more seriously than you intended.</p>
+                    <p>Somewhere in my head, it became a possibility. Maybe we wouldn't end up together, but perhaps
+                        we'd still find time for each other. Maybe we could enjoy whatever time we had before life took
+                        us in different directions.</p>
+                    <p>I know how that sounds.</p>
+                    <p>I know there is no guarantee of a future. I know we have our own lives, our families, our
+                        responsibilities and people who deserve honesty from us.</p>
+                    <p>I kept telling myself that we barely got to meet anyway. Why couldn't we just enjoy the little
+                        time we had?</p>
+                    <p>But I've started questioning that.</p>
+                    <p>Would it really be fair to our partners? Would it be fair to keep a part of ourselves reserved
+                        for someone else while building a life with another person?</p>
+                    <p class="beat">I don't think so.</p>
+                    <p>I can't keep using an old joke as a reason to leave a door open.</p>
+                    <p>Perhaps I was keeping that door open because I wasn't ready to close it myself. Perhaps every
+                        little sign of affection gave me another reason to wait. You saying I wasn't allowed to help
+                        anyone else. You wanting me to stay. You holding my hand. You asking me for little things. And
+                        me being ready to do absolutely anything for you.</p>
+                    <p>I love helping you. I love doing little things for you. Carrying your shoes, helping with your
+                        work, fixing things, taking pictures, whatever it is.</p>
+                    <p>But somewhere along the way, I started confusing being available with having a place in your
+                        life. I started believing that as long as I was there, there might always be a possibility.</p>
+                    <p>And maybe that's what I need to let go of.</p>
+                    <p class="beat">Not you as a person.</p>
+                    <p class="beat">Not the memories.</p>
+                    <p>But the possibility I've been holding onto for so long.</p>
+                    <p>Because God, why does this feel like a breakup when there was never really a relationship to
+                        begin with?</p>
+                    <p>Why does letting go hurt this much when there was never anything official to lose?</p>
+                    <p>Why does it feel like I'm saying goodbye to someone I've never actually had?</p>
+                    <p class="beat">I don't know.</p>
+                    <p>But perhaps it's time.</p>
+                </div>
+            </details>
+            <details class="end-section" data-reveal data-index="13">
+                <summary class="end-section-summary">
+                    <span class="end-section-number">14</span>
+                    <span class="end-section-heading">
+                        <span class="end-section-title">The whole story, start to finish</span>
+                        <span class="end-section-blurb">Everything, in the fewest words.</span>
+                    </span>
+                    <span class="end-section-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="end-section-body">
+                    <p>If someone ever asked me what happened between us, I think I'd describe it like this.</p>
+                    <p>A boy met a girl in 2012.</p>
+                    <p>They were neighbours. They played together, fought over silly things and grew up around each
+                        other.</p>
+                    <p>Years passed. They drifted apart.</p>
+                    <p>During lockdown, they started spending time together again.</p>
+                    <p>He began looking forward to seeing her every evening. She started listening for his voice in
+                        group conversations. They grew closer.</p>
+                    <p>She got jealous when she saw other girls getting close to him, not knowing they were his cousins.
+                    </p>
+                    <p>There were hugs, hand-holding, late-night conversations and little moments neither of them knew
+                        how to explain.</p>
+                    <p>She'd fall asleep around him like it was the safest place in the world, loved holding his hand,
+                        and hugged him tight just to hear his heartbeat.</p>
+                    <p>She told him she loved him.</p>
+                    <p>He didn't say it back. She was seventeen, he was twenty-one, and he thought it was better not to
+                        take things further.</p>
+                    <p>Later, she liked someone else.</p>
+                    <p>He was hurt, even though he had been the one who said no.</p>
+                    <p>They continued finding their way into each other's lives. She defended him when someone treated
+                        him badly, and cared for him in ways he had never experienced before. He helped her whenever he
+                        could. There were trips, photographs, walks, jokes and conversations that brought the old
+                        feelings back.</p>
+                    <p>He eventually had someone else too.</p>
+                    <p>And somewhere along the way, they both lost the version of each other they once knew.</p>
+                    <p>But somehow, the feelings never completely went away.</p>
+                    <p class="beat">They were never really together.</p>
+                    <p>And yet, now, it feels like something is ending.</p>
+                    <p>Perhaps they weren't meant to. Perhaps they simply met at the wrong time. Or perhaps they were
+                        two people who cared about each other but never figured out what to do with those feelings.</p>
+                </div>
+            </details>
+            <details class="end-section" data-reveal data-index="14">
+                <summary class="end-section-summary">
+                    <span class="end-section-number">15</span>
+                    <span class="end-section-heading">
+                        <span class="end-section-title">The End...?</span>
+                        <span class="end-section-blurb">The line where the story finally stops.</span>
+                    </span>
+                    <span class="end-section-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="end-section-body">
+                    <p class="closing-line">Some people become memories before we're ready to let them go.</p>
+                    <p class="beat">A story written between 2021 and 2026.</p>
+                </div>
+            </details>
+            <details class="end-section" data-reveal data-index="15">
+                <summary class="end-section-summary">
+                    <span class="end-section-number">16</span>
+                    <span class="end-section-heading">
+                        <span class="end-section-title">One last thing</span>
+                        <span class="end-section-blurb">What I hope you do with all of this.</span>
+                    </span>
+                    <span class="end-section-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="end-section-body">
+                    <p>I don't know if I'll write another chapter after this.</p>
+                    <p>Maybe I will. Maybe something else will happen, and I'll find myself wanting to put it into words
+                        again.</p>
+                    <p>But I don't want to keep writing the same feelings in different ways, hoping that one day I'll
+                        find a sentence that explains everything.</p>
+                    <p>I don't want you to feel guilty for reading this. I don't want you to think you're responsible
+                        for how I feel. And I don't want you to look back at our memories and think they were all
+                        mistakes.</p>
+                    <p class="beat">They weren't mistakes to me.</p>
+                    <p>I genuinely loved those days.</p>
+                    <p>I loved the silly conversations, the walks, the photographs, the way you'd call me pillu, the way
+                        you'd ask me to stay, and all those tiny things that probably seemed ordinary to you.</p>
+                    <p>I hope you find someone you can love without feeling guilty about it. Someone you don't have to
+                        hide things from. Someone you can talk to when something is wrong. Someone who makes you feel
+                        comfortable being yourself.</p>
+                    <p>And I hope I learn to give the same honesty to the person in my life.</p>
+                    <p>I'll try to stop looking for you in every little thing. I'll try to stop waiting for
+                        conversations that might never happen. I'll try to remember you without needing to revisit
+                        everything.</p>
+                    <p>I want your 2027 to be happy. I hope you get everything you've been working towards. I hope you
+                        find reasons to smile every day.</p>
+                    <p>I don't know what you'll remember about me.</p>
+                    <p>Maybe the way I looked at you. Maybe the way I called you pillu. Maybe my stupid jealousy of
+                        Shivansh and Dada.</p>
+                    <p>Or perhaps you'll forget most of it.</p>
+                    <p class="beat">That's okay.</p>
+                    <p>I just hope that when you do remember us, it doesn't make you sad.</p>
+                    <p>And if someday you happen to remember these days, I hope you don't remember the confusion, the
+                        distance or the tears. Remember the boy who was always looking for excuses to spend a little
+                        more time with you. Remember the way you used to laugh together. Remember the little things. And
+                        please, remember them happily.</p>
+                    <p>As for me, I'll probably remember the white dress, the late-night call, the hoodie, the walks,
+                        and the girl who once wiped her wet hands on my shirt even when I offered her a handkerchief.
+                    </p>
+                    <p>I don't think I'll forget those things anytime soon.</p>
+                    <p>Keep smiling, pillu. You have one of those smiles that deserves to be seen.</p>
+                    <p>Goodbye, kiddo.</p>
+                    <p class="closing-line">Or perhaps, just goodbye to the version of us I've been waiting to get back.
+                    </p>
+                </div>
+            </details>
+        </article>
+
+        <section class="end-credits" aria-labelledby="credits-title">
+            <p class="chapter-marker">Credits</p>
+            <h2 id="credits-title">The soundtrack of this chapter</h2>
+            <p class="credits-intro">Some songs stayed with me while writing this. A few remind me of particular days,
+                some remind me of things we said, and some just sound the way this whole thing feels.</p>
+            <ol id="song-list" class="song-list"></ol>
+            <p id="song-status" class="song-status" role="status" aria-live="polite"></p>
+            <p class="credits-note">I wish I could hand you the headphones and let you listen to all of these with me.
+                Maybe you&#x27;d understand a little more of what I couldn&#x27;t say.<br>Maybe not.<br>That&#x27;s
+                alright.</p>
+        </section>
+
+        <footer class="end-footer">
+            <div class="heart heart-small" aria-hidden="true">
+                <svg class="heart-svg" viewBox="0 0 100 96" aria-hidden="true" focusable="false">
+                    <use href="#heart-path" class="heart-fill" fill="url(#heart-rose)" />
+                    <use href="#heart-path" class="heart-outline" />
+                    <use href="#heart-seam" class="heart-seam" />
+                    <g class="heart-stitches">
+                        <line x1="44" y1="34" x2="56" y2="38" />
+                        <line x1="44" y1="52" x2="56" y2="56" />
+                        <line x1="44" y1="70" x2="56" y2="74" />
+                    </g>
+                </svg>
+            </div>
+            <p class="last-question" id="last-line">Maybe you&#x27;d understand a little more of what I couldn&#x27;t
+                say.</p>
+            <p class="end-greeting">Goodbye, perhaps.</p>
+            <nav class="book-chapter-nav" aria-label="Chapter navigation">
+                <a href="../04-one-last-time-perhaps/index.html">← Previous chapter</a>
+                <a href="../../index.html">Back to book</a>
+            </nav>
+            <a class="epilogue-link" href="../../epilogue/index.html">Read the epilogue: The words I call you →</a>
+        </footer>
+    </main>
+</body>
+
+</html>

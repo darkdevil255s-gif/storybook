@@ -156,6 +156,13 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 }
 .meta-item strong { color: var(--adm-ink); font-weight: 600; }
 .map-link { color: var(--adm-accent); margin-left: 6px; }
+.pagination {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: 12px; margin-top: 18px;
+}
+.page-info { color: var(--adm-muted); font-size: 0.84rem; font-variant-numeric: tabular-nums; }
+.pagination button:disabled { opacity: 0.4; cursor: default; }
+
 .empty-state {
     padding: 32px 20px; text-align: center; border: 1px dashed var(--adm-rule);
     border-radius: 4px; color: var(--adm-muted);
